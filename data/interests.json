@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-11",
- "summary": "The signal is still fairly thin but consistent: you keep reaching for discrete flow matching / CTMC generation, simplex geometry, single-cell latent variable models and guidance. Your latest independent read — a selectivity benchmark for structure-based drug design testing CFG and Feynman-Kac guidance — together with the flow-expansion papers suggests a growing interest in how well inference-time guidance actually steers generative models toward (and away from) targets.",
+ "updated": "2026-12-01",
+ "summary": "The signal is still thin — nothing new since last week (no new independent reads, Discover reactions, ratings or tutor chats), so this profile stands as it was. You keep reaching for discrete flow matching / CTMC generation, simplex geometry, single-cell latent variable models and guidance, with your latest independent read pointing at how well inference-time guidance (CFG, Feynman-Kac/SMC) really steers generative models.",
  "more": [
   "discrete flow matching and CTMC generative models",
   "simplex geometry and simplex-constrained models",
