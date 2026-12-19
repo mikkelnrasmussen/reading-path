@@ -82,9 +82,7 @@
      "Why a small reverse step $p(x_{t-\\Delta}\\mid x_t)$ is close to Gaussian (their key lemma)",
      "DDPM and DDIM samplers as stochastic vs deterministic versions of the same reverse step"
     ],
-    "code": [
-     "Train $\\mathbb{E}[x_{t-\\Delta}\\mid x_t]$ on 2D GMM data; sample with both samplers and compare to the data"
-    ]
+    "code": []
    }
   },
   {
@@ -7185,9 +7183,7 @@
      "Conditional → marginal vector field (the marginalisation trick)",
      "Continuity and Fokker–Planck equations from the ODE/SDE"
     ],
-    "code": [
-     "Euler and Euler–Maruyama simulators; check an OU process reaches its stationary law $\\mathcal{N}(0,\\sigma^2/2\\theta)$"
-    ]
+    "code": []
    }
   },
   {
@@ -7240,9 +7236,7 @@
      "Change of variables through a composition of bijections",
      "Forward KL training = maximum likelihood"
     ],
-    "code": [
-     "A 2D affine-coupling flow trained by maximum likelihood on two moons"
-    ]
+    "code": []
    }
   },
   {
@@ -7326,9 +7320,7 @@
      "The three equivalent forms of the objective ($x_0$, $\\varepsilon$, score)",
      "Tweedie’s formula for Gaussian noise"
     ],
-    "code": [
-     "Check Tweedie on a GMM: $(x_t+\\sigma_t^2\\nabla\\log p_t(x_t))/\\alpha_t$ vs a Monte-Carlo estimate of $\\mathbb{E}[x_0\\mid x_t]$"
-    ]
+    "code": []
    }
   },
   {
@@ -7417,9 +7409,7 @@
      "Gaussian FM ≡ DDIM: show the two ODEs coincide after reparametrisation",
      "FM vs diffusion losses as weightings"
     ],
-    "code": [
-     "Train FM and diffusion ($v$-prediction) on the same data; sample both with Euler and DDIM"
-    ]
+    "code": []
    }
   },
   {
