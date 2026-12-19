@@ -107,11 +107,12 @@
     catch (e) { if (prev) S.status[key] = prev; else delete S.status[key]; render(); fail(e); return false; }
   }
   async function setState(key, state) {
-    const prev = st(key); const nextState = prev === state ? "" : state;
+    const prev = st(key); const nextState = prev === state ? "" : state; const p0 = byKey()[key]; const before = p0 ? lessonDone(p0) : [true];
     const ok = await saveStatus(key, nextState === "read" ? { state: "read" } : nextState === "skimmed" ? { state: "skimmed", readOn: todayISO() } : { state: nextState, readOn: "" });
     const d = S.days[0];
     if (ok && d && d.paper === key && ["known", "skipped", "later"].includes(nextState)) await replaceToday(key);
     else if (ok && !nextState && d && d.id === todayISO() && (d.finished || []).includes(key) && d.paper !== key) await startDay(key); // undo "done" earlier today
+    if (ok) checkComplete(key, before);
     if (ok) toast(nextState ? `${(STATES.find((x) => x[0] === nextState) || [, nextState])[1]}: ${(byKey()[key] || {}).title || key}` : "Status cleared", () => setState(key, prev || nextState));
     return ok;
   }
@@ -143,7 +144,7 @@
     const m = markClass(p.key); const s = S.status[p.key] || {}; const sd = p.study || {};
     const chips = [(sd.derive || []).length ? `<span class="chip ${s.derived ? "on" : ""}" title="Derivations">∂ ${sd.derive.length}</span>` : "", S.nb.has(p.key) ? `<span class="chip ${s.coded ? "on" : ""}" title="Notebook">&lt;/&gt; notebook</span>` : ""].join("");
     return `<li class="${DONE.has(st(p.key)) ? "is-done" : ""} ${m === "skipped" ? "is-skipped" : ""} ${m === "tonight" ? "is-tonight" : ""}"><span class="mark ${esc(m)}" title="${esc(m === "tonight" ? "tonight" : m || "not read")}"></span>
-      <span class="t"><a href="#paper/${encodeURIComponent(p.key)}">${esc(p.title)}</a><span class="m">${esc(shortAuthors(p.authors))} · ${esc(p.year)}</span></span>${chips ? `<span class="chips">${chips}</span>` : ""}</li>`;
+      <span class="t"><a href="#paper/${encodeURIComponent(p.key)}">${esc(p.title)}</a><span class="m">${esc(shortAuthors(p.authors))} · ${esc(p.year)}${isBlog(p) ? " · blog post" : ""}</span></span>${chips ? `<span class="chips">${chips}</span>` : ""}</li>`;
   }
   function shortAuthors(a) { a = String(a || ""); const first = a.split(/,| and | & /)[0].trim(); return a.length > first.length + 2 ? first.replace(/ et al\.?$/, "") + " et al." : first; }
   function bar(d, n) { return `<div class="bar-p" role="progressbar" aria-valuenow="${d}" aria-valuemax="${n}"><span style="width:${n ? Math.round((100 * d) / n) : 0}%"></span></div>`; }
@@ -151,14 +152,47 @@
     w = w || Math.max(5, size / 12); const r = (size - w) / 2, C = 2 * Math.PI * r, f = n ? d / n : 0;
     return `<span class="ringwrap" role="img" aria-label="${d} of ${n} done"><svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="--rw:${w}"><circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"/><circle class="fg" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 ${size / 2} ${size / 2})" ${f ? "" : 'stroke-opacity="0"'}/></svg><span class="lbl" style="font-size:${Math.round(size / 4.2)}px">${label ?? Math.round(100 * f) + "%"}</span></span>`;
   }
+  const isBlog = (p) => p.kind === "blog";
+  const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 10V8A5 5 0 0 0 7 8v2H5v11h14V10zm-8 0V8a3 3 0 0 1 6 0v2z"/></svg>';
+  function nodeState(p) { const m = markClass(p.key); if (m === "tonight") return "tonight"; if (DONE.has(m)) return m === "skipped" ? "skipped" : "done"; if (m === "later") return "later"; return (p.prereqs || []).every((k) => DONE.has(st(k))) ? "open" : "locked"; }
+  function pathMap(ps, start) {
+    return `<ol class="path">${ps.map((p, i) => { const n = nodeState(p); const s = S.status[p.key] || {}; const sd = p.study || {}; const x = Math.round(Math.sin((start + i) * 0.85) * 52);
+      const glyph = n === "done" ? "✓" : n === "locked" ? LOCK : n === "skipped" ? "–" : isBlog(p) ? "¶" : start + i + 1;
+      const chips = [(sd.derive || []).length ? `<span class="chip ${s.derived ? "on" : ""}">∂ ${sd.derive.length}</span>` : "", S.nb.has(p.key) ? `<span class="chip ${s.coded ? "on" : ""}">&lt;/&gt;</span>` : ""].join("");
+      return `<li class="is-${n}"><a class="node ${n} ${isBlog(p) ? "blog" : ""}" style="--x:${x}px" href="#paper/${encodeURIComponent(p.key)}" aria-label="${esc(p.title)} (${n})">${glyph}</a>
+        <div class="lab">${n === "tonight" ? '<span class="here">Tonight</span><br>' : ""}<a href="#paper/${encodeURIComponent(p.key)}">${esc(p.title)}</a>${chips ? `<span class="chips">${chips}</span>` : ""}<span class="m">${esc(shortAuthors(p.authors))} · ${esc(p.year)}${isBlog(p) ? " · blog post" : ""}</span></div></li>`; }).join("")}</ol>`;
+  }
+  function heatmap(weeks) {
+    const m = readsByDay(); const t = new Date(); const end = new Date(t); end.setDate(t.getDate() + (6 - ((t.getDay() + 6) % 7))); // to Sunday
+    const d = new Date(end); d.setDate(end.getDate() - weeks * 7 + 1); let cells = "", total = 0;
+    for (let i = 0; i < weeks * 7; i++) { const k = iso(d); const c = m[k] || 0; total += c; cells += `<i class="${d > t ? "fut" : c >= 2 ? "l2" : c ? "l1" : ""}" title="${k}: ${c} read"></i>`; d.setDate(d.getDate() + 1); }
+    return `<div class="heat" aria-label="Papers read per day, last ${weeks} weeks">${cells}</div><p class="heatcap">${total} paper${total === 1 ? "" : "s"} in the last ${weeks} weeks</p>`;
+  }
+  function celebrate(title, sub, nextKey) {
+    const old = document.querySelector(".cele"); if (old) old.remove();
+    const n = nextKey && byKey()[nextKey]; const el = document.createElement("div"); el.className = "cele"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", title);
+    el.innerHTML = `<div class="box"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="46"/><path d="M28 47l12 12 24-26"/></svg><h2>${esc(title)}</h2><p>${esc(sub)}</p>
+      <div class="actions">${n ? `<a class="btn primary" href="#paper/${encodeURIComponent(n.key)}">Next: ${esc(n.title.length > 28 ? n.title.slice(0, 26).trim() + "…" : n.title)}</a>` : ""}<button class="btn" type="button">Close</button></div></div>`;
+    const close = () => el.remove(); el.onclick = (e) => { if (e.target === el || e.target.tagName === "BUTTON" || e.target.closest("a")) close(); };
+    document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+    document.body.appendChild(el); math(el); el.querySelector(".btn:not(.primary)").focus();
+  }
+  // after any lesson change: celebrate when a lesson, or a whole unit, has just been completed
+  function checkComplete(key, before) {
+    const p = byKey()[key]; if (!p || before.every(Boolean) || !lessonDone(p).every(Boolean)) return;
+    const pl = placeOf(key); const nx = upcoming(1)[0];
+    if (pl && pl.unit.keys.every((k) => DONE.has(st(k)))) return celebrate(`Unit ${pl.ui + 1} complete`, `You finished ${pl.unit.name}: ${pl.unit.keys.length} papers. ${streak()}-day streak.`, nx && nx.key);
+    const did = ["read"].concat(((p.study || {}).derive || []).length ? ["derived"] : [], ((p.study || {}).code || []).length ? ["implemented"] : []);
+    celebrate("Lesson complete", `You ${did.length > 1 ? did.slice(0, -1).join(", ") + " and " + did[did.length - 1] : did[0]} “${p.title.length > 60 ? p.title.slice(0, 58) + "…" : p.title}”. ${streak()}-day streak.`, nx && nx.key);
+  }
   function summaryOf(p) { const d = dayFor(p.key); const t = (d && d.summary) || p.why || ""; const m = t.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : t; }
   // The lesson for one paper: Read -> Derive (Overleaf) -> Implement (notebook). Ticks live in status.json (derived, coded).
   function lesson(p, onPaperPage) {
     const s = S.status[p.key] || {}; const sd = p.study || {}; const nd = (sd.derive || []).length, nc = (sd.code || []).length; const notesUrl = setting("notesUrl", "");
     const tick = (field, on, label) => `<button type="button" class="tick needs-write ${on ? "on" : ""}" data-tick="${field}" data-key="${esc(p.key)}" aria-pressed="${!!on}" aria-label="${label}" title="${label}">✓</button>`;
     const read = `<div class="tile ${DONE.has(s.state) ? "is-done" : ""}"><span class="step">Step 1</span><h3>Read</h3>${tick("read", READISH.has(s.state) || s.state === "known", "Mark as read")}
-      <p>${p.book ? `${esc(p.book)}, pages ${esc(p.pages)}.` : "Skim the abstract and figures first, then read for the main idea."}</p>
-      <div class="go"><a class="btn small primary" href="${esc(p.url)}" target="_blank" rel="noopener">Open paper</a></div></div>`;
+      <p>${p.book ? `${esc(p.book)}, pages ${esc(p.pages)}.` : isBlog(p) ? "A blog post: read it in one go, pen in hand for the equations." : "Skim the abstract and figures first, then read for the main idea."}</p>
+      <div class="go"><a class="btn small primary" href="${esc(p.url)}" target="_blank" rel="noopener">${isBlog(p) ? "Read post" : "Open paper"}</a></div></div>`;
     const derive = nd ? `<div class="tile ${s.derived ? "is-done" : ""}"><span class="step">Step 2</span><h3>Derive</h3>${tick("derived", s.derived, "Mark derivations done")}
       <p>${nd} derivation${nd > 1 ? "s" : ""} to work out yourself, with hints. Write them in ${esc(NOTE_SECS[sd.sec] || "your notes")}.</p>
       <div class="go">${onPaperPage ? `<a class="btn small" href="#paper/${encodeURIComponent(p.key)}" data-jump="derive">See them</a>` : `<a class="btn small" href="#paper/${encodeURIComponent(p.key)}">See them</a>`}${notesUrl ? `<a class="btn small quiet" href="${esc(notesUrl)}" target="_blank" rel="noopener">Overleaf ↗</a>` : ""}</div></div>`
@@ -181,7 +215,7 @@
       h += `<section class="hero"><div class="inner"><div class="eyebrow grad">Tonight${pl ? ` · Unit ${pl.ui + 1} · ${esc(pl.unit.name)}` : ""}${withIt > 1 ? ` · day ${withIt}` : ""}</div>
         <h1><a href="#paper/${encodeURIComponent(tp.key)}">${esc(tp.title)}</a></h1><p class="meta">${esc(tp.authors)} · ${esc(tp.year)}</p>
         ${summaryOf(tp) ? `<p class="lead">${esc(summaryOf(tp))}</p>` : ""}
-        <div class="actions"><a class="btn primary" href="${esc(tp.url)}" target="_blank" rel="noopener">Open paper</a><button class="btn needs-write" data-state="read" data-key="${esc(tp.key)}">Mark as read</button>
+        <div class="actions"><a class="btn primary" href="${esc(tp.url)}" target="_blank" rel="noopener">${isBlog(tp) ? "Read post" : "Open paper"}</a><button class="btn needs-write" data-state="read" data-key="${esc(tp.key)}">Mark as read</button>
           <details class="menu needs-write"><summary>More</summary><div class="pop">${STATES.filter(([k]) => k !== "read").map(([k, l]) => `<button type="button" data-state="${k}" data-key="${esc(tp.key)}">${l}</button>`).join("")}</div></details></div></div></section>`;
     } else if (next && !busy) {
       h += `<section class="hero"><div class="inner">${tp ? `<div class="done-badge">✓ Done for today</div>` : ""}<div class="eyebrow grad">${tp ? "Keep going?" : "Up next"}</div>
@@ -195,12 +229,12 @@
       h += `<section class="band alt"><div class="inner"><div class="sechead"><div><h2>${tonightOpen ? "Tonight's lesson" : left ? "Finish the lesson" : "Lesson complete"}</h2><p class="meta" style="margin-top:8px">${esc(tp.title)}</p></div><a href="#paper/${encodeURIComponent(tp.key)}">Paper page ›</a></div>${lesson(tp)}</div></section>`;
     }
     const keys = courseKeys(c);
-    h += `<section class="band"><div class="inner"><div class="stats"><div class="stat"><b class="grad">${streak()}</b><span>day streak</span></div><div class="stat"><b>${weekCount()}<small class="muted" style="font-size:.45em"> / ${goal}</small></b><span>papers this week</span></div><div class="stat"><b>${keys.length ? Math.round((100 * doneCount(keys)) / keys.length) : 0}<small class="muted" style="font-size:.45em">%</small></b><span>of the course</span></div></div></div></section>`;
+    h += `<section class="band"><div class="inner"><div class="stats"><div class="stat"><b class="grad">${streak()}</b><span>day streak</span></div><div class="stat"><b>${weekCount()}<small class="muted" style="font-size:.45em"> / ${goal}</small></b><span>papers this week</span></div><div class="stat"><b>${keys.length ? Math.round((100 * doneCount(keys)) / keys.length) : 0}<small class="muted" style="font-size:.45em">%</small></b><span>of the course</span></div></div>${heatmap(20)}</div></section>`;
     const focus = [tonightOpen ? tp : null, next].filter(Boolean).map(unitOf).find((x) => x && x.course === c);
     if (focus) {
       const ps = focus.unit.keys.map((k) => byKey()[k]).filter(Boolean); const d = doneCount(focus.unit.keys);
       h += `<section class="band alt"><div class="inner"><div class="sechead"><div class="unithead">${ring(d, ps.length, 64, `${d}/${ps.length}`)}<div><div class="eyebrow muted">Unit ${focus.ui + 1} of ${c.units.length}</div><h2 style="margin-top:4px">${esc(focus.unit.name)}</h2></div></div><a href="#course">Whole course ›</a></div>
-        <ul class="plist">${ps.map(paperRow).join("")}</ul></div></section>`;
+        ${pathMap(ps, c.units.slice(0, focus.ui).reduce((n, u) => n + u.keys.filter((k) => byKey()[k]).length, 0))}</div></section>`;
     }
     return h;
   }
@@ -213,8 +247,8 @@
     return `<section class="hero"><div class="inner"><div class="eyebrow muted">${isActive ? "Your course" : "Course"}</div><h1>${esc(c.name)}</h1>
         ${c.blurb ? `<p class="lead">${esc(c.blurb)}</p>` : ""}<div style="margin-top:34px">${ring(d, keys.length, 132)}</div><p class="meta" style="margin-top:12px">${d} of ${keys.length} papers · ${c.units.length} unit${c.units.length > 1 ? "s" : ""}</p>
         ${isActive ? "" : `<div class="actions"><button class="btn primary needs-write" data-course="${esc(c.id)}">Make this my course</button></div>`}</div></section>
-      <section class="band alt"><div class="inner">${c.units.map((u, i) => { const ps = u.keys.map((k) => m[k]).filter(Boolean); const ud = doneCount(u.keys);
-        return `<div class="unit ${isActive && i === curU ? "current" : ""}"><div class="side"><div>${ring(ud, ps.length, 76, `${ud}/${ps.length}`)}</div><div><div class="n">Unit ${i + 1}${isActive && i === curU ? " · now" : ""}</div><h3>${esc(u.name)}</h3></div></div><ul class="plist">${ps.map(paperRow).join("")}</ul></div>`; }).join("")}</div></section>`;
+      <section class="band alt"><div class="narrow">${(() => { let start = 0; return c.units.map((u, i) => { const ps = u.keys.map((k) => m[k]).filter(Boolean); const ud = doneCount(u.keys); const at = start; start += ps.length;
+        return `<div class="unit2 ${isActive && i === curU ? "current" : ""}" id="unit-${i + 1}"><div class="uh">${ring(ud, ps.length, 64, `${ud}/${ps.length}`)}<div><div class="n">Unit ${i + 1}${isActive && i === curU ? " · you are here" : ""}</div><h2 style="font-size:1.6rem">${esc(u.name)}</h2></div></div>${pathMap(ps, at)}</div>`; }).join(""); })()}</div></section>`;
   }
 
   function pageCourses() {
@@ -239,8 +273,8 @@
     const li = (q) => `<li><a href="#paper/${encodeURIComponent(q.key)}">${esc(q.title)}</a>${DONE.has(st(q.key)) ? " ✓" : ""}</li>`;
     const myNote = s.note || (s.notes || {}).text;
     return `<section class="hero"><div class="inner">${pl ? `<p class="crumbs"><a href="#course/${esc(pl.course.id)}">${esc(pl.course.name)}</a> › Unit ${pl.ui + 1} · ${esc(pl.unit.name)}</p>` : ""}
-        <h1>${esc(p.title)}</h1><p class="meta">${esc(p.authors)} · ${esc(p.year)}${ident(p) ? " · " + esc(ident(p)) : ""}</p>
-        <div class="links"><a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">Open paper</a>${notesUrl ? `<a class="btn" href="${esc(notesUrl)}" target="_blank" rel="noopener">Overleaf ↗</a>` : ""}<a class="btn" href="#ask/${encodeURIComponent(key)}">Ask Claude</a>${tk !== key && !p.due && !DONE.has(st(key)) ? `<button type="button" class="btn needs-write" data-start="${esc(key)}">Read it tonight</button>` : ""}</div>
+        <h1>${esc(p.title)}</h1><p class="meta">${esc(p.authors)} · ${esc(p.year)}${isBlog(p) ? " · blog post" : ""}${ident(p) ? " · " + esc(ident(p)) : ""}</p>
+        <div class="links"><a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener">${isBlog(p) ? "Read post" : "Open paper"}</a>${p.site ? `<a class="btn" href="${esc(p.site)}" target="_blank" rel="noopener">Website ↗</a>` : ""}${notesUrl ? `<a class="btn" href="${esc(notesUrl)}" target="_blank" rel="noopener">Overleaf ↗</a>` : ""}<a class="btn" href="#ask/${encodeURIComponent(key)}">Ask Claude</a>${tk !== key && !p.due && !DONE.has(st(key)) ? `<button type="button" class="btn needs-write" data-start="${esc(key)}">Read it tonight</button>` : ""}</div>
         <div class="statusrow needs-write"><span class="seg" role="group" aria-label="Status">${STATES.map(([k, l]) => `<button type="button" data-state="${k}" data-key="${esc(key)}" class="${s.state === k ? "on" : ""}" aria-pressed="${s.state === k}">${l}</button>`).join("")}</span>
           <span class="stars" aria-label="Rating">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-rate="${i}" class="${(s.rating || 0) >= i ? "on" : ""}" aria-label="${i} of 5">★</button>`).join("")}</span></div></div></section>
       <section class="band alt"><div class="inner"><h2 style="margin-bottom:26px">The lesson</h2>${lesson(p, true)}</div></section>
@@ -372,7 +406,8 @@
         location.hash = "#today"; render(); toast("Switched to " + activeCourse().name + "."); } catch (e) { fail(e); } }));
     v.querySelectorAll("[data-tick]").forEach((b) => (b.onclick = () => { const k = b.dataset.key, f = b.dataset.tick;
       if (f === "read") return setState(k, "read");
-      saveStatus(k, { [f]: (S.status[k] || {})[f] ? "" : todayISO() }).then((ok) => ok && toast((S.status[k] || {})[f] ? (f === "derived" ? "Derivations done. Nice." : "Notebook done. Nice.") : "Unticked.")); }));
+      const before = lessonDone(byKey()[k]);
+      saveStatus(k, { [f]: (S.status[k] || {})[f] ? "" : todayISO() }).then((ok) => { if (!ok) return; if (lessonDone(byKey()[k]).every(Boolean)) checkComplete(k, before); else toast((S.status[k] || {})[f] ? (f === "derived" ? "Derivations done." : "Notebook done.") : "Unticked."); }); }));
     v.querySelectorAll("[data-jump]").forEach((b) => (b.onclick = (e) => { e.preventDefault(); const t = $(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth" }); }));
     v.querySelectorAll("[data-nb]").forEach((b) => (b.onclick = () => openNotebook(b.dataset.nb)));
     v.querySelectorAll("[data-rate]").forEach((b) => (b.onclick = () => { const r = +b.dataset.rate; saveStatus(arg, { rating: ((S.status[arg] || {}).rating || 0) === r ? "" : r }); }));

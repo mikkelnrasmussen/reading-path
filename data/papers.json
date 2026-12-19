@@ -106,7 +106,8 @@
    "url": "https://jalammar.github.io/illustrated-transformer/",
    "why": "Visual walkthrough of attention before the paper.",
    "year": 2018,
-   "zotero": "EE47BRDX"
+   "zotero": "EE47BRDX",
+   "kind": "blog"
   },
   {
    "authors": "Nilsen & Graveley",
@@ -2295,7 +2296,8 @@
     "hints": [
      "$p(c\\mid x)^w$ normalised is a sharper (lower-temperature) classifier when $w>1$."
     ]
-   }
+   },
+   "kind": "blog"
   },
   {
    "authors": "Dinh, Sohl-Dickstein & Bengio",
@@ -7764,7 +7766,8 @@
      "Write the FM velocity in terms of $\\hat x_1$; substitute $x=\\alpha_t\\bar x$ and show the FM ODE becomes the DDIM ODE in $\\bar\\sigma=\\sigma/\\alpha$.",
      "Convert $\\|v-\\hat v\\|^2$ to $\\|\\varepsilon-\\hat\\varepsilon\\|^2$ and read off the factor as a function of $\\lambda$."
     ]
-   }
+   },
+   "kind": "blog"
   },
   {
    "key": "sicouple",
@@ -8305,7 +8308,8 @@
     "hints": [
      "Go through their notation chapter with your Table 1 next to it."
     ]
-   }
+   },
+   "site": "https://the-principles-of-diffusion-models.github.io/"
   },
   {
    "key": "geosurvey",
@@ -8547,6 +8551,263 @@
      "Replace $\\log\\pi(y)$ in DPO by the ELBO; the per-step KL terms become differences of denoising losses between policy and reference."
     ]
    }
+  },
+  {
+   "key": "weng21",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "What are Diffusion Models?",
+   "authors": "Lilian Weng",
+   "year": 2021,
+   "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "The classic blog derivation of DDPM: forward and reverse processes, the variational bound and the simple loss, plus guidance and distillation.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "song21blog",
+   "seq": null,
+   "track": "DIF",
+   "pass": 1,
+   "kind": "blog",
+   "title": "Generative Modeling by Estimating Gradients of the Data Distribution",
+   "authors": "Yang Song",
+   "year": 2021,
+   "url": "https://yang-song.net/blog/2021/score/",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "The score-based view in one read: score matching, Langevin, noise scales, then the SDE and probability-flow ODE.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman22ae",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Diffusion models are autoencoders",
+   "authors": "Sander Dieleman",
+   "year": 2022,
+   "url": "https://sander.ai/2022/01/31/diffusion.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Diffusion as a denoising autoencoder trained at every noise level, and why that view helps.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman24noise",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Noise schedules considered harmful",
+   "authors": "Sander Dieleman",
+   "year": 2024,
+   "url": "https://sander.ai/2024/06/14/noise-schedules.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Why the noise schedule is the wrong knob: what matters is the loss weighting and the sampling grid.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman23persp",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Perspectives on diffusion",
+   "authors": "Sander Dieleman",
+   "year": 2023,
+   "url": "https://sander.ai/2023/07/20/perspectives.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Many views of the same model (autoencoder, deep latent variable model, score model, ODE solver, RNN...) side by side: a good review of the unit.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "mlg24fm",
+   "seq": null,
+   "track": "FLOW",
+   "pass": 1,
+   "kind": "blog",
+   "title": "An introduction to Flow Matching",
+   "authors": "Tor Fjelde, Emile Mathieu & Vincent Dutordoir",
+   "year": 2024,
+   "url": "https://mlg.eng.cam.ac.uk/blog/2024/01/20/flow-matching.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "From continuous normalizing flows to flow matching, with the marginal vs conditional loss argument worked out; read before Lipman et al.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman24paradox",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "The paradox of diffusion distillation",
+   "authors": "Sander Dieleman",
+   "year": 2024,
+   "url": "https://sander.ai/2024/02/28/paradox.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Why distilling diffusion into few steps is both possible and strange: sets up the whole unit.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman26flowmaps",
+   "seq": null,
+   "track": "FLOW",
+   "pass": 1,
+   "kind": "blog",
+   "title": "Learning the integral of a diffusion model",
+   "authors": "Sander Dieleman",
+   "year": 2026,
+   "url": "https://sander.ai/2026/05/06/flow-maps.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Flow maps explained end to end: consistency rules, training from scratch vs distillation, few-step sampling. Follows the Boffi et al. taxonomy; read it right before their paper.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "From the definition $X_{s,t}(x_s)=x_t$, derive the three consistency conditions: semigroup, Lagrangian ($\\partial_t X_{s,t}$) and Eulerian ($\\partial_s X_{s,t}$)"
+    ],
+    "hints": [
+     "Differentiate $X_{s,t}(x_s)=x_t$ in $t$ for the Lagrangian rule; for the Eulerian one, differentiate $X_{s,t}(X_{r,s}(x_r))=X_{r,t}(x_r)$ in $s$ and use $\\partial_s X_{r,s}=b_s$."
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "dieleman24spectral",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Diffusion is spectral autoregression",
+   "authors": "Sander Dieleman",
+   "year": 2024,
+   "url": "https://sander.ai/2024/09/02/spectral-autoregression.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "For images, noise drowns high frequencies first, so diffusion generates coarse to fine, a kind of autoregression in frequency.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman25latents",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Generative modelling in latent space",
+   "authors": "Sander Dieleman",
+   "year": 2025,
+   "url": "https://sander.ai/2025/04/15/latents.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Why almost every large model works in a learned latent space, and how to think about the autoencoder that defines it.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman23geom",
+   "seq": null,
+   "track": "DIF",
+   "pass": 2,
+   "kind": "blog",
+   "title": "The geometry of diffusion guidance",
+   "authors": "Sander Dieleman",
+   "year": 2023,
+   "url": "https://sander.ai/2023/08/28/geometry.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Pictures of what guidance does to the sampling path, and why high guidance scales behave as they do.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman23dlm",
+   "seq": null,
+   "track": "DISC",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Diffusion language models",
+   "authors": "Sander Dieleman",
+   "year": 2023,
+   "url": "https://sander.ai/2023/01/09/diffusion-language.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "The case for (and difficulty of) diffusion on text, before the discrete-diffusion papers.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
+  },
+  {
+   "key": "dieleman26cdlm",
+   "seq": null,
+   "track": "DISC",
+   "pass": 2,
+   "kind": "blog",
+   "title": "Continuous diffusion language models",
+   "authors": "Sander Dieleman",
+   "year": 2026,
+   "url": "https://sander.ai/2026/08/24/continuous-dlms.html",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": false,
+   "prereqs": [],
+   "why": "Continuous rather than masked diffusion for language: where it stands against the discrete approaches you just read.",
+   "source": "blog",
+   "triaged": true,
+   "addedAt": "2026-12-19T21:41:02+00:00"
   }
  ]
 }

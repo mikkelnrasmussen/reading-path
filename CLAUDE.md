@@ -27,7 +27,9 @@ server, and JSON files in `data/`. The folder is a git repo; the server auto-com
     assets/app.js         the whole front end (one IIFE; state in S; render() draws the current page, bind() wires it)
     assets/style.css      big type, frosted header, rounded tiles; --g1 = active course colour (COLORS in app.js, no gradients);
                           dark via prefers-color-scheme. Each paper is a lesson: Read -> Derive -> Implement tiles
-                          (lesson() in app.js); notebooks shown only if notebooks/<key>.ipynb exists (from /api/ping)
+                          (lesson() in app.js); notebooks shown only if notebooks/<key>.ipynb exists (from /api/ping).
+                          Course page and Today draw units as a winding path of nodes (pathMap); Today has a
+                          20-week heatmap; finishing a lesson or unit shows a "complete" overlay (celebrate)
     assets/katex/         vendored KaTeX 0.16.22 (MIT). Any text on the site may hold LaTeX: $...$ inline, $$...$$
                           display (math() in app.js, run after every redraw). Avoid plain dollar signs in other text
     server.py             static files + JSON write API (/api/*, incl. /api/course-request), git sync loop
@@ -57,6 +59,8 @@ server, and JSON files in `data/`. The folder is a git repo; the server auto-com
   recommended, 3 deep dive), title, authors, year, url, prereqs[], background[] (non-blocking), why,
   source, triaged, byJes, zotero, inZotero, addedAt?`.
   - `seq` = old global path position; no longer orders anything (course order does). null = off-plan.
+  - Blog posts and web explainers are items too: `kind: "blog"` (site says "Read post"), source `blog`, usually
+    no prereqs. `site` = optional extra link (e.g. a book's website), shown as "Website ↗".
   - Book/course sessions also have `book, file (books/…pdf), pages ("55–65")`; their `url` is
     `books/<file>.pdf#page=N`, served by the local server.
   - Papers added with a PDF (add form) have `file: uploads/<key>.pdf` (gitignored); `url` points there if

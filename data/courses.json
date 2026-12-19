@@ -10,6 +10,7 @@
     "keys": [
      "nakkiran24",
      "holderrieth25",
+     "weng21",
      "hyvarinen05",
      "vincent11",
      "neuralode",
@@ -22,8 +23,10 @@
    {
     "name": "Diffusion models",
     "keys": [
+     "song21blog",
      "ncsn",
      "ddpm",
+     "dieleman22ae",
      "luo22",
      "ddim",
      "iddpm",
@@ -31,10 +34,12 @@
      "sllike",
      "vdm",
      "kingmagao",
+     "dieleman24noise",
      "edm",
      "dpmsolver",
      "adm",
      "cfg",
+     "dieleman23persp",
      "ldm"
     ]
    },
@@ -42,6 +47,7 @@
     "name": "Flow matching",
     "keys": [
      "rectflow",
+     "mlg24fm",
      "lipman23",
      "albergo22",
      "diffflow",
@@ -77,6 +83,7 @@
    {
     "name": "Flow maps & fast sampling",
     "keys": [
+     "dieleman24paradox",
      "progdistill",
      "consistency",
      "ict",
@@ -85,6 +92,7 @@
      "shortcut",
      "scm",
      "meanflow",
+     "dieleman26flowmaps",
      "flowmaps",
      "ayf",
      "imeanflow",
@@ -96,6 +104,7 @@
    {
     "name": "Theory",
     "keys": [
+     "dieleman24spectral",
      "chen23conv",
      "kadkhodaie",
      "lai25",
@@ -109,6 +118,7 @@
      "dit",
      "edm2",
      "sit",
+     "dieleman25latents",
      "sd3",
      "repa",
      "rae"
@@ -118,6 +128,7 @@
     "name": "Guidance & fine-tuning",
     "keys": [
      "dieleman_guid",
+     "dieleman23geom",
      "cfgpc",
      "autoguid",
      "dps",
@@ -142,6 +153,7 @@
     "keys": [
      "norris-2",
      "norris-3",
+     "dieleman23dlm",
      "argmax",
      "d3pm",
      "ctdd",
@@ -157,6 +169,7 @@
      "discguid",
      "smcguid",
      "llada",
+     "dieleman26cdlm",
      "catflowmaps",
      "discflowmaps",
      "fmlm",

@@ -263,7 +263,7 @@ def set_status(key, patch, msg=None):
         else:
             s[key] = cur
         save("status", s)
-        if cur.get("state") == "read":
+        if cur.get("state") == "read" and load("settings").get("recall"):  # recall is off by default; the site no longer shows it
             schedule_recall(key, cur.get("readOn"))
         commit(msg or "status: %s" % key)
     for h in HOOKS:
