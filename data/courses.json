@@ -1,0 +1,558 @@
+[
+ {
+  "id": "gen",
+  "name": "Diffusion, flows & flow maps",
+  "blurb": "From score matching and DDPM to flow matching, stochastic interpolants and one-step flow maps.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Foundations",
+    "keys": [
+     "nakkiran24",
+     "holderrieth25",
+     "hyvarinen05",
+     "vincent11",
+     "neuralode",
+     "papamakarios21",
+     "ffjord",
+     "anderson82",
+     "sohl15"
+    ]
+   },
+   {
+    "name": "Diffusion models",
+    "keys": [
+     "ncsn",
+     "ddpm",
+     "luo22",
+     "ddim",
+     "iddpm",
+     "scoresde",
+     "sllike",
+     "vdm",
+     "kingmagao",
+     "edm",
+     "dpmsolver",
+     "adm",
+     "cfg",
+     "ldm"
+    ]
+   },
+   {
+    "name": "Flow matching",
+    "keys": [
+     "rectflow",
+     "lipman23",
+     "albergo22",
+     "diffflow",
+     "fmguide",
+     "genmatch"
+    ]
+   },
+   {
+    "name": "Stochastic interpolants",
+    "keys": [
+     "interpolants",
+     "sicouple",
+     "lazyinterp",
+     "multimarg",
+     "follmer",
+     "nfdm"
+    ]
+   },
+   {
+    "name": "Optimal transport & bridges",
+    "keys": [
+     "ot-1",
+     "otcfm",
+     "ot-2",
+     "leonard14",
+     "dsb",
+     "dsbm",
+     "sf2m",
+     "bakerbridges",
+     "sbfound"
+    ]
+   },
+   {
+    "name": "Flow maps & fast sampling",
+    "keys": [
+     "progdistill",
+     "consistency",
+     "ict",
+     "ctm",
+     "fmm",
+     "shortcut",
+     "scm",
+     "meanflow",
+     "flowmaps",
+     "ayf",
+     "imeanflow",
+     "imm",
+     "dmd",
+     "fmstab"
+    ]
+   },
+   {
+    "name": "Theory",
+    "keys": [
+     "chen23conv",
+     "kadkhodaie",
+     "lai25",
+     "geosurvey"
+    ]
+   },
+   {
+    "name": "Architectures & scale",
+    "keys": [
+     "unet",
+     "dit",
+     "edm2",
+     "sit",
+     "sd3",
+     "repa",
+     "rae"
+    ]
+   },
+   {
+    "name": "Guidance & fine-tuning",
+    "keys": [
+     "dieleman_guid",
+     "cfgpc",
+     "autoguid",
+     "dps",
+     "tds",
+     "darassurvey",
+     "fkc",
+     "jeffrey",
+     "supguid",
+     "uehara",
+     "ddpo",
+     "draft",
+     "diffdpo",
+     "deft",
+     "adjoint",
+     "tilting",
+     "glass",
+     "diamond"
+    ]
+   },
+   {
+    "name": "Discrete diffusion",
+    "keys": [
+     "norris-2",
+     "norris-3",
+     "argmax",
+     "d3pm",
+     "ctdd",
+     "sedd",
+     "mdlm",
+     "md4",
+     "cdcd",
+     "multiflow",
+     "dfm",
+     "kinetic",
+     "dirichletfm",
+     "gumbelfm",
+     "discguid",
+     "smcguid",
+     "llada",
+     "catflowmaps",
+     "discflowmaps",
+     "fmlm",
+     "binomflows"
+    ]
+   },
+   {
+    "name": "Further reading",
+    "keys": [
+     "mementropy",
+     "umw4tlsur",
+     "umw4tnfbm",
+     "d-2026-10-27-1",
+     "d-2026-10-26-1",
+     "d-2026-10-26-2",
+     "vae13",
+     "d-2026-10-24-2",
+     "wot",
+     "rsgm",
+     "rfm",
+     "fisherfm",
+     "statmanif",
+     "rezende15",
+     "realnvp",
+     "eqfm",
+     "metricfm",
+     "metafm",
+     "riemdiff",
+     "fmbio",
+     "ehrenfest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "iso",
+  "name": "Isoforms & single-cell",
+  "blurb": "Splicing, isoform quantification, single-cell models and count data.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Isoforms & splicing",
+    "keys": [
+     "kelemen13",
+     "nilsen10",
+     "pan08",
+     "dam23",
+     "reyes18",
+     "tress17",
+     "blencowe17",
+     "yang16",
+     "cufflinks",
+     "kallisto",
+     "salmon",
+     "soneson15",
+     "switchlandscape",
+     "isar2",
+     "li16",
+     "qi22",
+     "spliceai",
+     "alphagenome",
+     "lrgasp",
+     "masseq",
+     "song25struct",
+     "bradley23",
+     "kjerhansen24",
+     "ule19",
+     "marasco23",
+     "weatheritt16",
+     "lambourne25",
+     "gvozdenov23",
+     "barbosa12",
+     "xia24",
+     "gtex20",
+     "wen24",
+     "isotwas",
+     "soemedi17",
+     "cummings20",
+     "absplice",
+     "gensplice",
+     "helix",
+     "tabulasapiens",
+     "brie",
+     "encode4lr",
+     "foord23",
+     "tian21",
+     "fansler24",
+     "scalpel",
+     "andrews26",
+     "miller22",
+     "kahles18",
+     "stanley22",
+     "ji20",
+     "safikhani17",
+     "baralle17",
+     "wright22",
+     "ellis12",
+     "han17",
+     "brooks22",
+     "bandits",
+     "kobayashi22",
+     "splicevardb",
+     "opensplice",
+     "splicetransformer",
+     "smartseq2",
+     "benegas22",
+     "belchikov24",
+     "cas13d",
+     "huffman23",
+     "schwerk05",
+     "reinhardt22",
+     "autophagy22",
+     "cd46",
+     "cd59",
+     "larionova22",
+     "du21",
+     "north22",
+     "iris",
+     "tretter22",
+     "splicemod21",
+     "wijaya22",
+     "zhang23blood",
+     "bachmann21",
+     "lacovich17",
+     "glatz06"
+    ]
+   },
+   {
+    "name": "Single-cell ML",
+    "keys": [
+     "scvi",
+     "geneformer",
+     "scgpt",
+     "zeroshot",
+     "scgen",
+     "cpa",
+     "linbase",
+     "notzi",
+     "transforms",
+     "cellot",
+     "luecken",
+     "cfgen",
+     "cellflow",
+     "scldm",
+     "scdiscdiff",
+     "state",
+     "onepca",
+     "countsdiff",
+     "countbridges",
+     "specious",
+     "mrvi"
+    ]
+   },
+   {
+    "name": "Count & compositional data",
+    "keys": [
+     "aitchison82",
+     "gloor17",
+     "quinn18",
+     "townes",
+     "sarkar21",
+     "drimseq"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pml",
+  "name": "Probabilistic ML",
+  "blurb": "Variational inference, latent-variable models, missing data and Bayesian deep learning.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Probabilistic ML",
+    "keys": [
+     "blei17",
+     "vampprior",
+     "d-2026-10-24-1",
+     "iwae",
+     "rw-2",
+     "rw-5",
+     "kingmaintro",
+     "dlgm",
+     "rubin76",
+     "mattei18",
+     "miwae",
+     "notmiwae",
+     "supmiwae",
+     "ladder",
+     "hvaeood",
+     "latentoddity",
+     "ebmhowto",
+     "hmc",
+     "bdl",
+     "uphill",
+     "nvae",
+     "biva",
+     "oodtests",
+     "syrota",
+     "ebmbounds",
+     "explstat",
+     "sbi",
+     "pen",
+     "snpla",
+     "adacholesky",
+     "mgvm"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geo",
+  "name": "Geometry & graphs",
+  "blurb": "Differential and information geometry, then graph representation learning.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Differential geometry (Hauberg)",
+    "keys": [
+     "geo-1",
+     "geo-2",
+     "geo-3",
+     "geo-4",
+     "geo-5",
+     "geo-6",
+     "geo-7",
+     "geo-8",
+     "geo-9",
+     "geo-11",
+     "geo-10"
+    ]
+   },
+   {
+    "name": "Information geometry",
+    "keys": [
+     "d-2026-10-27-3",
+     "d-2026-10-26-3",
+     "nielsen-ig"
+    ]
+   },
+   {
+    "name": "Graph representation learning (Hamilton)",
+    "keys": [
+     "grl-1",
+     "grl-2",
+     "grl-3",
+     "grl-5",
+     "grl-6",
+     "grl-8",
+     "grl-9",
+     "grl-10",
+     "grl-11",
+     "grl-4",
+     "grl-7"
+    ]
+   },
+   {
+    "name": "Graph papers",
+    "keys": [
+     "deepsets17",
+     "gdl-1",
+     "digress",
+     "gdl-2",
+     "gdss"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grp",
+  "name": "Jes's group",
+  "blurb": "Recent work from the Probabilistic Modelling group.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Group papers",
+    "keys": [
+     "sindlinger26",
+     "sdeintro",
+     "latentdiffmiss",
+     "oamiss",
+     "invfoldstab",
+     "hyperldm",
+     "isotropicuq",
+     "crepe",
+     "kineticlangevin",
+     "selfnormebm",
+     "condpde",
+     "cvdiffgrad",
+     "bakercond",
+     "riemlaplace",
+     "tracingunc",
+     "mixdonttune",
+     "grifdir",
+     "molminer",
+     "srcfield",
+     "discbo",
+     "implicitvi",
+     "hypergen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trf",
+  "name": "Transformers & LLMs",
+  "blurb": "Attention, pre-training, scaling and fine-tuning.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Transformers & LLMs",
+    "keys": [
+     "illustrated",
+     "z-EVMH89DR",
+     "vaswani17",
+     "bert",
+     "gpt3",
+     "houlsby",
+     "lora",
+     "instructgpt",
+     "dpo",
+     "bahdanau",
+     "kaplan",
+     "chinchilla",
+     "vit",
+     "rope",
+     "qlora",
+     "clip",
+     "prelayernorm",
+     "flashattn",
+     "distill",
+     "tgnn",
+     "deepseekv2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prot",
+  "name": "Proteins",
+  "blurb": "Protein language models and SE(3) structure generation.",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Proteins",
+    "keys": [
+     "egnn",
+     "af2",
+     "esm1b",
+     "esm2",
+     "af3",
+     "framediff",
+     "rfdiffusion",
+     "foldflow",
+     "esm3",
+     "esm1v",
+     "progen",
+     "smcdiff",
+     "frameflow",
+     "chroma",
+     "evodiff",
+     "pmf",
+     "icdensity",
+     "detlefsen",
+     "prottrans",
+     "motifscaff",
+     "bindcraft",
+     "proteinguide",
+     "fgfr",
+     "barnacle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dlc",
+  "name": "Deep learning course",
+  "blurb": "Chapters for the course you supervise (dated, read alongside).",
+  "created": "2026-12-19",
+  "units": [
+   {
+    "name": "Course chapters",
+    "keys": [
+     "udl-5",
+     "udl-6",
+     "udl-7",
+     "udl-10",
+     "gf-10a",
+     "gf-10b",
+     "udl-14",
+     "udl-12",
+     "udl-13",
+     "udl-16",
+     "udl-17"
+    ]
+   }
+  ]
+ }
+]
