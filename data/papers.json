@@ -58,7 +58,10 @@
     "derive": [
      "What Jeffrey’s rule of conditioning changes compared with standard conditioning; the resulting guidance term"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Jeffrey conditioning updates on an uncertain observation: $p'(x)=\\sum_i q_i\\,p(x\\mid E_i)$. See how this changes $\\nabla\\log p_t(\\cdot)$ compared with Bayes."
+    ]
    }
   },
   {
@@ -82,7 +85,11 @@
      "Why a small reverse step $p(x_{t-\\Delta}\\mid x_t)$ is close to Gaussian (their key lemma)",
      "DDPM and DDIM samplers as stochastic vs deterministic versions of the same reverse step"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Bayes: $p(x_{t-\\Delta}\\mid x_t)\\propto p(x_t\\mid x_{t-\\Delta})\\,p(x_{t-\\Delta})$. Taylor-expand $\\log p_{t-\\Delta}$ around $x_t$; for small $\\Delta$ the Gaussian likelihood dominates.",
+     "Write both as $x_{t-\\Delta}=\\mu(x_t)+\\text{noise}$; ask which noise level keeps the marginals right."
+    ]
    }
   },
   {
@@ -268,6 +275,10 @@
     ],
     "code": [
      "Integrate a known field (rotation + contraction) with Euler/Heun; track log-density with the exact divergence and compare to the closed form"
+    ],
+    "hints": [
+     "Look at $p(x_{t+h})=p(x_t)\\,|\\det(I+h\\,\\partial f/\\partial x)|^{-1}$ and use $\\log\\det(I+hA)=h\\operatorname{tr}A+O(h^2)$.",
+     "Perturb the state at time $t$ and propagate it forward: the derivative obeys a linearised ODE; $a(t)$ is its dual, so it runs backwards with $-a^\\top\\partial f/\\partial x$."
     ]
    }
   },
@@ -333,6 +344,10 @@
     ],
     "code": [
      "Rectified flow GMM → two moons; reflow once; compare 1-step samples and path straightness"
+    ],
+    "hints": [
+     "Marginals: the reflow velocity is a conditional expectation of the old one, so it solves the same continuity equation. Cost: Jensen on $c(\\int_0^1 \\dot x\\,dt)$ for convex $c$.",
+     "If $x_t=(1-t)x_0+t x_1$ along the ODE, the velocity is constant along each path."
     ]
    }
   },
@@ -450,6 +465,9 @@
     ],
     "code": [
      "DSM on a GMM at one noise level; compare with the oracle GMM.noised(...).score"
+    ],
+    "hints": [
+     "Expand both squares; compare the cross terms. Use $\\nabla_{\\tilde x}q(\\tilde x)=\\int \\nabla_{\\tilde x}q(\\tilde x\\mid x)\\,p(x)\\,dx$."
     ]
    }
   },
@@ -497,6 +515,9 @@
     ],
     "code": [
      "Reproduce their 2D toy: sampling error vs steps, standard vs lazy interpolant"
+    ],
+    "hints": [
+     "Read their definition of the interpolant schedule; find the term in the error bound that depends on the path's speed or curvature, and see how the lazy choice shrinks it."
     ]
    }
   },
@@ -524,6 +545,9 @@
     ],
     "code": [
      "Noise-conditional score net on a GMM with a geometric $\\sigma$ ladder; annealed Langevin; vary the step size"
+    ],
+    "hints": [
+     "Langevin $dx=\\nabla\\log p\\,dt+\\sqrt2\\,dW$: check $p$ is stationary in its Fokker–Planck equation. For annealing: where $p$ is tiny, the estimated score has seen no data."
     ]
    }
   },
@@ -587,7 +611,10 @@
     "derive": [
      "Supervised guidance training objective; what changes in infinite dimensions"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Look at what is regressed on what in their loss; in function space ask which densities still exist."
+    ]
    }
   },
   {
@@ -668,6 +695,11 @@
     ],
     "code": [
      "DDPM ($T=1000$) on 2D data: $\\varepsilon$-prediction training and ancestral sampling"
+    ],
+    "hints": [
+     "Both $q(x_t\\mid x_{t-1})$ and $q(x_{t-1}\\mid x_0)$ are Gaussian: multiply them and complete the square in $x_{t-1}$.",
+     "KL between two Gaussians with equal variance = scaled squared mean difference; then write $x_0$ in terms of $x_t$ and $\\varepsilon$.",
+     "Start from $x_t=\\sqrt{\\bar\\alpha_t}x_0+\\sqrt{1-\\bar\\alpha_t}\\varepsilon$ and Tweedie."
     ]
    }
   },
@@ -734,6 +766,10 @@
     ],
     "code": [
      "Reuse the DDPM model; sample with DDIM at 10/50/1000 steps; quality vs steps"
+    ],
+    "hints": [
+     "Choose $q_\\sigma(x_{t-1}\\mid x_t,x_0)$ Gaussian with a mean linear in $x_t$ and $x_0$; fix the coefficients so that $q(x_{t-1}\\mid x_0)$ comes out right by induction.",
+     "With $\\sigma=0$, divide the update by $\\alpha_{t-1}$ and set $\\bar x=x/\\alpha$, $\\bar\\sigma=\\sigma/\\alpha$: the update becomes $\\bar x_{t-1}=\\bar x_t+(\\bar\\sigma_{t-1}-\\bar\\sigma_t)\\,\\hat\\varepsilon$."
     ]
    }
   },
@@ -834,7 +870,10 @@
     "derive": [
      "Multinomial diffusion kernel and its posterior $q(x_{t-1}\\mid x_t,x_0)$"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Forward step $q(x_t\\mid x_{t-1})=\\mathrm{Cat}((1-\\beta_t)x_{t-1}+\\beta_t/K)$; posterior by Bayes, a product of two categorical vectors renormalised."
+    ]
    }
   },
   {
@@ -902,6 +941,11 @@
     "code": [
      "VP-SDE on a GMM with the oracle score: reverse SDE vs PF-ODE samples and paths",
      "PF-ODE log-likelihood vs the true GMM log-density"
+    ],
+    "hints": [
+     "Take $\\beta_i=\\bar\\beta(t)\\Delta t$ in $x_i=\\sqrt{1-\\beta_i}x_{i-1}+\\sqrt{\\beta_i}z$ and Taylor-expand $\\sqrt{1-\\beta_i}$ as $\\Delta t\\to0$. VE: $\\sigma_i^2-\\sigma_{i-1}^2$ becomes $\\frac{d\\sigma^2}{dt}dt$.",
+     "Move the diffusion term of Fokker–Planck into the flux: $\\tfrac{g^2}{2}\\Delta p=\\nabla\\cdot(\\tfrac{g^2}{2}p\\nabla\\log p)$.",
+     "Apply the instantaneous change of variables to the PF-ODE drift and integrate from data to noise."
     ]
    }
   },
@@ -933,6 +977,11 @@
     "code": [
      "CFM from $\\mathcal{N}(0,I)$ to two moons; Euler sampling",
      "Compare the learned velocity with the exact one built from the oracle score and your formula (notes §fm)"
+    ],
+    "hints": [
+     "Same as the marginalisation trick: weight the conditional continuity equations by $q(x_1)$ and integrate.",
+     "Expand both squared losses; terms with $\\theta$ are $\\|v_\\theta\\|^2$ (equal) and the cross term; use the marginal velocity formula on the cross term.",
+     "$x_t=(1-(1-\\sigma_{\\min})t)x_0+t x_1$; differentiate in $t$ and write $x_0$ in terms of $x_t$."
     ]
    }
   },
@@ -979,7 +1028,10 @@
     "derive": [
      "SMC weights for guided discrete diffusion; where the bias comes from"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Guided rates define a proposal; the weight is (target path probability)/(proposal path probability) step by step."
+    ]
    }
   },
   {
@@ -1007,6 +1059,10 @@
     ],
     "code": [
      "Conditional/unconditional denoiser with label dropout on toy classes; sweep $w$ and watch modes collapse"
+    ],
+    "hints": [
+     "Bayes on the implicit classifier: $\\nabla\\log p(c\\mid x)=\\nabla\\log p(x\\mid c)-\\nabla\\log p(x)$; plug into the classifier-guidance formula.",
+     "Is $p_t(x)p_t(c\\mid x)^w$ the noised version of $p(x)p(c\\mid x)^w$? Try a 1D Gaussian example where everything is closed form."
     ]
    }
   },
@@ -1073,6 +1129,11 @@
     ],
     "code": [
      "Interpolant with $\\gamma(t)=\\sqrt{2t(1-t)}$ between two GMMs; learn $b$ and $\\eta_z$; sample the ODE and SDEs for several $\\varepsilon$"
+    ],
+    "hints": [
+     "Differentiate $\\mathbb{E}[\\varphi(x_t)]$ in $t$ and condition on $x_t$. For the score: $x_t\\mid(x_0,x_1)$ is Gaussian in $z$; use Tweedie-style integration by parts in $z$.",
+     "Add and subtract $\\varepsilon(t)\\nabla\\cdot(\\rho\\nabla\\log\\rho)=\\varepsilon(t)\\Delta\\rho$ in the transport equation.",
+     "Write each as a conditional expectation and use: the minimiser of $\\mathbb{E}\\|f(x_t)-Y\\|^2$ is $\\mathbb{E}[Y\\mid x_t]$."
     ]
    }
   },
@@ -1100,7 +1161,10 @@
     "derive": [
      "Score matching for endpoint-conditioned diffusion bridges without learning the time reversal"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Conditioning a diffusion on its endpoint gives an $h$-transform drift $g^2\\nabla\\log h$; see which quantity they learn by score matching instead of the time reversal."
+    ]
    }
   },
   {
@@ -1127,6 +1191,9 @@
     ],
     "code": [
      "Absorbing D3PM on short sequences from a known Markov chain; compare sample statistics"
+    ],
+    "hints": [
+     "Write each KL term with $q(x_{t-1}\\mid x_t,x_0)\\propto (x_t Q_t^\\top)\\odot(x_0\\bar Q_{t-1})$; uniform $Q$ mixes toward uniform, absorbing $Q$ toward the mask."
     ]
    }
   },
@@ -1192,6 +1259,10 @@
     ],
     "code": [
      "2D: exact tilted density for a reward $r(x)$ by importance resampling (ground truth for later notebooks)"
+    ],
+    "hints": [
+     "Maximise $\\mathbb{E}_q r-\\alpha\\,\\mathrm{KL}(q\\|p)$ over densities $q$ with a Lagrange multiplier for $\\int q=1$.",
+     "Write the KL between path measures by Girsanov; dynamic programming gives the value function $V_t=\\alpha\\log\\mathbb{E}[e^{r(X_1)/\\alpha}\\mid X_t]$."
     ]
    }
   },
@@ -1217,7 +1288,10 @@
     "derive": [
      "Two-stage objective: autoencoder + diffusion in latent space; role of the KL/VQ regulariser"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "The ELBO of the full model splits into an autoencoder part and a prior part; diffusion is the prior on $z$."
+    ]
    }
   },
   {
@@ -1246,6 +1320,10 @@
     ],
     "code": [
      "OT-CFM vs I-CFM on 8 Gaussians → moons: path length and NFE needed"
+    ],
+    "hints": [
+     "Same marginal-velocity derivation as flow matching, with the expectation over $(x_0,x_1)\\sim\\pi$.",
+     "Cyclical monotonicity of the OT plan: two straight OT paths never cross, so the conditional velocity at a point is unique."
     ]
    }
   },
@@ -1292,6 +1370,10 @@
     ],
     "code": [
      "EDM-preconditioned denoiser on 2D; Heun with $\\rho=7$ steps vs Euler at the same NFE"
+    ],
+    "hints": [
+     "Use $x=y+\\sigma n$ with $s(t)=1$: the PF-ODE becomes $dx/dt=-\\dot\\sigma\\sigma\\nabla\\log p$; then Tweedie $\\nabla\\log p=(D-x)/\\sigma^2$.",
+     "Require the network input $c_{\\text{in}}x$ to have unit variance and the effective training target $(y-c_{\\text{skip}}x)/c_{\\text{out}}$ to have unit variance; minimise $c_{\\text{out}}$ over $c_{\\text{skip}}$."
     ]
    }
   },
@@ -1353,7 +1435,10 @@
     "derive": [
      "Gaussian-path velocity $u_t(x)=a_t x+b_t\\,\\mathbb{E}[x_1\\mid x_t=x]$"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Differentiate $x_t=\\alpha_t x_1+\\sigma_t x_0$ in $t$ and replace $x_0$ by $(x_t-\\alpha_t x_1)/\\sigma_t$ before taking $\\mathbb{E}[\\cdot\\mid x_t]$."
+    ]
    }
   },
   {
@@ -1401,6 +1486,10 @@
     ],
     "code": [
      "Reverse a uniform-rate CTMC on a small state space with exact ratios; tau-leaping"
+    ],
+    "hints": [
+     "Time reversal: probability flux $q_t(x)R_t(x,y)$ from $x$ to $y$ forward equals the reverse flux from $y$ to $x$.",
+     "Take the step size to 0 in the discrete-time ELBO; KLs between jump processes become integrals of rate differences."
     ]
    }
   },
@@ -1468,6 +1557,10 @@
     ],
     "code": [
      "Adjoint matching on 2D; compare with the exact tilted density from the Uehara notebook"
+    ],
+    "hints": [
+     "With a memoryless schedule $X_0$ and $X_1$ are independent under the base process, so tilting the path by $e^{r(X_1)}$ tilts the marginal by exactly $e^{r}$.",
+     "Adjoint ODE $\\dot a=-a^\\top\\nabla_x b$ with $a(1)=-\\nabla r$; the optimal control is $-g^\\top a$; regress the control on it."
     ]
    }
   },
@@ -1498,6 +1591,9 @@
     ],
     "code": [
      "Patchify + adaLN-Zero DiT block; swap it into the MNIST model"
+    ],
+    "hints": [
+     "With the final linear layers zero-initialised, the residual branch outputs 0 at init: $x+0=x$."
     ]
    }
   },
@@ -1524,7 +1620,10 @@
     "derive": [
      "Generator of a Markov process; Kolmogorov forward equation; conditional → marginal generator"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Generator: $\\mathcal{L}_t\\varphi=\\lim_{h\\to0}\\frac{\\mathbb{E}[\\varphi(X_{t+h})\\mid X_t]-\\varphi}{h}$. KFE: $\\frac{d}{dt}\\mathbb{E}\\varphi(X_t)=\\mathbb{E}\\mathcal{L}_t\\varphi(X_t)$. Marginal generator: average the conditional ones with the posterior weights."
+    ]
    }
   },
   {
@@ -1661,7 +1760,10 @@
     "derive": [
      "Concrete score $\\frac{p_t(y)}{p_t(x)}$; score-entropy loss and its denoising form"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Concrete score = ratios $p_t(y)/p_t(x)$; score entropy is a Bregman divergence; for the denoising form, condition on $x_0$ as in denoising score matching."
+    ]
    }
   },
   {
@@ -1708,6 +1810,9 @@
     ],
     "code": [
      "Guide the toy masked model toward a class; compare with the exact conditional"
+    ],
+    "hints": [
+     "Bayes on the reverse rate: $R(x,y\\mid c)=R(x,y)\\frac{p(c\\mid y)}{p(c\\mid x)}$; raise the ratio to $\\gamma$ for guidance."
     ]
    }
   },
@@ -1807,6 +1912,9 @@
     ],
     "code": [
      "Masked diffusion on toy sequences (e.g. sorted digit strings); check the ELBO estimate"
+    ],
+    "hints": [
+     "Once a token is unmasked it stays; the reverse step needs only $p_\\theta(x_0\\mid x_t)$ at masked positions; the KL reduces to cross-entropy weighted by $\\frac{\\alpha_t'}{1-\\alpha_t}$."
     ]
    }
   },
@@ -1852,7 +1960,10 @@
     "derive": [
      "Conditional rate matrices for a chosen path; marginal rates as a conditional expectation"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Find a rate matrix whose forward equation produces the conditional path; the marginal rate is $\\mathbb{E}[R_t(x,y\\mid x_1)\\mid x_t=x]$, as in flow matching."
+    ]
    }
   },
   {
@@ -1898,6 +2009,9 @@
     ],
     "code": [
      "DFM with a mixture path on toy sequences; compare with masked diffusion"
+    ],
+    "hints": [
+     "Mixture path $p_t(x\\mid x_1)=(1-\\kappa_t)p_0+\\kappa_t\\delta_{x_1}$; differentiate in $t$ to find a velocity that generates it."
     ]
    }
   },
@@ -2010,7 +2124,10 @@
     "derive": [
      "Velocity of an interpolant $x_t=I(t,x_0,x_1)$ as $\\mathbb{E}[\\partial_t I\\mid x_t]$; the quadratic loss"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Differentiate $\\mathbb{E}[\\varphi(x_t)]$ in $t$, then condition on $x_t$; the loss: expand $\\mathbb{E}\\|v-\\partial_t I\\|^2$ and drop the $\\theta$-free term."
+    ]
    }
   },
   {
@@ -2073,7 +2190,10 @@
     "derive": [
      "Same ELBO in continuous time; schedule invariance (compare VDM)"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write the masked ELBO as an integral over $t$ and change variables to $\\alpha_t$: the schedule drops out (as in VDM)."
+    ]
    }
   },
   {
@@ -2150,7 +2270,10 @@
     "derive": [
      "Guidance as sharpening p(c|x) with temperature 1/w"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "$p(c\\mid x)^w$ normalised is a sharper (lower-temperature) classifier when $w>1$."
+    ]
    }
   },
   {
@@ -2196,6 +2319,9 @@
     ],
     "code": [
      "On MNIST: linear vs GVP interpolant, v- vs score-prediction"
+    ],
+    "hints": [
+     "For each choice write the loss weighting in $\\lambda$ and the sampler's drift; which choices leave the learned object unchanged?"
     ]
    }
   },
@@ -2257,7 +2383,10 @@
     "derive": [
      "Many small Gaussian steps → ELBO as a sum of KLs between Gaussians"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Jensen on $\\log p_\\theta(x_0)=\\log\\int p_\\theta(x_{0:T})\\,dx_{1:T}$ with $q(x_{1:T}\\mid x_0)$ as importance distribution; then condition each $q$ step on $x_0$ to get Gaussian KLs."
+    ]
    }
   },
   {
@@ -2321,6 +2450,9 @@
     ],
     "code": [
      "Plot its effective weighting next to the Kingma & Gao weightings"
+    ],
+    "hints": [
+     "Sampling $t\\sim$ logit-normal is the same as uniform $t$ with weighting by the logit-normal density: change of variables in the expectation."
     ]
    }
   },
@@ -2381,7 +2513,10 @@
     "derive": [
      "Kinetic-optimal velocities for a given discrete path"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Minimise a kinetic energy $\\sum$ (flux$^2$/weight) subject to the discrete continuity equation; Lagrange multipliers give the optimal velocity."
+    ]
    }
   },
   {
@@ -2462,6 +2597,9 @@
     ],
     "code": [
      "2D inpainting (observe $x^{(1)}$); DPS samples vs the exact GMM posterior"
+    ],
+    "hints": [
+     "$p_t(y\\mid x_t)=\\int p(y\\mid x_0)p(x_0\\mid x_t)dx_0$; replace $p(x_0\\mid x_t)$ by a point mass at $\\mathbb{E}[x_0\\mid x_t]$ (Tweedie)."
     ]
    }
   },
@@ -2490,6 +2628,10 @@
     ],
     "code": [
      "Plot $\\log\\mathrm{SNR}(t)$ for linear vs cosine schedules"
+    ],
+    "hints": [
+     "The variance $\\Sigma_\\theta$ only enters the KL terms, not $L_{\\text{simple}}$; interpolate between $\\beta_t$ and $\\tilde\\beta_t$ in log space.",
+     "Compute $\\log\\mathrm{SNR}=\\log\\frac{\\bar\\alpha_t}{1-\\bar\\alpha_t}$ for $\\bar\\alpha_t=\\cos^2(\\tfrac{\\pi}{2}\\tfrac{t/T+s}{1+s})$ and compare its slope with the linear schedule near $t=0$ and $t=T$."
     ]
    }
   },
@@ -2578,6 +2720,10 @@
     ],
     "code": [
      "Same denoiser, two schedules with equal SNR endpoints → same loss estimate (different variance)"
+    ],
+    "hints": [
+     "Take $T\\to\\infty$ in the discrete ELBO: each KL is $\\tfrac12(\\mathrm{SNR}(s)-\\mathrm{SNR}(t))\\|x-\\hat x\\|^2$ for adjacent $s<t$; the sum becomes an integral.",
+     "Change variables from $t$ to $v=\\mathrm{SNR}(t)$ and define the denoiser as a function of $v$."
     ]
    }
   },
@@ -2640,7 +2786,10 @@
     "derive": [
      "IPF as alternating half-bridge projections; how DSB learns each half-bridge"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Each IPF step solves a half-bridge: KL projection onto paths with one fixed marginal. The solution keeps the reference's conditional and swaps the marginal, which you learn as a time reversal (a score)."
+    ]
    }
   },
   {
@@ -2705,7 +2854,10 @@
     "derive": [
      "Dirichlet paths on the simplex and their velocity"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Conditional path $\\mathrm{Dir}(1+\\alpha_t e_{x_1})$; find the vector field on the simplex whose continuity equation produces it."
+    ]
    }
   },
   {
@@ -2784,6 +2936,9 @@
     ],
     "code": [
      "Twisted SMC on the same 2D inpainting; compare its bias with DPS"
+    ],
+    "hints": [
+     "Treat sampling as SMC over the reverse chain: proposal = guided step, target = conditional chain; the incremental weight is target/proposal using the twisting functions."
     ]
    }
   },
@@ -2811,6 +2966,9 @@
     ],
     "code": [
      "GMM with class = component; exact $p(y\\mid x_t)$; guided sampling at $w=1,3$"
+    ],
+    "hints": [
+     "Bayes: $p(x\\mid y)=p(y\\mid x)p(x)/p(y)$; take $\\nabla_x\\log$; $p(y)$ disappears. Scale $w$: guide toward $p(y\\mid x)^w$."
     ]
    }
   },
@@ -2837,7 +2995,10 @@
     "derive": [
      "Their unifying view: place DSB, DSBM and SF2M in one table in your notes"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "For each method fill in: reference process, coupling, what is learned (drift/score/velocity), and the fixed-point iteration."
+    ]
    }
   },
   {
@@ -2903,6 +3064,10 @@
     ],
     "code": [
      "Consistency distillation on 2D with the oracle GMM PF-ODE as teacher; 1- and 2-step sampling"
+    ],
+    "hints": [
+     "Define $f(x,t)=$ the PF-ODE endpoint from $(x,t)$; it is constant along trajectories. The parameterisation $c_{\\text{skip}}(\\epsilon)=1, c_{\\text{out}}(\\epsilon)=0$ enforces $f(x,\\epsilon)=x$.",
+     "Without a teacher, one ODE step uses the single-sample score estimate $-(x_t-x)/\\sigma_t^2$; show the error is $O(\\Delta t)$ per step."
     ]
    }
   },
@@ -2968,6 +3133,10 @@
     ],
     "code": [
      "Compare Lagrangian vs Eulerian vs progressive self-distillation on the same 2D problem"
+    ],
+    "hints": [
+     "All three hold for the true flow map; show each loss is zero iff its equation holds, then use the equivalences from the flow-map-matching notes.",
+     "Which losses differentiate the network with respect to its own time or space inputs? Those need a JVP."
     ]
    }
   },
@@ -3037,7 +3206,10 @@
     "derive": [
      "Masked diffusion at LLM scale: the same ELBO as MDLM; the remasking sampler"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Same masked ELBO as MDLM; the sampler re-masks low-confidence tokens, which is a heuristic, not part of the ELBO."
+    ]
    }
   },
   {
@@ -3118,6 +3290,9 @@
     ],
     "code": [
      "DDPO on 2D with a simple reward; reward hacking without the KL term"
+    ],
+    "hints": [
+     "Each denoising step is a Gaussian policy $\\pi(x_{t-1}\\mid x_t)$ with known log-density; apply the score-function (REINFORCE) estimator to $\\mathbb{E}[r(x_0)]$."
     ]
    }
   },
@@ -3273,7 +3448,10 @@
     "derive": [
      "Generalised h-transform; fine-tune only a small h-network"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Doob's $h$-transform: the conditioned process adds $g^2\\nabla\\log h_t$ to the drift; learn only that extra term."
+    ]
    }
   },
   {
@@ -3916,6 +4094,10 @@
     ],
     "code": [
      "Plot $w(\\lambda)$ for $\\varepsilon$-, $v$-, EDM and FM losses on one log-SNR axis"
+    ],
+    "hints": [
+     "Write $w(\\lambda)=\\int_\\lambda^\\infty(-w'(\\mu))\\,d\\mu$ and swap integrals: the weighted loss becomes a mixture over $\\mu$ of ELBOs of noise-augmented data.",
+     "Express each loss as $\\mathbb{E}\\|\\varepsilon-\\hat\\varepsilon\\|^2$ times a factor depending only on $\\lambda$ (use $\\hat x$, $\\hat v$ in terms of $\\hat\\varepsilon$)."
     ]
    }
   },
@@ -4034,7 +4216,10 @@
     "derive": [
      "Score interpolation: embedding diffusion trained with cross-entropy"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "The 'score' of embedded tokens is a softmax-weighted mix of embeddings: train the softmax with cross-entropy."
+    ]
    }
   },
   {
@@ -4113,7 +4298,10 @@
     "derive": [
      "When reward guidance really samples $p\\,e^{r}$, and when it does not"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Compare the guided drift with the optimal control drift from the Uehara notes; when do they coincide?"
+    ]
    }
   },
   {
@@ -4140,6 +4328,9 @@
     ],
     "code": [
      "Train with $N=10$ vs $N=10^4$ points; nearest-neighbour distance of samples to training data"
+    ],
+    "hints": [
+     "The optimal denoiser for the empirical distribution is a softmax-weighted average of training points: $\\hat x(x_t)=\\sum_i w_i(x_t)x_i$; what do samples look like then?"
     ]
    }
   },
@@ -4276,7 +4467,10 @@
     "derive": [
      "Interpolants over $K$ marginals on the simplex; one velocity per edge"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Interpolate with barycentric weights $\\alpha(t)$ on the simplex; differentiate in $\\alpha$ instead of $t$."
+    ]
    }
   },
   {
@@ -4413,7 +4607,10 @@
     "derive": [
      "Transition sampling: the inner flow from $x_t$ to $x_s$"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write the transition $p(x_s\\mid x_t)$ of the model and how they sample it with an inner flow."
+    ]
    }
   },
   {
@@ -4439,7 +4636,10 @@
     "derive": [
      "Why diffusion in a high-dimensional representation space needs a wider DiT and a noise shift"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Signal-to-noise depends on dimension: with more channels the same $\\sigma$ destroys less information, so shift the schedule."
+    ]
    }
   },
   {
@@ -4464,7 +4664,10 @@
     "derive": [
      "Föllmer process: SDE from a point mass to the target with minimal KL"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Among SDEs from $\\delta_0$ with drift $u$ hitting $\\mu$ at $t=1$, minimise $\\tfrac12\\mathbb{E}\\int\\|u\\|^2$ (= KL to Brownian motion by Girsanov); the optimum is an $h$-transform."
+    ]
    }
   },
   {
@@ -4559,7 +4762,10 @@
     "derive": [
      "ELBO with a learned forward process $F_\\varphi(x,t,\\varepsilon)$"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Repeat the VDM continuous-time derivation, but with $x_t=F_\\varphi(x,t,\\varepsilon)$: the forward marginal is no longer Gaussian in closed form; what do you need, $\\partial_t F$ and $\\nabla_\\varepsilon F$?"
+    ]
    }
   },
   {
@@ -4695,7 +4901,10 @@
     "derive": [
      "Stochastic flow maps and why they make reward alignment cheap"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Use a flow map to jump to the end and evaluate the reward cheaply; how does stochasticity enter?"
+    ]
    }
   },
   {
@@ -4848,7 +5057,10 @@
     "derive": [
      "Flow maps on the simplex: how the semigroup condition carries over"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write the flow map of the simplex ODE and its semigroup condition; check that outputs stay on the simplex."
+    ]
    }
   },
   {
@@ -4893,6 +5105,9 @@
     ],
     "code": [
      "Binomial flow on toy count data (Poisson–gamma counts): closest to your isoform counts"
+    ],
+    "hints": [
+     "Thin counts: $x_t\\mid x_1\\sim\\mathrm{Bin}(x_1,\\alpha_t)$; derive the reverse step by Bayes and the corresponding loss."
     ]
    }
   },
@@ -4936,7 +5151,10 @@
     "derive": [
      "Put their taxonomy of posterior-sampling approximations into your notes"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Columns: what approximates $p_t(y\\mid x_t)$, extra cost, exact or not."
+    ]
    }
   },
   {
@@ -5034,7 +5252,10 @@
     "derive": [
      "Flow maps for CTMC dynamics; compare with categorical flow maps"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "For a CTMC the 'flow map' is a transition kernel $P_{s,t}$: Chapman–Kolmogorov replaces the semigroup property."
+    ]
    }
   },
   {
@@ -5166,7 +5387,10 @@
     "derive": [
      "One-step language modelling: continuous denoising + flow map"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Embed tokens continuously, learn the flow map of the denoising ODE, read off tokens after one jump."
+    ]
    }
   },
   {
@@ -5372,7 +5596,10 @@
     "derive": [
      "Gumbel-softmax interpolant and its velocity"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write the Gumbel-softmax density as a function of temperature $\\tau_t$ and derive the velocity from it."
+    ]
    }
   },
   {
@@ -6411,6 +6638,10 @@
     ],
     "code": [
      "Exact OT between two point clouds (linear_sum_assignment); plot the matching"
+    ],
+    "hints": [
+     "Monge is a Kantorovich problem with $\\pi=(\\mathrm{id},T)_\\#\\mu$. Duality: Lagrange multipliers $\\varphi,\\psi$ for the two marginal constraints.",
+     "Minimise $\\int_0^1\\!\\int\\|v\\|^2\\rho\\,dx\\,dt$ subject to the continuity equation; show any feasible path costs at least $W_2^2$ by Jensen along particle paths."
     ]
    }
   },
@@ -6441,6 +6672,10 @@
     ],
     "code": [
      "Log-domain Sinkhorn from scratch; vary $\\varepsilon$ and plot the coupling"
+    ],
+    "hints": [
+     "Lagrangian with multipliers $f,g$: the optimal plan is $\\pi=e^{(f\\oplus g-c)/\\varepsilon}$; Sinkhorn alternately fixes one marginal by solving for $f$ or $g$.",
+     "$\\mathrm{KL}(\\pi\\|R_{01})$ with $R_{01}\\propto e^{-\\|x-y\\|^2/2\\varepsilon}$ equals $\\tfrac{1}{2\\varepsilon}\\int\\|x-y\\|^2 d\\pi-H(\\pi)$ up to a constant."
     ]
    }
   },
@@ -6490,6 +6725,9 @@
     ],
     "code": [
      "SF2M on 2D: Sinkhorn coupling + bridges; learn velocity and score; sample the SDE"
+    ],
+    "hints": [
+     "Brownian bridges between $(x_0,x_1)$ have Gaussian marginals; take the probability-flow velocity of the mixture and add $\\tfrac{g^2}{2}\\nabla\\log p_t$ to get the SDE drift."
     ]
    }
   },
@@ -6557,6 +6795,9 @@
     ],
     "code": [
      "Gillespie simulation of a 3-state CTMC vs $e^{tQ}$"
+    ],
+    "hints": [
+     "$P(t+h)=P(t)P(h)$ and $P(h)=I+hQ+o(h)$; take $h\\to0$ on either side."
     ]
    }
   },
@@ -6584,7 +6825,10 @@
     "derive": [
      "Stationary distributions; reversibility and the time reversal of a CTMC"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Detailed balance $\\pi_iq_{ij}=\\pi_jq_{ji}$; the reversed chain has rates $\\hat q_{ij}=\\pi_j q_{ji}/\\pi_i$."
+    ]
    }
   },
   {
@@ -7131,6 +7375,9 @@
     ],
     "code": [
      "Product of two GMM experts with FKC weights + resampling vs naive score sum"
+    ],
+    "hints": [
+     "For $dx=b\\,dt+\\sigma dW$ with weights $dw=g(x,t)w\\,dt$, the weighted density solves Fokker–Planck plus a source term $g\\rho$; choose $g$ to make that equal to $\\partial_t$ of the target path."
     ]
    }
   },
@@ -7183,7 +7430,11 @@
      "Conditional → marginal vector field (the marginalisation trick)",
      "Continuity and Fokker–Planck equations from the ODE/SDE"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Show $u_t(x)=\\int u_t(x\\mid z)\\,\\frac{p_t(x\\mid z)p(z)}{p_t(x)}dz$ satisfies the continuity equation: multiply each conditional continuity equation by $p(z)$ and integrate over $z$.",
+     "Pair with a test function $\\varphi$: compute $\\frac{d}{dt}\\mathbb{E}[\\varphi(x_t)]$ (chain rule for the ODE, Itô for the SDE), then integrate by parts."
+    ]
    }
   },
   {
@@ -7210,6 +7461,9 @@
     ],
     "code": [
      "Fit the score of a 2D Gaussian with the Hyvärinen loss (exact divergence by autograd); compare with the true score"
+    ],
+    "hints": [
+     "Expand the square; only the cross term $-2\\int p\\,s_\\theta\\cdot\\nabla\\log p$ involves $p$'s score. Use $p\\nabla\\log p=\\nabla p$, then integrate by parts in each coordinate."
     ]
    }
   },
@@ -7236,7 +7490,11 @@
      "Change of variables through a composition of bijections",
      "Forward KL training = maximum likelihood"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Apply the one-map formula $p_x(x)=p_u(T^{-1}(x))\\,|\\det J_{T^{-1}}(x)|$ repeatedly; determinants of a composition multiply.",
+     "$\\mathrm{KL}(p_{\\text{data}}\\|p_\\theta)=-H(p_{\\text{data}})-\\mathbb{E}_{p_{\\text{data}}}\\log p_\\theta$; the first term does not depend on $\\theta$."
+    ]
    }
   },
   {
@@ -7265,6 +7523,9 @@
     ],
     "code": [
      "A small CNF trained by maximum likelihood on two moons with the Hutchinson trace"
+    ],
+    "hints": [
+     "$\\mathbb{E}[\\varepsilon\\varepsilon^\\top]=I$ and $\\varepsilon^\\top J\\varepsilon=\\operatorname{tr}(J\\varepsilon\\varepsilon^\\top)$. For the variance, compare Gaussian vs Rademacher $\\varepsilon$."
     ]
    }
   },
@@ -7292,6 +7553,9 @@
     ],
     "code": [
      "OU noising of a GMM, then reverse with the oracle score (Euler–Maruyama); check samples match the data"
+    ],
+    "hints": [
+     "Write the Fokker–Planck equation of the forward process, substitute $s=T-t$, and rewrite $\\tfrac{g^2}{2}\\Delta p=\\nabla\\cdot(g^2 p\\nabla\\log p)-\\tfrac{g^2}{2}\\Delta p$ so it reads as a forward Fokker–Planck equation in $s$."
     ]
    }
   },
@@ -7320,7 +7584,11 @@
      "The three equivalent forms of the objective ($x_0$, $\\varepsilon$, score)",
      "Tweedie’s formula for Gaussian noise"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "All three come from the same posterior mean $\\tilde\\mu(x_t,x_0)$: substitute $x_0$ via $\\varepsilon$, then via Tweedie.",
+     "Differentiate $p(x_t)=\\int\\mathcal{N}(x_t;\\alpha x_0,\\sigma^2 I)p(x_0)\\,dx_0$ with respect to $x_t$ and divide by $p(x_t)$."
+    ]
    }
   },
   {
@@ -7349,6 +7617,9 @@
     ],
     "code": [
      "Train with $\\lambda=g^2$ vs $\\lambda=\\sigma^2$; compare PF-ODE NLL"
+    ],
+    "hints": [
+     "Compare the forward and the model reverse SDE with Girsanov: KL between path measures = $\\tfrac12\\int\\mathbb{E}\\|\\text{drift difference}\\|^2/g^2\\,dt$; the drift difference is $g^2(s_\\theta-\\nabla\\log p_t)$."
     ]
    }
   },
@@ -7380,6 +7651,10 @@
     ],
     "code": [
      "DPM-Solver-1/-2 with the oracle GMM $\\varepsilon$; error vs NFE against a fine ODE solve"
+    ],
+    "hints": [
+     "PF-ODE in $\\varepsilon$-form is linear in $x$ plus a nonlinear term: multiply by the integrating factor $1/\\alpha_t$ and change time to $\\lambda$.",
+     "Freeze $\\hat\\varepsilon$ at the left endpoint inside the remaining integral $\\int e^{-\\lambda}d\\lambda$."
     ]
    }
   },
@@ -7409,7 +7684,11 @@
      "Gaussian FM ≡ DDIM: show the two ODEs coincide after reparametrisation",
      "FM vs diffusion losses as weightings"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write the FM velocity in terms of $\\hat x_1$; substitute $x=\\alpha_t\\bar x$ and show the FM ODE becomes the DDIM ODE in $\\bar\\sigma=\\sigma/\\alpha$.",
+     "Convert $\\|v-\\hat v\\|^2$ to $\\|\\varepsilon-\\hat\\varepsilon\\|^2$ and read off the factor as a function of $\\lambda$."
+    ]
    }
   },
   {
@@ -7438,6 +7717,9 @@
     ],
     "code": [
      "Toy super-resolution: $x_0$ = noisy/blurred $x_1$; coupled vs independent"
+    ],
+    "hints": [
+     "Redo the velocity derivation with $(x_0,x_1)\\sim\\pi$ instead of the product; what still holds and what assumed independence?"
     ]
    }
   },
@@ -7465,7 +7747,10 @@
     "derive": [
      "Static ↔ dynamic Schrödinger problem via disintegration of path measures"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Disintegrate $P=P_{01}\\otimes P^{xy}$ (endpoint law × bridges); KL splits into an endpoint KL plus a bridge KL, and the bridge KL can be set to 0."
+    ]
    }
   },
   {
@@ -7495,6 +7780,10 @@
     ],
     "code": [
      "Brownian bridge matching between two GMMs; two IMF iterations"
+    ],
+    "hints": [
+     "Markovian projection: the Markov process with the same marginals has drift $\\mathbb{E}[\\text{bridge drift}\\mid X_t]$ (same argument as flow matching).",
+     "At the SB, both projections leave the process unchanged; check that SB is both Markov and in the reciprocal class."
     ]
    }
   },
@@ -7525,6 +7814,10 @@
     ],
     "code": [
      "Distil your DDIM sampler 2× three times; quality vs steps"
+    ],
+    "hints": [
+     "Run two DDIM steps $t\\to t'\\to t''$ with the teacher; find $\\tilde x$ such that one student DDIM step $t\\to t''$ lands at the same point, by solving the DDIM update for $\\hat x$.",
+     "With $\\alpha^2+\\sigma^2=1$, set $v=\\frac{dx_t}{d\\phi}$ for $x_t=\\cos\\phi\\, x+\\sin\\phi\\,\\varepsilon$."
     ]
    }
   },
@@ -7552,7 +7845,10 @@
     "derive": [
      "Why drop the EMA teacher; pseudo-Huber loss; the N curriculum"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Look at what the EMA teacher does to the gradient in the continuous-time limit; pseudo-Huber: $\\sqrt{d^2+c^2}-c$ behaves like $\\ell_2$ near 0 and $\\ell_1$ far away."
+    ]
    }
   },
   {
@@ -7579,7 +7875,10 @@
     "derive": [
      "Any-to-any jump $G(x_t,t,s)$ and its relation to the flow map $X_{t,s}$"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "$G(x_t,t,s)=X_{t,s}(x_t)$: write the parameterisation $G=\\frac{s}{t}x_t+(1-\\frac{s}{t})g_\\theta$ and check $G(x,t,t)=x$ and $\\partial_s G|_{s=t}$ = the PF-ODE velocity."
+    ]
    }
   },
   {
@@ -7611,6 +7910,11 @@
     ],
     "code": [
      "Flow map on a GMM with the exact velocity (oracle score + your §fm formula); train $X_{s,t}$ with the Lagrangian loss; 1/2/4-step sampling"
+    ],
+    "hints": [
+     "Lagrangian: definition of the flow, $\\partial_t X_{s,t}=b_t(X_{s,t})$. Eulerian: differentiate $X_{s,t}(X_{u,s}(x))=X_{u,t}(x)$ in $s$.",
+     "Both sides solve the same ODE in $t$ with the same value at $t=u$: uniqueness of ODE solutions.",
+     "Parameterise $X_{s,t}(x)=x+(t-s)v_\\theta(x,s,t)$; square the Lagrangian residual and take the expectation over $(s,t)$ and $x\\sim\\rho_s$."
     ]
    }
   },
@@ -7640,6 +7944,9 @@
     ],
     "code": [
      "Shortcut model on 2D: 1/2/4/128-step samples"
+    ],
+    "hints": [
+     "Write the flow map over $2d$ as two flow maps over $d$; with $X_{t,t+d}(x)=x+d\\,s(x,t,d)$, divide by $2d$."
     ]
    }
   },
@@ -7669,6 +7976,9 @@
     ],
     "code": [
      "Tangent with \\texttt{torch.func.jvp} on a small net; check against finite differences"
+    ],
+    "hints": [
+     "TrigFlow: $x_t=\\cos t\\,x_0+\\sin t\\,z$ with $t\\in[0,\\pi/2]$. Differentiate the consistency condition $\\frac{d}{dt}f_\\theta(x_t,t)=0$ along the PF-ODE and use it as the training signal (stop-gradient on the tangent)."
     ]
    }
   },
@@ -7699,6 +8009,10 @@
     ],
     "code": [
      "MeanFlow noise $\\to$ moons: 1-step samples; check the identity numerically with the exact velocity (oracle score + your §fm formula)"
+    ],
+    "hints": [
+     "Start from $(t-r)\\,u(z_t,r,t)=\\int_r^t v(z_\\tau,\\tau)d\\tau$ and differentiate both sides in $t$ (product rule on the left). Compare with the Eulerian/Lagrangian equations of the flow map.",
+     "$\\frac{d}{dt}u(z_t,r,t)=\\partial_z u\\cdot v+\\partial_t u$: one JVP with tangent $(v,0,1)$ on inputs $(z,r,t)$."
     ]
    }
   },
@@ -7727,7 +8041,10 @@
     "derive": [
      "Their EMD/LMD objectives and how they reduce to consistency or flow-map distillation"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Write their objectives in the limit of small time steps and compare with the Eulerian and Lagrangian residuals."
+    ]
    }
   },
   {
@@ -7754,7 +8071,10 @@
     "derive": [
      "MeanFlow loss rewritten as a regression on the instantaneous velocity"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Rearrange the MeanFlow identity so that $v$ alone is on one side; the network's prediction of $u$ appears inside the 'predicted $v$'."
+    ]
    }
   },
   {
@@ -7781,7 +8101,10 @@
     "derive": [
      "Moment matching between $f(x_t,t,s)$ and $f(x_r,r,s)$; why MMD"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "If $f(\\cdot,t,s)$ and $f(\\cdot,r,s)$ push their inputs to the same distribution at $s$, the consistency holds in law; MMD compares distributions from samples, with no trajectories."
+    ]
    }
   },
   {
@@ -7808,7 +8131,10 @@
     "derive": [
      "Gradient of $\\mathrm{KL}(p_\\theta\\|p_{\\text{data}})$ as a difference of two scores (real $-$ fake)"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "$\\nabla_\\theta\\mathrm{KL}(p_\\theta\\|p)=\\mathbb{E}\\big[(\\nabla\\log p_\\theta(x)-\\nabla\\log p(x))\\,\\frac{\\partial x}{\\partial\\theta}\\big]$ for $x=G_\\theta(z)$; replace both scores with diffused versions at noise level $t$."
+    ]
    }
   },
   {
@@ -7836,7 +8162,10 @@
     "derive": [
      "Their functional gradient-flow analysis of the MeanFlow loss; where instability comes from"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Linearise the loss around the true flow map and look at the operator governing the error dynamics; where can its norm blow up (large $t-r$, large Jacobians)?"
+    ]
    }
   },
   {
@@ -7866,6 +8195,10 @@
     ],
     "code": [
      "Add controlled noise to the oracle score; plot sample MMD vs score $L^2$ error"
+    ],
+    "hints": [
+     "Girsanov: $\\mathrm{KL}(P\\|Q)=\\tfrac12\\mathbb{E}_P\\int_0^T\\|b_P-b_Q\\|^2/g^2\\,dt$ for two SDEs with the same noise.",
+     "Data-processing inequality on path measures, plus triangle inequality: initialise at $\\mathcal{N}(0,I)$ instead of $p_T$; Euler error; score error."
     ]
    }
   },
@@ -7893,7 +8226,10 @@
     "derive": [
      "Compare your notation table and connections with theirs; fill gaps"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Go through their notation chapter with your Table 1 next to it."
+    ]
    }
   },
   {
@@ -7920,7 +8256,10 @@
     "derive": [
      "Pick one open problem they list and write why it is hard"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Pick a problem connected to your work (counts, discrete data, manifolds)."
+    ]
    }
   },
   {
@@ -7945,7 +8284,8 @@
     "derive": [],
     "code": [
      "Small time-conditioned U-Net; train your DDPM code on MNIST (first image-scale run)"
-    ]
+    ],
+    "hints": []
    }
   },
   {
@@ -7972,7 +8312,10 @@
     "derive": [
      "Magnitude-preserving layers; post-hoc EMA via power-function profiles"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Track how weight and activation norms grow under Adam without normalisation; force $\\|w\\|$ fixed and use magnitude-preserving sums $\\frac{a+b}{\\sqrt2}$."
+    ]
    }
   },
   {
@@ -7999,7 +8342,10 @@
     "derive": [
      "The alignment loss between DiT hidden states and encoder features"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "The extra loss is a negative cosine similarity between a projection of hidden states and frozen encoder features of the clean image."
+    ]
    }
   },
   {
@@ -8028,6 +8374,9 @@
     ],
     "code": [
      "Reproduce the 1D Gaussian example: guided ODE vs the tilted target"
+    ],
+    "hints": [
+     "Write both the guided ODE and the ODE of the tilted density in a 1D Gaussian example; compare their means/variances at $t=0$."
     ]
    }
   },
@@ -8058,6 +8407,9 @@
     ],
     "code": [
      "On 2D: guide a trained model with an under-trained copy; compare with CFG"
+    ],
+    "hints": [
+     "In CFG replace the unconditional model by a weaker conditional one; think about where the two models disagree (low-density regions)."
     ]
    }
   },
@@ -8085,7 +8437,10 @@
     "derive": [
      "Backprop through the sampler; truncated gradients (DRaFT-K)"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Chain rule through the sampler; truncating to the last $K$ steps cuts most of the memory and variance."
+    ]
    }
   },
   {
@@ -8112,7 +8467,10 @@
     "derive": [
      "DPO loss for diffusion, with the ELBO in place of the likelihood"
     ],
-    "code": []
+    "code": [],
+    "hints": [
+     "Replace $\\log\\pi(y)$ in DPO by the ELBO; the per-step KL terms become differences of denoising losses between policy and reference."
+    ]
    }
   }
  ]
