@@ -45,14 +45,21 @@
    "key": "jeffrey",
    "pass": 1,
    "prereqs": [],
-   "seq": 2,
+   "seq": -27.5,
    "source": "canon",
    "title": "Towards More General Control of Diffusion Models Using Jeffrey Guidance",
    "track": "GRP",
    "url": "https://arxiv.org/abs/2606.13240",
    "why": "Jes (recent): guidance via Jeffrey's rule of conditioning.",
    "year": 2026,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "What Jeffrey’s rule of conditioning changes compared with standard conditioning; the resulting guidance term"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Nakkiran et al.",
@@ -61,14 +68,24 @@
    "key": "nakkiran24",
    "pass": 1,
    "prereqs": [],
-   "seq": 3,
+   "seq": -100.0,
    "source": "zotero",
    "title": "Step-by-Step Diffusion: An Elementary Tutorial",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2406.08929",
    "why": "Gentle, self-contained derivation of diffusion and flow matching. Best on-ramp before the original papers.",
    "year": 2024,
-   "zotero": "43RUVM4N"
+   "zotero": "43RUVM4N",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Why a small reverse step $p(x_{t-\\Delta}\\mid x_t)$ is close to Gaussian (their key lemma)",
+     "DDPM and DDIM samplers as stochastic vs deterministic versions of the same reverse step"
+    ],
+    "code": [
+     "Train $\\mathbb{E}[x_{t-\\Delta}\\mid x_t]$ on 2D GMM data; sample with both samplers and compare to the data"
+    ]
+   }
   },
   {
    "authors": "Alammar",
@@ -237,14 +254,24 @@
    "key": "neuralode",
    "pass": 1,
    "prereqs": [],
-   "seq": 13,
+   "seq": -96.0,
    "source": "canon",
    "title": "Neural Ordinary Differential Equations",
    "track": "DIF",
    "url": "https://arxiv.org/abs/1806.07366",
    "why": "Continuous-time flows and the instantaneous change of variables. Flow matching trains exactly these models without simulation.",
    "year": 2018,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "tool",
+    "derive": [
+     "Instantaneous change of variables: $\\frac{d}{dt}\\log p(x_t)=-\\nabla\\!\\cdot f(x_t,t)$",
+     "Adjoint ODE for $a(t)=\\partial L/\\partial x_t$ (sketch)"
+    ],
+    "code": [
+     "Integrate a known field (rotation + contraction) with Euler/Heun; track log-density with the exact divergence and compare to the closed form"
+    ]
+   }
   },
   {
    "authors": "Vaswani et al.",
@@ -292,14 +319,24 @@
    "prereqs": [
     "neuralode"
    ],
-   "seq": 16,
+   "seq": -77.0,
    "source": "zotero",
    "title": "Flow Straight and Fast: Rectified Flow",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2209.03003",
    "why": "Independent derivation of flow matching with straight paths and reflow.",
    "year": 2023,
-   "zotero": "D8FV95JJ"
+   "zotero": "D8FV95JJ",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Rectification preserves marginals and does not increase convex transport cost",
+     "Straight paths make one Euler step exact"
+    ],
+    "code": [
+     "Rectified flow GMM → two moons; reflow once; compare 1-step samples and path straightness"
+    ]
+   }
   },
   {
    "authors": "Peis, Olmos & Frellsen",
@@ -400,14 +437,23 @@
    "key": "vincent11",
    "pass": 1,
    "prereqs": [],
-   "seq": 22,
+   "seq": -97.0,
    "source": "canon",
    "title": "A Connection Between Score Matching and Denoising Autoencoders",
    "track": "DIF",
    "url": "https://doi.org/10.1162/NECO_a_00142",
    "why": "Denoising score matching: why predicting noise is the same as learning the score.",
    "year": 2011,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "score",
+    "derive": [
+     "Denoising score matching = explicit score matching + constant"
+    ],
+    "code": [
+     "DSM on a GMM at one noise level; compare with the oracle GMM.noised(...).score"
+    ]
+   }
   },
   {
    "authors": "Blencowe",
@@ -438,14 +484,23 @@
    "key": "lazyinterp",
    "pass": 1,
    "prereqs": [],
-   "seq": 24,
+   "seq": -69.0,
    "source": "canon",
    "title": "Fast Sampling for Flows and Diffusions with Lazy and Point Mass Stochastic Interpolants",
    "track": "GRP",
    "url": "https://arxiv.org/abs/2602.03789",
    "why": "Gabriel Damsholt (group). Jes (recent): interpolant design for fast sampling.",
    "year": 2026,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "Their lazy / point-mass interpolant and the bound that explains faster sampling"
+    ],
+    "code": [
+     "Reproduce their 2D toy: sampling error vs steps, standard vs lazy interpolant"
+    ]
+   }
   },
   {
    "authors": "Song & Ermon",
@@ -456,14 +511,23 @@
    "prereqs": [
     "vincent11"
    ],
-   "seq": 25,
+   "seq": -91.0,
    "source": "canon",
    "title": "Generative Modeling by Estimating Gradients of the Data Distribution",
    "track": "DIF",
    "url": "https://arxiv.org/abs/1907.05600",
    "why": "Score-based models with annealed Langevin sampling, the second root of modern diffusion.",
    "year": 2019,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "score",
+    "derive": [
+     "Langevin dynamics samples $p$; why annealing over $\\sigma$ helps in low-density regions"
+    ],
+    "code": [
+     "Noise-conditional score net on a GMM with a geometric $\\sigma$ ladder; annealed Langevin; vary the step size"
+    ]
+   }
   },
   {
    "authors": "Devlin et al.",
@@ -512,14 +576,21 @@
    "key": "supguid",
    "pass": 1,
    "prereqs": [],
-   "seq": 28,
+   "seq": -26.75,
    "source": "zotero",
    "title": "Supervised Guidance Training for Infinite-Dimensional Diffusion Models",
    "track": "GRP",
    "url": "https://arxiv.org/abs/2601.20756",
    "why": "Libby Baker (group). Jes (recent): guidance training in function space. In your Zotero.",
    "year": 2026,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Supervised guidance training objective; what changes in infinite dimensions"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Rives et al.",
@@ -582,14 +653,25 @@
    "prereqs": [
     "nakkiran24"
    ],
-   "seq": 32,
+   "seq": -90.0,
    "source": "zotero",
    "title": "Denoising Diffusion Probabilistic Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2006.11239",
    "why": "The paper that made diffusion work on images. Noise-prediction loss and the variance schedule.",
    "year": 2020,
-   "zotero": "H93T7ELP"
+   "zotero": "H93T7ELP",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Posterior $q(x_{t-1}\\mid x_t,x_0)$: mean and variance",
+     "ELBO $\\to$ weighted $\\varepsilon$-loss; what the \"simple\" loss drops",
+     "$\\varepsilon$, $x_0$ and the score are affine in each other"
+    ],
+    "code": [
+     "DDPM ($T=1000$) on 2D data: $\\varepsilon$-prediction training and ancestral sampling"
+    ]
+   }
   },
   {
    "authors": "Bray, Pimentel, Melsted & Pachter",
@@ -638,14 +720,24 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 35,
+   "seq": -88.0,
    "source": "zotero",
    "title": "Denoising Diffusion Implicit Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2010.02502",
    "why": "Deterministic, fast sampling from a DDPM-trained model; the probability-flow idea in discrete time.",
    "year": 2021,
-   "zotero": "REGJVL5K"
+   "zotero": "REGJVL5K",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Non-Markovian forward family with the same marginals $q(x_t\\mid x_0)$",
+     "$\\sigma=0$ update = Euler step of an ODE in $(x/\\alpha,\\ \\sigma/\\alpha)$"
+    ],
+    "code": [
+     "Reuse the DDPM model; sample with DDIM at 10/50/1000 steps; quality vs steps"
+    ]
+   }
   },
   {
    "authors": "Brown et al.",
@@ -731,14 +823,21 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 40,
+   "seq": -17.75,
    "source": "zotero",
    "title": "Argmax Flows and Multinomial Diffusion",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2102.05379",
    "why": "First diffusion on categorical data with a multinomial noise process.",
    "year": 2021,
-   "zotero": "ER2ZCAZ8"
+   "zotero": "ER2ZCAZ8",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Multinomial diffusion kernel and its posterior $q(x_{t-1}\\mid x_t,x_0)$"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Soneson, Love & Robinson",
@@ -787,14 +886,26 @@
     "ncsn",
     "ddpm"
    ],
-   "seq": 43,
+   "seq": -86.0,
    "source": "zotero",
    "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2011.13456",
    "why": "Unifies DDPM and NCSN as SDEs; reverse-time SDE and probability-flow ODE. Central reference.",
    "year": 2021,
-   "zotero": "3S3XKY9I"
+   "zotero": "3S3XKY9I",
+   "study": {
+    "sec": "sde",
+    "derive": [
+     "VP and VE SDEs as limits of DDPM and NCSN",
+     "Probability-flow ODE from Fokker–Planck",
+     "Exact likelihood through the PF-ODE"
+    ],
+    "code": [
+     "VP-SDE on a GMM with the oracle score: reverse SDE vs PF-ODE samples and paths",
+     "PF-ODE log-likelihood vs the true GMM log-density"
+    ]
+   }
   },
   {
    "authors": "Lipman et al.",
@@ -806,14 +917,26 @@
     "neuralode",
     "scoresde"
    ],
-   "seq": 44,
+   "seq": -76.0,
    "source": "zotero",
    "title": "Flow Matching for Generative Modeling",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2210.02747",
    "why": "Simulation-free training of continuous normalizing flows via conditional paths. Core paper.",
    "year": 2023,
-   "zotero": "PT6JTCWN"
+   "zotero": "PT6JTCWN",
+   "study": {
+    "sec": "fm",
+    "derive": [
+     "Marginal vector field from conditional fields: $u_t(x)=\\mathbb{E}[u_t(x\\mid x_1)\\mid x_t=x]$",
+     "$\\nabla_\\theta\\mathcal{L}_{\\text{CFM}}=\\nabla_\\theta\\mathcal{L}_{\\text{FM}}$",
+     "Conditional OT path: $u_t(x\\mid x_1)$"
+    ],
+    "code": [
+     "CFM from $\\mathcal{N}(0,I)$ to two moons; Euler sampling",
+     "Compare the learned velocity with the exact one built from the oracle score and your formula (notes §fm)"
+    ]
+   }
   },
   {
    "authors": "Vitting-Seerup & Sandelin",
@@ -845,14 +968,21 @@
    "key": "smcguid",
    "pass": 1,
    "prereqs": [],
-   "seq": 46,
+   "seq": -8.0,
    "source": "zotero",
    "title": "Debiasing Guidance for Discrete Diffusion with Sequential Monte Carlo",
    "track": "GRP",
    "url": "https://arxiv.org/abs/2502.06079",
    "why": "Paul Jeha (group) is a co-author. Jes is a co-author. SMC correction for biased discrete guidance.",
    "year": 2025,
-   "zotero": "2WK6D5LJ"
+   "zotero": "2WK6D5LJ",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "SMC weights for guided discrete diffusion; where the bias comes from"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Ho & Salimans",
@@ -863,14 +993,24 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 47,
+   "seq": -79.0,
    "source": "canon",
    "title": "Classifier-Free Diffusion Guidance",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2207.12598",
    "why": "The conditioning trick used in nearly every conditional diffusion and flow model today.",
    "year": 2022,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "CFG as the score of $p(x)\\,p(c\\mid x)^w$",
+     "Why the guided ODE is not the PF-ODE of that tilted density"
+    ],
+    "code": [
+     "Conditional/unconditional denoiser with label dropout on toy classes; sweep $w$ and watch modes collapse"
+    ]
+   }
   },
   {
    "authors": "Houlsby et al.",
@@ -918,14 +1058,25 @@
     "lipman23",
     "scoresde"
    ],
-   "seq": 50,
+   "seq": -71.0,
    "source": "zotero",
    "title": "Stochastic Interpolants: A Unifying Framework for Flows and Diffusions",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2303.08797",
    "why": "The general framework connecting flows, diffusions and bridges. Long; read sections 2-4 first.",
    "year": 2023,
-   "zotero": "76E3R6C7"
+   "zotero": "76E3R6C7",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "$b_t(x)=\\mathbb{E}[\\dot\\alpha_t x_0+\\dot\\beta_t x_1+\\dot\\gamma_t z\\mid x_t=x]$ and $\\nabla\\log\\rho_t(x)=-\\gamma_t^{-1}\\mathbb{E}[z\\mid x_t=x]$",
+     "Transport equation and the SDE family with any diffusion $\\varepsilon(t)$",
+     "Losses for $b$ and for the denoiser $\\eta_z$"
+    ],
+    "code": [
+     "Interpolant with $\\gamma(t)=\\sqrt{2t(1-t)}$ between two GMMs; learn $b$ and $\\eta_z$; sample the ODE and SDEs for several $\\varepsilon$"
+    ]
+   }
   },
   {
    "authors": "Baker, Schauer & Sommer",
@@ -938,14 +1089,21 @@
    "key": "bakerbridges",
    "pass": 1,
    "prereqs": [],
-   "seq": 51,
+   "seq": -58.0,
    "source": "canon",
    "title": "Score matching for bridges without learning time-reversals",
    "track": "GRP",
    "url": "https://arxiv.org/abs/2407.15455",
    "why": "Libby Baker (group): conditioning diffusion processes on endpoints without learning a reverse process. Bridges are central to her work.",
    "year": 2024,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Score matching for endpoint-conditioned diffusion bridges without learning the time reversal"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Austin et al.",
@@ -956,14 +1114,23 @@
    "prereqs": [
     "argmax"
    ],
-   "seq": 52,
+   "seq": -17.0,
    "source": "zotero",
    "title": "Structured Denoising Diffusion Models in Discrete State-Spaces (D3PM)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2107.03006",
    "why": "General transition matrices (uniform, absorbing/mask). Foundation of masked diffusion.",
    "year": 2021,
-   "zotero": "QMGIHIDL"
+   "zotero": "QMGIHIDL",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Discrete ELBO with transition matrices $Q_t$; uniform vs absorbing $Q$"
+    ],
+    "code": [
+     "Absorbing D3PM on short sequences from a known Markov chain; compare sample statistics"
+    ]
+   }
   },
   {
    "authors": "Li et al.",
@@ -1011,32 +1178,49 @@
    "prereqs": [
     "scoresde"
    ],
-   "seq": 55,
+   "seq": -26.0,
    "source": "zotero",
    "title": "Understanding Reinforcement Learning-Based Fine-Tuning of Diffusion Models: A Tutorial and Review",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2407.13734",
    "why": "Map of the reward fine-tuning landscape for diffusion models.",
    "year": 2024,
-   "zotero": "7CBJFTG4"
+   "zotero": "7CBJFTG4",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "KL-regularised reward maximisation: $p^\\star(x)\\propto p(x)\\,e^{r(x)/\\alpha}$",
+     "Optimal-control view: value function and the soft-optimal drift"
+    ],
+    "code": [
+     "2D: exact tilted density for a reward $r(x)$ by importance resampling (ground truth for later notebooks)"
+    ]
+   }
   },
   {
    "authors": "Rombach et al.",
    "byJes": false,
    "inZotero": true,
    "key": "ldm",
-   "pass": 1,
+   "pass": 2,
    "prereqs": [
     "ddpm"
    ],
-   "seq": 56,
+   "seq": -78.0,
    "source": "zotero",
    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2112.10752",
    "why": "Diffusion in an autoencoder's latent space (Stable Diffusion). Template for latent single-cell diffusion too.",
    "year": 2022,
-   "zotero": "FTF5VFD6"
+   "zotero": "FTF5VFD6",
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "Two-stage objective: autoencoder + diffusion in latent space; role of the KL/VQ regulariser"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Tong et al.",
@@ -1048,14 +1232,24 @@
     "lipman23",
     "ot-1"
    ],
-   "seq": 57,
+   "seq": -64.0,
    "source": "zotero",
    "title": "Improving and generalizing flow-based generative models with minibatch optimal transport",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2302.00482",
    "why": "Conditional flow matching with OT couplings; used widely in single-cell trajectory work.",
    "year": 2024,
-   "zotero": "AFHBHC5X"
+   "zotero": "AFHBHC5X",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Minibatch OT as a data-dependent coupling; marginal velocity under $\\pi$",
+     "Exact OT and $\\sigma\\to0$ give straight paths"
+    ],
+    "code": [
+     "OT-CFM vs I-CFM on 8 Gaussians → moons: path length and NFE needed"
+    ]
+   }
   },
   {
    "authors": "Qi et al.",
@@ -1084,14 +1278,24 @@
    "prereqs": [
     "scoresde"
    ],
-   "seq": 59,
+   "seq": -82.0,
    "source": "zotero",
    "title": "Elucidating the Design Space of Diffusion-Based Generative Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2206.00364",
    "why": "Separates the design choices (noise schedule, preconditioning, sampler). The reference for practical diffusion.",
    "year": 2022,
-   "zotero": "ITWP5UZ6"
+   "zotero": "ITWP5UZ6",
+   "study": {
+    "sec": "sde",
+    "derive": [
+     "ODE in $\\sigma$: $\\frac{dx}{d\\sigma}=\\frac{x-D(x;\\sigma)}{\\sigma}$",
+     "Preconditioning $c_{\\text{skip}}, c_{\\text{out}}, c_{\\text{in}}$ from unit-variance conditions"
+    ],
+    "code": [
+     "EDM-preconditioned denoiser on 2D; Heun with $\\rho=7$ steps vs Euler at the same NFE"
+    ]
+   }
   },
   {
    "authors": "Hu et al.",
@@ -1138,14 +1342,21 @@
    "prereqs": [
     "lipman23"
    ],
-   "seq": 62,
+   "seq": -73.0,
    "source": "zotero",
    "title": "Flow Matching Guide and Code",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2412.06264",
    "why": "Consolidated reference from Meta covering continuous, Riemannian and discrete flow matching.",
    "year": 2024,
-   "zotero": "HCIW7XLW"
+   "zotero": "HCIW7XLW",
+   "study": {
+    "sec": "fm",
+    "derive": [
+     "Gaussian-path velocity $u_t(x)=a_t x+b_t\\,\\mathbb{E}[x_1\\mid x_t=x]$"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Abramson et al.",
@@ -1176,14 +1387,24 @@
     "d3pm",
     "norris-2"
    ],
-   "seq": 64,
+   "seq": -16.25,
    "source": "zotero",
    "title": "A Continuous Time Framework for Discrete Denoising Models",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2205.14987",
    "why": "CTMC formulation of discrete diffusion; rate matrices and tau-leaping.",
    "year": 2022,
-   "zotero": "PASJT48L"
+   "zotero": "PASJT48L",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Reverse CTMC rates $\\hat R_t(x,y)=R_t(y,x)\\,\\frac{q_t(y)}{q_t(x)}$",
+     "Continuous-time ELBO"
+    ],
+    "code": [
+     "Reverse a uniform-rate CTMC on a small state space with exact ratios; tau-leaping"
+    ]
+   }
   },
   {
    "authors": "Avsec et al.",
@@ -1233,14 +1454,24 @@
     "lipman23",
     "uehara"
    ],
-   "seq": 67,
+   "seq": -22.25,
    "source": "zotero",
    "title": "Adjoint Matching: Fine-tuning Flow and Diffusion Generative Models with Memoryless Stochastic Optimal Control",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2409.08861",
    "why": "Principled reward fine-tuning via stochastic optimal control.",
    "year": 2025,
-   "zotero": "6B7EGDNN"
+   "zotero": "6B7EGDNN",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Memoryless noise schedule: why the tilted target needs it",
+     "Lean adjoint ODE and the adjoint-matching loss"
+    ],
+    "code": [
+     "Adjoint matching on 2D; compare with the exact tilted density from the Uehara notebook"
+    ]
+   }
   },
   {
    "authors": "Peebles & Xie",
@@ -1249,17 +1480,28 @@
    "key": "dit",
    "pass": 1,
    "prereqs": [
-    "ldm",
-    "vaswani17"
+    "ldm"
    ],
-   "seq": 68,
+   "seq": -37.25,
    "source": "canon",
    "title": "Scalable Diffusion Models with Transformers",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2212.09748",
    "why": "Replaces the U-Net with a transformer backbone (DiT); now the default architecture.",
    "year": 2023,
-   "zotero": ""
+   "zotero": "",
+   "background": [
+    "vaswani17"
+   ],
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "adaLN-Zero: why zero-init makes each block start as the identity"
+    ],
+    "code": [
+     "Patchify + adaLN-Zero DiT block; swap it into the MNIST model"
+    ]
+   }
   },
   {
    "authors": "Holderrieth et al.",
@@ -1271,14 +1513,21 @@
     "lipman23",
     "ctdd"
    ],
-   "seq": 69,
+   "seq": -72.0,
    "source": "zotero",
    "title": "Generator Matching: Generative modeling with arbitrary Markov processes",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2410.20587",
    "why": "Unifies diffusion, flow and jump processes via the Markov generator. Connects continuous and discrete.",
    "year": 2025,
-   "zotero": "W4DHZGBF"
+   "zotero": "W4DHZGBF",
+   "study": {
+    "sec": "fm",
+    "derive": [
+     "Generator of a Markov process; Kolmogorov forward equation; conditional → marginal generator"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Pardo-Palacios et al.",
@@ -1401,14 +1650,21 @@
    "prereqs": [
     "ctdd"
    ],
-   "seq": 76,
+   "seq": -15.5,
    "source": "zotero",
    "title": "Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution (SEDD)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2310.16834",
    "why": "Concrete score / ratio matching; first discrete diffusion LM competitive with GPT-2.",
    "year": 2024,
-   "zotero": "2XFBHFW7"
+   "zotero": "2XFBHFW7",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Concrete score $\\frac{p_t(y)}{p_t(x)}$; score-entropy loss and its denoising form"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Song et al.",
@@ -1439,14 +1695,23 @@
     "ctdd",
     "cfg"
    ],
-   "seq": 78,
+   "seq": -8.75,
    "source": "zotero",
    "title": "Unlocking Guidance for Discrete State-Space Diffusion and Flow Models",
    "track": "CTRL",
    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/597254dc45be8c166d3ccf0ba2d56325-Abstract-Conference.html",
    "why": "Classifier and classifier-free guidance for CTMC-based models; protein applications.",
    "year": 2025,
-   "zotero": "VSIZBA86"
+   "zotero": "VSIZBA86",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Guidance for CTMC rates: tilting by $\\big(p(c\\mid y)/p(c\\mid x)\\big)^\\gamma$"
+    ],
+    "code": [
+     "Guide the toy masked model toward a class; compare with the exact conditional"
+    ]
+   }
   },
   {
    "authors": "Bradley & Anczuków",
@@ -1529,14 +1794,23 @@
    "prereqs": [
     "d3pm"
    ],
-   "seq": 83,
+   "seq": -14.75,
    "source": "zotero",
    "title": "Simple and Effective Masked Diffusion Language Models (MDLM)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2406.07524",
    "why": "Masked diffusion reduces to a weighted mix of MLM losses. Clean and widely used.",
    "year": 2024,
-   "zotero": "QJWMIWNA"
+   "zotero": "QJWMIWNA",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Masked-diffusion ELBO = weighted masked-LM cross-entropy"
+    ],
+    "code": [
+     "Masked diffusion on toy sequences (e.g. sorted digit strings); check the ELBO estimate"
+    ]
+   }
   },
   {
    "authors": "Bose et al.",
@@ -1567,14 +1841,21 @@
     "ctdd",
     "lipman23"
    ],
-   "seq": 85,
+   "seq": -12.5,
    "source": "zotero",
    "title": "Generative Flows on Discrete State-Spaces (Multiflow)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2402.04997",
    "why": "Discrete flow models; joint sequence-structure protein generation.",
    "year": 2024,
-   "zotero": "UV46NAS9"
+   "zotero": "UV46NAS9",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Conditional rate matrices for a chosen path; marginal rates as a conditional expectation"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Hayes et al.",
@@ -1604,14 +1885,23 @@
    "prereqs": [
     "multiflow"
    ],
-   "seq": 87,
+   "seq": -11.75,
    "source": "zotero",
    "title": "Discrete Flow Matching",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2407.15595",
    "why": "Discrete flow matching with general probability paths, scaled to code generation.",
    "year": 2024,
-   "zotero": "66FF5HU7"
+   "zotero": "66FF5HU7",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Discrete probability velocities; mixture paths; the DFM loss"
+    ],
+    "code": [
+     "DFM with a mixture path on toy sequences; compare with masked diffusion"
+    ]
+   }
   },
   {
    "authors": "Ule & Blencowe",
@@ -1709,14 +1999,21 @@
    "prereqs": [
     "neuralode"
    ],
-   "seq": 93,
+   "seq": -75.0,
    "source": "zotero",
    "title": "Building Normalizing Flows with Stochastic Interpolants",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2209.15571",
    "why": "The first interpolant paper; deterministic case.",
    "year": 2023,
-   "zotero": "GQ3FJR3D"
+   "zotero": "GQ3FJR3D",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "Velocity of an interpolant $x_t=I(t,x_0,x_1)$ as $\\mathbb{E}[\\partial_t I\\mid x_t]$; the quadratic loss"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "He et al.",
@@ -1765,14 +2062,21 @@
    "prereqs": [
     "mdlm"
    ],
-   "seq": 96,
+   "seq": -14.0,
    "source": "zotero",
    "title": "Simplified and Generalized Masked Diffusion for Discrete Data (MD4)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2406.04329",
    "why": "Companion to MDLM with a continuous-time ELBO and state-dependent schedules.",
    "year": 2024,
-   "zotero": "KNBKEBJ8"
+   "zotero": "KNBKEBJ8",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Same ELBO in continuous time; schedule invariance (compare VDM)"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Weatheritt, Sterne-Weiler & Blencowe",
@@ -1835,14 +2139,21 @@
    "prereqs": [
     "cfg"
    ],
-   "seq": 100,
+   "seq": -32.75,
    "source": "zotero",
    "title": "Guidance: a cheat code for diffusion models (blog)",
    "track": "CTRL",
    "url": "https://sander.ai/2022/05/26/guidance.html",
    "why": "Intuition for why guidance works and what it does to the distribution.",
    "year": 2022,
-   "zotero": "WA5UJZEP"
+   "zotero": "WA5UJZEP",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Guidance as sharpening p(c|x) with temperature 1/w"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Dinh, Sohl-Dickstein & Bengio",
@@ -1872,14 +2183,23 @@
     "interpolants",
     "dit"
    ],
-   "seq": 102,
+   "seq": -35.75,
    "source": "zotero",
    "title": "SiT: Exploring Flow and Diffusion-based Generative Models with Scalable Interpolant Transformers",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2401.08740",
    "why": "Ablates interpolant design choices at scale on top of DiT.",
    "year": 2024,
-   "zotero": "WRFL446X"
+   "zotero": "WRFL446X",
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "Design space: interpolant × prediction target × sampler (ODE vs SDE with chosen diffusion)"
+    ],
+    "code": [
+     "On MNIST: linear vs GVP interpolant, v- vs score-prediction"
+    ]
+   }
   },
   {
    "authors": "Lambourne et al.",
@@ -1926,14 +2246,21 @@
    "key": "sohl15",
    "pass": 2,
    "prereqs": [],
-   "seq": 105,
+   "seq": -92.0,
    "source": "zotero",
    "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
    "track": "DIF",
    "url": "https://arxiv.org/abs/1503.03585",
    "why": "The original diffusion probabilistic model. Read for the historical framing.",
    "year": 2015,
-   "zotero": "SAQ3VXH5"
+   "zotero": "SAQ3VXH5",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Many small Gaussian steps → ELBO as a sum of KLs between Gaussians"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Kaplan et al.",
@@ -1981,14 +2308,23 @@
     "rectflow",
     "dit"
    ],
-   "seq": 108,
+   "seq": -35.0,
    "source": "canon",
    "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2403.03206",
    "why": "Stable Diffusion 3: rectified flow at scale, timestep sampling choices that matter.",
    "year": 2024,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "Logit-normal timestep sampling as a loss weighting"
+    ],
+    "code": [
+     "Plot its effective weighting next to the Kingma & Gao weightings"
+    ]
+   }
   },
   {
    "authors": "Senetaire, Jeha, Mattei & Frellsen",
@@ -2034,14 +2370,21 @@
    "prereqs": [
     "dfm"
    ],
-   "seq": 111,
+   "seq": -11.0,
    "source": "zotero",
    "title": "Flow Matching with General Discrete Paths: A Kinetic-Optimal Perspective",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2412.03487",
    "why": "How to choose discrete paths and velocities; beyond masking.",
    "year": 2025,
-   "zotero": "GBVVX3BD"
+   "zotero": "GBVVX3BD",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Kinetic-optimal velocities for a given discrete path"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Barbosa-Morais et al.",
@@ -2106,14 +2449,23 @@
    "prereqs": [
     "scoresde"
    ],
-   "seq": 115,
+   "seq": -30.5,
    "source": "zotero",
    "title": "Diffusion Posterior Sampling for General Noisy Inverse Problems",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2209.14687",
    "why": "Training-free conditioning via approximate posterior scores.",
    "year": 2023,
-   "zotero": "W6TS5WA5"
+   "zotero": "W6TS5WA5",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "$\\nabla\\log p_t(y\\mid x_t)\\approx\\nabla\\log p(y\\mid\\hat x_0(x_t))$ via Tweedie; when the approximation fails"
+    ],
+    "code": [
+     "2D inpainting (observe $x^{(1)}$); DPS samples vs the exact GMM posterior"
+    ]
+   }
   },
   {
    "authors": "Nichol & Dhariwal",
@@ -2124,14 +2476,24 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 116,
+   "seq": -87.0,
    "source": "canon",
    "title": "Improved Denoising Diffusion Probabilistic Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2102.09672",
    "why": "Learned variances and cosine schedule; practical training details.",
    "year": 2021,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Learned variance and the $L_{\\mathrm{vlb}}$ term",
+     "Cosine schedule: $\\bar\\alpha_t$ and $\\log\\mathrm{SNR}(t)$"
+    ],
+    "code": [
+     "Plot $\\log\\mathrm{SNR}(t)$ for linear vs cosine schedules"
+    ]
+   }
   },
   {
    "authors": "Klein, Krämer & Noé",
@@ -2195,19 +2557,31 @@
    "byJes": false,
    "inZotero": true,
    "key": "vdm",
-   "pass": 2,
+   "pass": 1,
    "prereqs": [
-    "ddpm",
-    "vae13"
+    "ddpm"
    ],
-   "seq": 120,
+   "seq": -84.0,
    "source": "zotero",
    "title": "Variational Diffusion Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2107.00630",
    "why": "Diffusion as a VAE with continuous time and SNR parameterisation; clean likelihood view.",
    "year": 2021,
-   "zotero": "KNJHU5YE"
+   "zotero": "KNJHU5YE",
+   "background": [
+    "vae13"
+   ],
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Continuous-time ELBO: $-\\tfrac12\\int_0^1 \\mathrm{SNR}'(t)\\,\\|x-\\hat x_\\theta(z_t;t)\\|^2\\,dt$",
+     "The ELBO depends on the schedule only through its SNR endpoints"
+    ],
+    "code": [
+     "Same denoiser, two schedules with equal SNR endpoints → same loss estimate (different variance)"
+    ]
+   }
   },
   {
    "authors": "Hoffmann et al.",
@@ -2255,14 +2629,21 @@
     "scoresde",
     "ot-2"
    ],
-   "seq": 123,
+   "seq": -61.0,
    "source": "canon",
    "title": "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2106.01357",
    "why": "Bridging two arbitrary distributions; the Schrödinger bridge view of generative modelling.",
    "year": 2021,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "IPF as alternating half-bridge projections; how DSB learns each half-bridge"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Jeha et al.",
@@ -2313,14 +2694,21 @@
     "lipman23",
     "argmax"
    ],
-   "seq": 126,
+   "seq": -10.25,
    "source": "zotero",
    "title": "Dirichlet Flow Matching with Applications to DNA Sequence Design",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2402.05841",
    "why": "Flow matching on the simplex; relevant for compositional data like isoform fractions.",
    "year": 2024,
-   "zotero": "P8W45DM9"
+   "zotero": "P8W45DM9",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Dirichlet paths on the simplex and their velocity"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "GTEx Consortium",
@@ -2383,14 +2771,23 @@
    "prereqs": [
     "dps"
    ],
-   "seq": 130,
+   "seq": -29.75,
    "source": "canon",
    "title": "Practical and Asymptotically Exact Conditional Sampling in Diffusion Models (TDS)",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2306.17775",
    "why": "SMC-based conditional sampling; applied to motif scaffolding.",
    "year": 2023,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Twisted SMC: proposal, twisting functions, incremental weights"
+    ],
+    "code": [
+     "Twisted SMC on the same 2D inpainting; compare its bias with DPS"
+    ]
+   }
   },
   {
    "authors": "Dhariwal & Nichol",
@@ -2401,14 +2798,23 @@
    "prereqs": [
     "iddpm"
    ],
-   "seq": 131,
+   "seq": -80.0,
    "source": "zotero",
    "title": "Diffusion Models Beat GANs on Image Synthesis",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2105.05233",
    "why": "Architecture improvements and classifier guidance.",
    "year": 2021,
-   "zotero": "5F3QCPP6"
+   "zotero": "5F3QCPP6",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Classifier guidance: $\\nabla\\log p(x\\mid y)=\\nabla\\log p(x)+\\nabla\\log p(y\\mid x)$, with scale $w$"
+    ],
+    "code": [
+     "GMM with class = component; exact $p(y\\mid x_t)$; guided sampling at $w=1,3$"
+    ]
+   }
   },
   {
    "authors": "Tang",
@@ -2420,14 +2826,21 @@
     "dsb",
     "interpolants"
    ],
-   "seq": 132,
+   "seq": -57.0,
    "source": "zotero",
    "title": "Foundations of Schrödinger Bridges for Generative Modeling",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2603.18992",
    "why": "Recent tutorial-style consolidation of the Schrödinger bridge literature.",
    "year": 2026,
-   "zotero": "63F8SFNB"
+   "zotero": "63F8SFNB",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Their unifying view: place DSB, DSBM and SF2M in one table in your notes"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Wen et al.",
@@ -2472,18 +2885,28 @@
    "byJes": false,
    "inZotero": false,
    "key": "consistency",
-   "pass": 2,
+   "pass": 1,
    "prereqs": [
     "scoresde"
    ],
-   "seq": 135,
+   "seq": -55.0,
    "source": "canon",
    "title": "Consistency Models",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2303.01469",
    "why": "One-step generation by mapping any point on the ODE trajectory to its origin. Precursor of flow maps.",
    "year": 2023,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Consistency property $f(x_t,t)=f(x_s,s)$ along the PF-ODE; boundary condition via $c_{\\text{skip}}, c_{\\text{out}}$",
+     "Distillation vs training (unbiased score estimate)"
+    ],
+    "code": [
+     "Consistency distillation on 2D with the oracle GMM PF-ODE as teacher; 1- and 2-step sampling"
+    ]
+   }
   },
   {
    "authors": "Dosovitskiy et al.",
@@ -2526,19 +2949,29 @@
    "byJes": false,
    "inZotero": true,
    "key": "flowmaps",
-   "pass": 2,
+   "pass": 1,
    "prereqs": [
     "interpolants",
     "consistency"
    ],
-   "seq": 138,
+   "seq": -48.0,
    "source": "zotero",
    "title": "How to build a consistency model: Learning flow maps via self-distillation",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2505.18825",
    "why": "Flow maps: learning the integral of the ODE for few-step sampling.",
    "year": 2025,
-   "zotero": "Q3MQ44H8"
+   "zotero": "Q3MQ44H8",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Lagrangian, Eulerian and semigroup self-distillation losses: why they are equivalent at the optimum",
+     "Which losses need JVPs"
+    ],
+    "code": [
+     "Compare Lagrangian vs Eulerian vs progressive self-distillation on the same 2D problem"
+    ]
+   }
   },
   {
    "authors": "Bergamin, Moreno-Muñoz, Hauberg & Arvanitidis",
@@ -2588,17 +3021,26 @@
    "key": "llada",
    "pass": 2,
    "prereqs": [
-    "mdlm",
-    "gpt3"
+    "mdlm"
    ],
-   "seq": 141,
+   "seq": -7.25,
    "source": "canon",
    "title": "Large Language Diffusion Models (LLaDA)",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2502.09992",
    "why": "Masked diffusion LM trained at 8B scale; competitive with autoregressive LLMs.",
    "year": 2025,
-   "zotero": ""
+   "zotero": "",
+   "background": [
+    "gpt3"
+   ],
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Masked diffusion at LLM scale: the same ELBO as MDLM; the remasking sampler"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Soemedi et al.",
@@ -2663,14 +3105,23 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 145,
+   "seq": -25.25,
    "source": "canon",
    "title": "Training Diffusion Models with Reinforcement Learning (DDPO)",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2305.13301",
    "why": "Denoising as an MDP; policy-gradient fine-tuning.",
    "year": 2023,
-   "zotero": ""
+   "zotero": "",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Denoising as an MDP; policy gradient through the sampler’s log-likelihoods"
+    ],
+    "code": [
+     "DDPO on 2D with a simple reward; reward hacking without the KL term"
+    ]
+   }
   },
   {
    "authors": "Cummings et al.",
@@ -2811,14 +3262,21 @@
    "prereqs": [
     "dps"
    ],
-   "seq": 153,
+   "seq": -23.0,
    "source": "zotero",
    "title": "DEFT: Efficient Fine-Tuning of Diffusion Models by Learning the Generalised h-transform",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2406.01781",
    "why": "Doob h-transform view of conditioning/fine-tuning.",
    "year": 2024,
-   "zotero": "CWA9VRE4"
+   "zotero": "CWA9VRE4",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Generalised h-transform; fine-tune only a small h-network"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Zhou et al.",
@@ -3440,18 +3898,28 @@
    "byJes": false,
    "inZotero": true,
    "key": "kingmagao",
-   "pass": 3,
+   "pass": 2,
    "prereqs": [
     "vdm"
    ],
-   "seq": 188,
+   "seq": -83.0,
    "source": "zotero",
    "title": "Understanding Diffusion Objectives as the ELBO with Simple Data Augmentation",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2303.00848",
    "why": "Shows the common weighted losses are ELBOs under augmentation. Clarifies what you actually optimise.",
    "year": 2023,
-   "zotero": "QYMPP2MT"
+   "zotero": "QYMPP2MT",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "Weighted losses with monotone weighting = ELBO under noise augmentation",
+     "$\\varepsilon$-, $v$-, EDM and FM losses as weightings $w(\\lambda)$"
+    ],
+    "code": [
+     "Plot $w(\\lambda)$ for $\\varepsilon$-, $v$-, EDM and FM losses on one log-SNR axis"
+    ]
+   }
   },
   {
    "authors": "Xiong et al.",
@@ -3555,14 +4023,21 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 194,
+   "seq": -13.25,
    "source": "zotero",
    "title": "Continuous diffusion for categorical data",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2211.15089",
    "why": "Alternative route: diffuse embeddings continuously, score interpolation.",
    "year": 2022,
-   "zotero": "I9DKN4BC"
+   "zotero": "I9DKN4BC",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Score interpolation: embedding diffusion trained with cross-entropy"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Ellis et al.",
@@ -3627,14 +4102,21 @@
    "prereqs": [
     "adjoint"
    ],
-   "seq": 198,
+   "seq": -21.5,
    "source": "zotero",
    "title": "Are we really tilting? The mechanics of reward guidance in flow and diffusion models",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2606.02884",
    "why": "Critical look at what reward guidance actually samples from.",
    "year": 2026,
-   "zotero": "TZ6IMG2Y"
+   "zotero": "TZ6IMG2Y",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "When reward guidance really samples $p\\,e^{r}$, and when it does not"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Kadkhodaie et al.",
@@ -3645,14 +4127,23 @@
    "prereqs": [
     "ddpm"
    ],
-   "seq": 199,
+   "seq": -41.0,
    "source": "zotero",
    "title": "Generalization in diffusion models arises from geometry-adaptive harmonic representations",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2310.02557",
    "why": "Why diffusion models generalise instead of memorising.",
    "year": 2024,
-   "zotero": "TUTG62IU"
+   "zotero": "TUTG62IU",
+   "study": {
+    "sec": "theory",
+    "derive": [
+     "Optimal denoiser for a finite training set; memorisation vs generalisation"
+    ],
+    "code": [
+     "Train with $N=10$ vs $N=10^4$ points; nearest-neighbour distance of samples to training data"
+    ]
+   }
   },
   {
    "authors": "Atanackovic et al.",
@@ -3774,14 +4265,21 @@
    "prereqs": [
     "interpolants"
    ],
-   "seq": 206,
+   "seq": -68.0,
    "source": "zotero",
    "title": "Multimarginal generative modeling with stochastic interpolants",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2310.03695",
    "why": "Interpolants between more than two distributions.",
    "year": 2023,
-   "zotero": "SQ7J4ECY"
+   "zotero": "SQ7J4ECY",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "Interpolants over $K$ marginals on the simplex; one velocity per edge"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Ortega-Ochoa, Vegge & Frellsen",
@@ -3904,14 +4402,21 @@
     "adjoint",
     "genmatch"
    ],
-   "seq": 213,
+   "seq": -20.75,
    "source": "zotero",
    "title": "GLASS Flows: Transition Sampling for Alignment of Flow and Diffusion Models",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2509.25170",
    "why": "Recent alignment method from the generator-matching group.",
    "year": 2026,
-   "zotero": "JJAIBBA3"
+   "zotero": "JJAIBBA3",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Transition sampling: the inner flow from $x_t$ to $x_s$"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Zheng et al.",
@@ -3923,14 +4428,21 @@
     "dit",
     "ldm"
    ],
-   "seq": 214,
+   "seq": -33.5,
    "source": "zotero",
    "title": "Diffusion Transformers with Representation Autoencoders",
    "track": "DIF",
    "url": "https://arxiv.org/abs/2510.11690",
    "why": "Recent rethink of the latent space used for latent diffusion.",
    "year": 2025,
-   "zotero": "5JAKPJ7A"
+   "zotero": "5JAKPJ7A",
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "Why diffusion in a high-dimensional representation space needs a wider DiT and a noise shift"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Chen et al.",
@@ -3941,14 +4453,21 @@
    "prereqs": [
     "interpolants"
    ],
-   "seq": 215,
+   "seq": -67.0,
    "source": "zotero",
    "title": "Probabilistic Forecasting with Stochastic Interpolants and Föllmer Processes",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2403.13724",
    "why": "Interpolants for forecasting; a good example of choosing the base distribution.",
    "year": 2024,
-   "zotero": "V889PADT"
+   "zotero": "V889PADT",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "Föllmer process: SDE from a point mass to the target with minimal KL"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Kobayashi et al.",
@@ -4029,14 +4548,21 @@
     "vdm",
     "lipman23"
    ],
-   "seq": 220,
+   "seq": -66.0,
    "source": "zotero",
    "title": "Neural Flow Diffusion Models: Learnable Forward Process",
    "track": "FLOW",
    "url": "https://arxiv.org/abs/2404.12940",
    "why": "Learn the forward process instead of fixing it.",
    "year": 2025,
-   "zotero": "2VTLLZ7L"
+   "zotero": "2VTLLZ7L",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "ELBO with a learned forward process $F_\\varphi(x,t,\\varepsilon)$"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Michael et al.",
@@ -4158,14 +4684,21 @@
     "glass",
     "flowmaps"
    ],
-   "seq": 227,
+   "seq": -20.0,
    "source": "zotero",
    "title": "Diamond Maps: Efficient Reward Alignment via Stochastic Flow Maps",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2602.05993",
    "why": "Reward alignment with stochastic flow maps.",
    "year": 2026,
-   "zotero": "MNSC4Q2W"
+   "zotero": "MNSC4Q2W",
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Stochastic flow maps and why they make reward alignment cheap"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Li et al.",
@@ -4304,14 +4837,21 @@
     "flowmaps",
     "dfm"
    ],
-   "seq": 235,
+   "seq": -6.5,
    "source": "zotero",
    "title": "Categorical Flow Maps",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2602.12233",
    "why": "Few-step sampling for categorical flows.",
    "year": 2026,
-   "zotero": "28ITK4G7"
+   "zotero": "28ITK4G7",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Flow maps on the simplex: how the semigroup condition carries over"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Benegas et al.",
@@ -4340,14 +4880,23 @@
    "prereqs": [
     "dfm"
    ],
-   "seq": 237,
+   "seq": -4.25,
    "source": "zotero",
    "title": "Binomial flows: Denoising and flow matching for discrete ordinal data",
    "track": "SC",
    "url": "https://arxiv.org/abs/2605.00360",
    "why": "Flow matching for ordinal/count data.",
    "year": 2026,
-   "zotero": "EZQPFVXV"
+   "zotero": "EZQPFVXV",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Binomial forward process for ordinal counts; its denoising / flow-matching loss"
+    ],
+    "code": [
+     "Binomial flow on toy count data (Poisson–gamma counts): closest to your isoform counts"
+    ]
+   }
   },
   {
    "authors": "Bergamin et al.",
@@ -4376,14 +4925,21 @@
    "prereqs": [
     "dps"
    ],
-   "seq": 239,
+   "seq": -29.0,
    "source": "zotero",
    "title": "A Survey on Diffusion Models for Inverse Problems",
    "track": "CTRL",
    "url": "https://arxiv.org/abs/2410.00083",
    "why": "Survey to consult when you need a conditioning method.",
    "year": 2024,
-   "zotero": "6TX89YVV"
+   "zotero": "6TX89YVV",
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Put their taxonomy of posterior-sampling approximations into your notes"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Belchikov et al.",
@@ -4467,14 +5023,21 @@
     "flowmaps",
     "dfm"
    ],
-   "seq": 244,
+   "seq": -5.75,
    "source": "zotero",
    "title": "Discrete Flow Maps",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2604.09784",
    "why": "Flow maps for discrete state spaces.",
    "year": 2026,
-   "zotero": "CE9QKZNK"
+   "zotero": "CE9QKZNK",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Flow maps for CTMC dynamics; compare with categorical flow maps"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Huffman et al.",
@@ -4592,14 +5155,21 @@
    "prereqs": [
     "catflowmaps"
    ],
-   "seq": 251,
+   "seq": -5.0,
    "source": "zotero",
    "title": "Flow Map Language Models: One-step Language Modeling via Continuous Denoising",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2602.16813",
    "why": "One-step language generation with flow maps.",
    "year": 2026,
-   "zotero": "V3JI2T5J"
+   "zotero": "V3JI2T5J",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "One-step language modelling: continuous denoising + flow map"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "González-Rodríguez, Klionsky & Joseph",
@@ -4791,14 +5361,21 @@
    "prereqs": [
     "dirichletfm"
    ],
-   "seq": 262,
+   "seq": -9.5,
    "source": "zotero",
    "title": "Gumbel-Softmax Flow Matching with Straight-Through Guidance",
    "track": "DISC",
    "url": "https://arxiv.org/abs/2503.17361",
    "why": "Simplex flow matching with guidance for biological sequences.",
    "year": 2025,
-   "zotero": "49DS5CJN"
+   "zotero": "49DS5CJN",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Gumbel-softmax interpolant and its velocity"
+    ],
+    "code": []
+   }
   },
   {
    "authors": "Pan et al.",
@@ -5820,14 +6397,24 @@
    "triaged": true,
    "addedAt": "2026-10-25T18:37:42",
    "key": "ot-1",
-   "seq": 44.7,
+   "seq": -65.0,
    "track": "OT",
    "pass": 1,
    "title": "Computational Optimal Transport, Ch. 1–2: theoretical foundations",
    "authors": "Peyré & Cuturi",
    "year": 2019,
    "url": "https://arxiv.org/abs/1803.00567",
-   "why": "Monge and Kantorovich problems, couplings and Wasserstein distances. Read chapters 1–2. The foundation under OT conditional flow matching and Schrödinger bridges."
+   "why": "Monge and Kantorovich problems, couplings and Wasserstein distances. Read chapters 1–2. The foundation under OT conditional flow matching and Schrödinger bridges.",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Monge vs Kantorovich; Kantorovich duality",
+     "Benamou–Brenier dynamic formulation"
+    ],
+    "code": [
+     "Exact OT between two point clouds (linear_sum_assignment); plot the matching"
+    ]
+   }
   },
   {
    "zotero": "",
@@ -5840,14 +6427,24 @@
    "triaged": true,
    "addedAt": "2026-10-25T18:37:42",
    "key": "ot-2",
-   "seq": 52.7,
+   "seq": -63.0,
    "track": "OT",
    "pass": 1,
    "title": "Computational Optimal Transport, Ch. 4: entropic regularization and Sinkhorn",
    "authors": "Peyré & Cuturi",
    "year": 2019,
    "url": "https://arxiv.org/abs/1803.00567",
-   "why": "Entropic OT and the Sinkhorn algorithm: what minibatch OT in flow matching actually computes, and the static version of a Schrödinger bridge."
+   "why": "Entropic OT and the Sinkhorn algorithm: what minibatch OT in flow matching actually computes, and the static version of a Schrödinger bridge.",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Entropic OT dual and Sinkhorn updates",
+     "Entropic OT = static Schrödinger problem with a Brownian reference"
+    ],
+    "code": [
+     "Log-domain Sinkhorn from scratch; vary $\\varepsilon$ and plot the coupling"
+    ]
+   }
   },
   {
    "zotero": "",
@@ -5880,14 +6477,23 @@
    "triaged": true,
    "addedAt": "2026-10-25T18:37:42",
    "key": "sf2m",
-   "seq": 124.7,
+   "seq": -59.0,
    "track": "OT",
    "pass": 2,
    "title": "Simulation-free Schrödinger bridges via score and flow matching",
    "authors": "Tong et al.",
    "year": 2024,
    "url": "https://arxiv.org/abs/2307.03672",
-   "why": "Learns stochastic dynamics between distributions with entropic OT plus flow and score matching; applied to single-cell trajectories."
+   "why": "Learns stochastic dynamics between distributions with entropic OT plus flow and score matching; applied to single-cell trajectories.",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "SB marginals = entropic-OT coupling + Brownian bridges; drift $=u_t+\\tfrac{g^2}{2}\\nabla\\log p_t$"
+    ],
+    "code": [
+     "SF2M on 2D: Sinkhorn coupling + bridges; learn velocity and score; sample the SDE"
+    ]
+   }
   },
   {
    "zotero": "",
@@ -5938,14 +6544,23 @@
    "triaged": true,
    "addedAt": "2026-10-25T18:37:42",
    "key": "norris-2",
-   "seq": 56.7,
+   "seq": -19.25,
    "track": "DISC",
    "pass": 1,
    "title": "Markov Chains, Ch. 2: Continuous-time Markov chains I",
    "authors": "Norris",
    "year": 1997,
    "url": "https://www.statslab.cam.ac.uk/~james/Markov/",
-   "why": "Q-matrices and their exponentials, Poisson processes, jump chain and holding times, forward and backward equations. The theory under your CTMC / generator-matching work. Some sections are previewable on Norris's page; the full book should be on Cambridge Core via DTU Library."
+   "why": "Q-matrices and their exponentials, Poisson processes, jump chain and holding times, forward and backward equations. The theory under your CTMC / generator-matching work. Some sections are previewable on Norris's page; the full book should be on Cambridge Core via DTU Library.",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "$Q$-matrix; Kolmogorov forward/backward equations $P'(t)=QP(t)=P(t)Q$"
+    ],
+    "code": [
+     "Gillespie simulation of a 3-state CTMC vs $e^{tQ}$"
+    ]
+   }
   },
   {
    "zotero": "",
@@ -5958,14 +6573,21 @@
    "triaged": true,
    "addedAt": "2026-10-25T18:37:42",
    "key": "norris-3",
-   "seq": 62.7,
+   "seq": -18.5,
    "track": "DISC",
    "pass": 1,
    "title": "Markov Chains, Ch. 3: Continuous-time Markov chains II",
    "authors": "Norris",
    "year": 1997,
    "url": "https://www.statslab.cam.ac.uk/~james/Markov/",
-   "why": "Class structure, hitting times, invariant distributions, convergence to equilibrium and time reversal: what you need to reason about forward noising processes and their reversals."
+   "why": "Class structure, hitting times, invariant distributions, convergence to equilibrium and time reversal: what you need to reason about forward noising processes and their reversals.",
+   "study": {
+    "sec": "disc",
+    "derive": [
+     "Stationary distributions; reversibility and the time reversal of a CTMC"
+    ],
+    "code": []
+   }
   },
   {
    "zotero": "",
@@ -6486,7 +7108,7 @@
   },
   {
    "key": "fkc",
-   "seq": 0.09999999999999998,
+   "seq": -28.25,
    "track": "CTRL",
    "pass": 1,
    "title": "Feynman-Kac Correctors in Diffusion: Annealing, Guidance, and Product of Experts",
@@ -6503,7 +7125,1005 @@
    "addedAt": "2026-11-11T08:56:35+00:00",
    "background": [
     "cfg"
-   ]
+   ],
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Feynman–Kac weights for weighted SDEs; annealing $p^\\beta$ and products $p_1 p_2$"
+    ],
+    "code": [
+     "Product of two GMM experts with FKC weights + resampling vs naive score sum"
+    ]
+   }
+  },
+  {
+   "key": "sindlinger26",
+   "seq": 1.5,
+   "track": "GRP",
+   "pass": 1,
+   "title": "Separating Ambiguity from Ignorance: Explaining Data Influence by Uncertainty Reduction",
+   "authors": "Sindlinger, Grünefeld, Rogers, Frellsen, Hardmeier",
+   "year": 2026,
+   "date": "2026-12-09",
+   "url": "https://arxiv.org/abs/2612.15174",
+   "zotero": "",
+   "inZotero": false,
+   "byJes": true,
+   "prereqs": [],
+   "why": "New from Jes and Nils Grünefeld: data attribution as change in predictive uncertainty, split into epistemic and aleatoric influence via leave-one-out and closed-form Laplace approximations extending influence functions.",
+   "source": "jes-new",
+   "triaged": true,
+   "tags": [
+    "data attribution",
+    "influence functions",
+    "epistemic vs aleatoric",
+    "Laplace approximation",
+    "uncertainty"
+   ],
+   "addedAt": "2026-12-14T09:35:48+00:00"
+  },
+  {
+   "key": "holderrieth25",
+   "seq": -99.0,
+   "track": "FLOW",
+   "pass": 1,
+   "title": "An Introduction to Flow Matching and Diffusion Models (MIT 6.S184 notes)",
+   "authors": "Holderrieth & Erives",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2506.02070",
+   "prereqs": [],
+   "why": "Course notes that build flows and diffusions from ODEs/SDEs up. Good first map of the whole field; skim, then come back.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "tool",
+    "derive": [
+     "Conditional → marginal vector field (the marginalisation trick)",
+     "Continuity and Fokker–Planck equations from the ODE/SDE"
+    ],
+    "code": [
+     "Euler and Euler–Maruyama simulators; check an OU process reaches its stationary law $\\mathcal{N}(0,\\sigma^2/2\\theta)$"
+    ]
+   }
+  },
+  {
+   "key": "hyvarinen05",
+   "seq": -98.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Estimation of Non-Normalized Statistical Models by Score Matching",
+   "authors": "Hyvärinen",
+   "year": 2005,
+   "url": "https://jmlr.org/papers/v6/hyvarinen05a.html",
+   "prereqs": [],
+   "why": "Origin of score matching: the integration-by-parts trick that removes the unknown score. Derive it yourself.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "score",
+    "derive": [
+     "$\\mathbb{E}\\|s_\\theta-\\nabla\\log p\\|^2=\\mathbb{E}\\big[\\|s_\\theta\\|^2+2\\,\\nabla\\!\\cdot s_\\theta\\big]+C$ by integration by parts; state the boundary condition"
+    ],
+    "code": [
+     "Fit the score of a 2D Gaussian with the Hyvärinen loss (exact divergence by autograd); compare with the true score"
+    ]
+   }
+  },
+  {
+   "key": "papamakarios21",
+   "seq": -95.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Normalizing Flows for Probabilistic Modeling and Inference",
+   "authors": "Papamakarios, Nalisnick, Rezende, Mohamed & Lakshminarayanan",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/1912.02762",
+   "prereqs": [],
+   "why": "Review of normalizing flows: change of variables, and the continuous-time limit that leads to flow matching.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "tool",
+    "derive": [
+     "Change of variables through a composition of bijections",
+     "Forward KL training = maximum likelihood"
+    ],
+    "code": [
+     "A 2D affine-coupling flow trained by maximum likelihood on two moons"
+    ]
+   }
+  },
+  {
+   "key": "ffjord",
+   "seq": -94.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "FFJORD: Free-form Continuous Dynamics for Scalable Reversible Generative Models",
+   "authors": "Grathwohl, Chen, Bettencourt, Sutskever & Duvenaud",
+   "year": 2019,
+   "url": "https://arxiv.org/abs/1810.01367",
+   "prereqs": [
+    "neuralode"
+   ],
+   "why": "Continuous normalizing flows trained by likelihood (instantaneous change of variables + Hutchinson trace). What flow matching later made simulation-free.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "tool",
+    "derive": [
+     "Hutchinson trace estimator: $\\mathbb{E}[\\varepsilon^\\top J\\varepsilon]=\\operatorname{tr}J$, and its variance"
+    ],
+    "code": [
+     "A small CNF trained by maximum likelihood on two moons with the Hutchinson trace"
+    ]
+   }
+  },
+  {
+   "key": "anderson82",
+   "seq": -93.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Reverse-Time Diffusion Equation Models",
+   "authors": "Anderson",
+   "year": 1982,
+   "url": "https://doi.org/10.1016/0304-4149(82)90051-5",
+   "prereqs": [],
+   "why": "The reverse-time SDE that score-based models rely on. Short and mathematical.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "sde",
+    "derive": [
+     "Reverse-time SDE drift $f-g^2\\nabla\\log p_t$, from the Fokker–Planck equation of the reversed process"
+    ],
+    "code": [
+     "OU noising of a GMM, then reverse with the oracle score (Euler–Maruyama); check samples match the data"
+    ]
+   }
+  },
+  {
+   "key": "luo22",
+   "seq": -89.0,
+   "track": "DIF",
+   "pass": 1,
+   "title": "Understanding Diffusion Models: A Unified Perspective",
+   "authors": "Luo",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2208.11970",
+   "prereqs": [
+    "ddpm"
+   ],
+   "why": "Step-by-step ELBO, Tweedie and score derivations for diffusion. A good template for your own notes.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "elbo",
+    "derive": [
+     "The three equivalent forms of the objective ($x_0$, $\\varepsilon$, score)",
+     "Tweedie’s formula for Gaussian noise"
+    ],
+    "code": [
+     "Check Tweedie on a GMM: $(x_t+\\sigma_t^2\\nabla\\log p_t(x_t))/\\alpha_t$ vs a Monte-Carlo estimate of $\\mathbb{E}[x_0\\mid x_t]$"
+    ]
+   }
+  },
+  {
+   "key": "sllike",
+   "seq": -85.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Maximum Likelihood Training of Score-Based Diffusion Models",
+   "authors": "Song, Durkan, Murray & Ermon",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2101.09258",
+   "prereqs": [
+    "scoresde"
+   ],
+   "why": "Which weighting of the score loss bounds the likelihood; links score matching to KL.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "sde",
+    "derive": [
+     "$\\mathrm{KL}(p_{\\text{data}}\\|p_\\theta)\\le$ score loss with likelihood weighting $\\lambda(t)=g(t)^2$"
+    ],
+    "code": [
+     "Train with $\\lambda=g^2$ vs $\\lambda=\\sigma^2$; compare PF-ODE NLL"
+    ]
+   }
+  },
+  {
+   "key": "dpmsolver",
+   "seq": -81.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps",
+   "authors": "Lu, Zhou, Bao, Chen, Li & Zhu",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2206.00927",
+   "prereqs": [
+    "ddim",
+    "scoresde"
+   ],
+   "why": "Exact linear part + exponential integrator for the probability-flow ODE; explains why DDIM works.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "sde",
+    "derive": [
+     "Exact PF-ODE solution by variation of constants in $\\lambda=\\log(\\alpha/\\sigma)$",
+     "DPM-Solver-1 = DDIM"
+    ],
+    "code": [
+     "DPM-Solver-1/-2 with the oracle GMM $\\varepsilon$; error vs NFE against a fine ODE solve"
+    ]
+   }
+  },
+  {
+   "key": "diffflow",
+   "seq": -74.0,
+   "track": "FLOW",
+   "pass": 1,
+   "title": "Diffusion Meets Flow Matching: Two Sides of the Same Coin (blog)",
+   "authors": "Gao, Hoogeboom, Heek, De Bortoli, Murphy & Salimans",
+   "year": 2024,
+   "url": "https://diffusionflow.github.io/",
+   "prereqs": [
+    "lipman23",
+    "ddim"
+   ],
+   "why": "Shows Gaussian flow matching and DDIM-style diffusion are the same model with different parametrisations and weightings.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "fm",
+    "derive": [
+     "Gaussian FM ≡ DDIM: show the two ODEs coincide after reparametrisation",
+     "FM vs diffusion losses as weightings"
+    ],
+    "code": [
+     "Train FM and diffusion ($v$-prediction) on the same data; sample both with Euler and DDIM"
+    ]
+   }
+  },
+  {
+   "key": "sicouple",
+   "seq": -70.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "Stochastic Interpolants with Data-Dependent Couplings",
+   "authors": "Albergo, Goldstein, Boffi, Ranganath & Vanden-Eijnden",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2310.03725",
+   "prereqs": [
+    "interpolants"
+   ],
+   "why": "Interpolants where noise and data are coupled (conditional generation, super-resolution).",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "si",
+    "derive": [
+     "Coupled interpolants with $(x_0,x_1)\\sim\\pi$: what changes in the velocity and the loss"
+    ],
+    "code": [
+     "Toy super-resolution: $x_0$ = noisy/blurred $x_1$; coupled vs independent"
+    ]
+   }
+  },
+  {
+   "key": "leonard14",
+   "seq": -62.0,
+   "track": "OT",
+   "pass": 3,
+   "title": "A Survey of the Schrödinger Problem and Some of its Connections with Optimal Transport",
+   "authors": "Léonard",
+   "year": 2014,
+   "url": "https://arxiv.org/abs/1308.0215",
+   "prereqs": [
+    "ot-2"
+   ],
+   "why": "The maths of Schrödinger bridges: static vs dynamic forms, entropic OT. Dense; read sections 1-4.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Static ↔ dynamic Schrödinger problem via disintegration of path measures"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "dsbm",
+   "seq": -60.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "Diffusion Schrödinger Bridge Matching",
+   "authors": "Shi, De Bortoli, Campbell & Doucet",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2303.16852",
+   "prereqs": [
+    "dsb"
+   ],
+   "why": "Bridge matching + Markovian projection: Schrödinger bridges trained like flow matching (IMF).",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "ot",
+    "derive": [
+     "Markovian projection of a bridge mixture; Iterative Markovian Fitting",
+     "Why IMF and IPF share a fixed point"
+    ],
+    "code": [
+     "Brownian bridge matching between two GMMs; two IMF iterations"
+    ]
+   }
+  },
+  {
+   "key": "progdistill",
+   "seq": -56.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+   "authors": "Salimans & Ho",
+   "year": 2022,
+   "url": "https://arxiv.org/abs/2202.00512",
+   "prereqs": [
+    "ddim"
+   ],
+   "why": "Distil 2 sampler steps into 1, repeatedly. Introduces v-prediction.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Two-DDIM-step target for the one-step student",
+     "$v$-prediction: $v=\\alpha_t\\varepsilon-\\sigma_t x$"
+    ],
+    "code": [
+     "Distil your DDIM sampler 2× three times; quality vs steps"
+    ]
+   }
+  },
+  {
+   "key": "ict",
+   "seq": -54.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Improved Techniques for Training Consistency Models",
+   "authors": "Song & Dhariwal",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2310.14189",
+   "prereqs": [
+    "consistency"
+   ],
+   "why": "What makes consistency training work without a teacher.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Why drop the EMA teacher; pseudo-Huber loss; the N curriculum"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "ctm",
+   "seq": -53.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "Consistency Trajectory Models: Learning Probability Flow ODE Trajectory of Diffusion",
+   "authors": "Kim, Lai, Liao, Murata, Takida, Uesaka, He, Mitsufuji & Ermon",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2310.02279",
+   "prereqs": [
+    "consistency"
+   ],
+   "why": "Learns jumps between any two times (s,t): an early flow map.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Any-to-any jump $G(x_t,t,s)$ and its relation to the flow map $X_{t,s}$"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "fmm",
+   "seq": -52.0,
+   "track": "FLOW",
+   "pass": 1,
+   "title": "Flow Map Matching with Stochastic Interpolants: A Mathematical Framework for Consistency Models",
+   "authors": "Boffi, Albergo & Vanden-Eijnden",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2406.07507",
+   "prereqs": [
+    "interpolants",
+    "consistency"
+   ],
+   "why": "Defines the two-time flow map and its Lagrangian/Eulerian equations; consistency models become a special case.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Lagrangian $\\partial_t X_{s,t}(x)=b_t(X_{s,t}(x))$ and Eulerian $\\partial_s X_{s,t}+(b_s\\cdot\\nabla)X_{s,t}=0$",
+     "Semigroup property $X_{u,t}\\circ X_{s,u}=X_{s,t}$; consistency models as $X_{t,1}$",
+     "Lagrangian map-distillation loss"
+    ],
+    "code": [
+     "Flow map on a GMM with the exact velocity (oracle score + your §fm formula); train $X_{s,t}$ with the Lagrangian loss; 1/2/4-step sampling"
+    ]
+   }
+  },
+  {
+   "key": "shortcut",
+   "seq": -51.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "One Step Diffusion via Shortcut Models",
+   "authors": "Frans, Hafner, Levine & Abbeel",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2410.12557",
+   "prereqs": [
+    "rectflow"
+   ],
+   "why": "Conditions on step size and uses the self-consistency (semigroup) property of the flow map.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Self-consistency $s(x_t,t,2d)=\\tfrac12\\big[s(x_t,t,d)+s(x'_{t+d},t+d,d)\\big]$ as a discretised semigroup"
+    ],
+    "code": [
+     "Shortcut model on 2D: 1/2/4/128-step samples"
+    ]
+   }
+  },
+  {
+   "key": "scm",
+   "seq": -50.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Simplifying, Stabilizing and Scaling Continuous-Time Consistency Models",
+   "authors": "Lu & Song",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2410.11081",
+   "prereqs": [
+    "ict"
+   ],
+   "why": "Continuous-time consistency models (sCM) with TrigFlow; the tangent-based loss.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "TrigFlow; continuous-time consistency loss through the tangent $\\frac{d f_\\theta}{dt}$ (a JVP)"
+    ],
+    "code": [
+     "Tangent with \\texttt{torch.func.jvp} on a small net; check against finite differences"
+    ]
+   }
+  },
+  {
+   "key": "meanflow",
+   "seq": -49.0,
+   "track": "FLOW",
+   "pass": 1,
+   "title": "Mean Flows for One-step Generative Modeling",
+   "authors": "Geng, Deng, Bai, Kolter & He",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2505.13447",
+   "prereqs": [
+    "lipman23"
+   ],
+   "why": "Learn the average velocity over [r,t]; the MeanFlow identity links it to the instantaneous velocity.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "MeanFlow identity $u(z_t,r,t)=v(z_t,t)-(t-r)\\,\\frac{d}{dt}u(z_t,r,t)$; which flow-map equation is it?",
+     "Total derivative as a JVP"
+    ],
+    "code": [
+     "MeanFlow noise $\\to$ moons: 1-step samples; check the identity numerically with the exact velocity (oracle score + your §fm formula)"
+    ]
+   }
+  },
+  {
+   "key": "ayf",
+   "seq": -47.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "Align Your Flow: Scaling Continuous-Time Flow Map Distillation",
+   "authors": "Sabour, Fidler & Kreis",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2506.14603",
+   "prereqs": [
+    "fmm",
+    "scm"
+   ],
+   "why": "Flow-map distillation objectives at scale; connects consistency and flow-map losses.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Their EMD/LMD objectives and how they reduce to consistency or flow-map distillation"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "imeanflow",
+   "seq": -46.0,
+   "track": "FLOW",
+   "pass": 2,
+   "title": "Improved Mean Flows: On the Challenges of Fastforward Generative Models",
+   "authors": "Geng, Lu, Wu, Shechtman, Kolter & He",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2512.02012",
+   "prereqs": [
+    "meanflow"
+   ],
+   "why": "Recasts the MeanFlow loss as a regression on instantaneous velocity; 1-step ImageNet results.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "MeanFlow loss rewritten as a regression on the instantaneous velocity"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "imm",
+   "seq": -45.0,
+   "track": "DIF",
+   "pass": 3,
+   "title": "Inductive Moment Matching",
+   "authors": "Zhou, Ermon & Song",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2503.07565",
+   "prereqs": [
+    "consistency"
+   ],
+   "why": "Few-step generation by matching distributions (MMD) along the flow, not trajectories.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Moment matching between $f(x_t,t,s)$ and $f(x_r,r,s)$; why MMD"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "dmd",
+   "seq": -44.0,
+   "track": "DIF",
+   "pass": 3,
+   "title": "One-step Diffusion with Distribution Matching Distillation",
+   "authors": "Yin, Gharbi, Zhang, Shechtman, Durand, Freeman & Park",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2311.18828",
+   "prereqs": [
+    "edm"
+   ],
+   "why": "The other family of one-step methods: match output distributions via score differences (no trajectories).",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Gradient of $\\mathrm{KL}(p_\\theta\\|p_{\\text{data}})$ as a difference of two scores (real $-$ fake)"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "fmstab",
+   "seq": -43.0,
+   "track": "FLOW",
+   "pass": 3,
+   "title": "On the Stability and Convergence of Flow Map Training",
+   "authors": "Nath, Stanic, Bose, Gidel & Bertrand",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2610.20674",
+   "prereqs": [
+    "meanflow",
+    "flowmaps"
+   ],
+   "why": "Why MeanFlow/Lagrangian flow-map losses can be unstable, and a weighting that fixes it.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "maps",
+    "derive": [
+     "Their functional gradient-flow analysis of the MeanFlow loss; where instability comes from"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "chen23conv",
+   "seq": -42.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "Sampling is as Easy as Learning the Score",
+   "authors": "Chen, Chewi, Li, Li, Salim & Zhang",
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2209.11215",
+   "prereqs": [
+    "scoresde"
+   ],
+   "why": "Convergence of diffusion sampling given an L2-accurate score (Girsanov argument).",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "theory",
+    "derive": [
+     "Girsanov: KL between path measures with different drifts",
+     "Error = initialisation + discretisation + score error"
+    ],
+    "code": [
+     "Add controlled noise to the oracle score; plot sample MMD vs score $L^2$ error"
+    ]
+   }
+  },
+  {
+   "key": "lai25",
+   "seq": -40.0,
+   "track": "DIF",
+   "pass": 2,
+   "title": "The Principles of Diffusion Models",
+   "authors": "Lai, Song, Kim, Mitsufuji & Ermon",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2510.21890",
+   "prereqs": [
+    "flowmaps"
+   ],
+   "why": "Monograph (variational, score and flow views; solvers; flow maps). Use as a reference throughout; here, read the flow-map part and compare with your notes.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "theory",
+    "derive": [
+     "Compare your notation table and connections with theirs; fill gaps"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "geosurvey",
+   "seq": -39.0,
+   "track": "FLOW",
+   "pass": 3,
+   "title": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+   "authors": "Mirafzali & Marinescu",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2611.12107",
+   "prereqs": [
+    "lai25"
+   ],
+   "why": "Recent survey from the stochastic-analysis side; a final check of your notes.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:20:14+00:00",
+   "study": {
+    "sec": "theory",
+    "derive": [
+     "Pick one open problem they list and write why it is hard"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "unet",
+   "seq": -38.0,
+   "track": "DIF",
+   "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+   "authors": "Ronneberger, Fischer & Brox",
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1505.04597",
+   "prereqs": [],
+   "why": "The backbone of DDPM-era diffusion models.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "arch",
+    "derive": [],
+    "code": [
+     "Small time-conditioned U-Net; train your DDPM code on MNIST (first image-scale run)"
+    ]
+   }
+  },
+  {
+   "key": "edm2",
+   "seq": -36.5,
+   "track": "DIF",
+   "title": "Analyzing and Improving the Training Dynamics of Diffusion Models (EDM2)",
+   "authors": "Karras, Aittala, Lehtinen, Hellsten, Aila & Laine",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2312.02696",
+   "prereqs": [
+    "edm"
+   ],
+   "why": "Magnitude-preserving networks and post-hoc EMA: what makes large diffusion training stable.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "Magnitude-preserving layers; post-hoc EMA via power-function profiles"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "repa",
+   "seq": -34.25,
+   "track": "DIF",
+   "title": "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think (REPA)",
+   "authors": "Yu, Kwak, Jang, Jeong, Huang, Shin & Xie",
+   "year": 2025,
+   "url": "https://arxiv.org/abs/2410.06940",
+   "prereqs": [
+    "dit"
+   ],
+   "why": "Aligning DiT features with a pretrained encoder speeds up training a lot.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "arch",
+    "derive": [
+     "The alignment loss between DiT hidden states and encoder features"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "cfgpc",
+   "seq": -32.0,
+   "track": "CTRL",
+   "title": "Classifier-Free Guidance is a Predictor-Corrector",
+   "authors": "Bradley & Nakkiran",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2408.09000",
+   "prereqs": [
+    "cfg"
+   ],
+   "why": "Shows CFG does not sample the tilted density it is said to; it is DDIM plus a Langevin corrector.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "CFG $\\approx$ DDIM on $p(x\\mid c)^\\gamma p(x)^{1-\\gamma}$ plus a Langevin corrector; their 1D counterexample"
+    ],
+    "code": [
+     "Reproduce the 1D Gaussian example: guided ODE vs the tilted target"
+    ]
+   }
+  },
+  {
+   "key": "autoguid",
+   "seq": -31.25,
+   "track": "CTRL",
+   "title": "Guiding a Diffusion Model with a Bad Version of Itself (Autoguidance)",
+   "authors": "Karras, Aittala, Kynkäänniemi, Lehtinen, Aila & Laine",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2406.02507",
+   "prereqs": [
+    "cfg",
+    "edm"
+   ],
+   "why": "Guidance without a class label: use a weaker copy of the model.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "guide",
+    "derive": [
+     "Guiding with a weaker model $D_0$: $D_1+w\\,(D_1-D_0)$"
+    ],
+    "code": [
+     "On 2D: guide a trained model with an under-trained copy; compare with CFG"
+    ]
+   }
+  },
+  {
+   "key": "draft",
+   "seq": -24.5,
+   "track": "CTRL",
+   "title": "Directly Fine-Tuning Diffusion Models on Differentiable Rewards (DRaFT)",
+   "authors": "Clark, Vicol, Swersky & Fleet",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2309.17400",
+   "prereqs": [
+    "ddpo"
+   ],
+   "why": "Backpropagate a reward through the sampler.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 3,
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "Backprop through the sampler; truncated gradients (DRaFT-K)"
+    ],
+    "code": []
+   }
+  },
+  {
+   "key": "diffdpo",
+   "seq": -23.75,
+   "track": "CTRL",
+   "title": "Diffusion Model Alignment Using Direct Preference Optimization (Diffusion-DPO)",
+   "authors": "Wallace, Dang, Rafailov, Zhou, Lou, Purushwalkam, Ermon, Xiong, Joty & Naik",
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2311.12908",
+   "prereqs": [
+    "ddpo"
+   ],
+   "why": "DPO for diffusion, using the ELBO in place of the likelihood.",
+   "source": "gap",
+   "triaged": true,
+   "byJes": false,
+   "zotero": "",
+   "inZotero": false,
+   "addedAt": "2026-12-19T16:33:28+00:00",
+   "pass": 2,
+   "study": {
+    "sec": "tune",
+    "derive": [
+     "DPO loss for diffusion, with the ELBO in place of the likelihood"
+    ],
+    "code": []
+   }
   }
  ]
 }

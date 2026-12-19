@@ -1,5 +1,782 @@
 [
  {
+  "id": "2026-12-18-1",
+  "date": "2026-12-18",
+  "title": "Cellular programmes sense their own loss across perturbation atlases",
+  "authors": "Perez",
+  "year": 2026,
+  "venue": "arXiv (q-bio.GN)",
+  "url": "https://arxiv.org/abs/2612.19154",
+  "figUrl": "https://arxiv.org/html/2612.19154",
+  "track": "SC",
+  "tags": [
+   "perturbation atlases",
+   "Perturb-seq",
+   "gene programmes",
+   "single-cell",
+   "perturbation prediction"
+  ],
+  "summary": "Most genes appear twice in a perturbation atlas: as a row (how the transcript responds to other perturbations) and as a column (what its own knockdown does). Across yeast deletion transcriptomes/proteomes, human CRISPRi Perturb-seq in two cell lines and C. elegans RNAi, the paper shows a gene's row predicts its own perturbation profile, after masking the perturbed locus and removing shared stress/growth axes.",
+  "takeaways": [
+   "In K562 the row-predicts-column effect reaches 20–38% of a replicate screen and is concentrated in functional programmes.",
+   "It does not extend to genes whose loss the cell absorbs, or to drugs — a concrete statement of where perturbation prediction has signal.",
+   "Two mechanisms: programme members respond alike and act alike when lost, and some programmes sense their own loss (e.g. HSPA5 knockdown inducing the unfolded protein response)."
+  ],
+  "keyFigure": "",
+  "relevance": "Explains which structure in Perturb-seq data makes unseen-perturbation prediction possible — useful context when judging virtual-cell / perturbation models (like yesterday's Macro) and when thinking about what an isoform-level perturbation model could exploit."
+ },
+ {
+  "id": "2026-12-18-2",
+  "date": "2026-12-18",
+  "title": "Beyond Gaussian and Dirichlet β-VAEs: Critical Thresholds for the Local Stability of Posterior Collapse",
+  "authors": "Doutsas, Figliuzzi",
+  "year": 2026,
+  "venue": "arXiv (cs.LG, stat.ML)",
+  "url": "https://arxiv.org/abs/2612.25602",
+  "figUrl": "https://arxiv.org/html/2612.25602",
+  "track": "PML",
+  "tags": [
+   "VAE",
+   "posterior collapse",
+   "deep latent variable models",
+   "Dirichlet latents",
+   "f-divergence"
+  ],
+  "summary": "Derives a general critical β_c separating saddle-point and local-minimum regimes of collapsed configurations in VAEs with affine decoders, for general latent distributions and likelihoods. The spectral expression separates latent, likelihood and data contributions, so the threshold can be computed before training, recovering the known Gaussian and Dirichlet results.",
+  "takeaways": [
+   "Posterior collapse becomes a stable local minimum above a computable β_c — giving a reference scale for choosing β per model and dataset.",
+   "Swapping KL for a regular f-divergence with f''(1)>0 only rescales the threshold; it does not remove the collapse regime.",
+   "Experiments show the threshold is predictive under standard training but sensitive to influential observations."
+  ],
+  "keyFigure": "",
+  "relevance": "Directly useful for the hierarchical NB + multinomial / scVI-style models in your work: a principled way to reason about when a latent (including a Dirichlet/simplex latent) collapses under your likelihood, rather than tuning β by trial and error."
+ },
+ {
+  "id": "2026-12-18-3",
+  "date": "2026-12-18",
+  "title": "Likelinesses over generative underlying sets: pushforward and Fisher-volume measures",
+  "authors": "Otero, Guarracino",
+  "year": 2026,
+  "venue": "arXiv (stat.ME, stat.ML)",
+  "url": "https://arxiv.org/abs/2612.16932",
+  "figUrl": "https://arxiv.org/html/2612.16932",
+  "track": "GEO",
+  "tags": [
+   "information geometry",
+   "Fisher metric",
+   "count data",
+   "simplex",
+   "Jeffreys prior"
+  ],
+  "summary": "Studies predictive quantities for count patterns when the admissible set of distributions is the image of a neural generator, comparing the pushforward of Gaussian latent noise with the Fisher volume (the volume measure induced by the Fisher metric). Via the area formula, the Fisher volume depends only on the generator's image and multiplicity, so it is parameterisation-invariant.",
+  "takeaways": [
+   "Pushforward measures are easy to fit and sample but depend on how the set is parameterised; the Fisher volume is intrinsic.",
+   "On the whole simplex the Fisher volume reduces to Dirichlet(1/2), giving closed forms.",
+   "As counts grow, predictive points converge to the information projection of the truth onto the set, while evidences differ by the log density ratio there."
+  ],
+  "keyFigure": "",
+  "relevance": "A spark connecting your information-geometry and compositional-count interests: it makes precise why Dirichlet(1/2) is the 'geometric' uniform on the simplex and how a learned generator's image could carry an intrinsic prior over isoform proportions."
+ },
+ {
+  "id": "2026-12-17-1",
+  "date": "2026-12-17",
+  "title": "Macro, a virtual cell model for predicting perturbation responses across cellular contexts",
+  "authors": "Li, Liu, Wu et al.",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.21315",
+  "figUrl": "https://arxiv.org/html/2612.21315",
+  "track": "SC",
+  "tags": [
+   "perturbation modelling",
+   "virtual cell",
+   "single-cell",
+   "transfer across cell lines"
+  ],
+  "summary": "Macro predicts a gene knockdown's transcriptional response in a new cell line by combining measured responses to the same perturbation in other cell lines with gene-level predictions conditioned on the recipient line's basal expression, plus a separate step that calibrates response magnitude. Evaluated on seven screens (~10.7M cells, six human cell lines), it ranks first of nine methods on direction fidelity, significant-gene reach and normalised MAE across four held-out lines.",
+  "takeaways": [
+   "Prior measurements of the same perturbation in other contexts carry most of the signal: with them, the gap between a model trained on one line and on five narrowed by 93%.",
+   "Responses are strongly context-specific — of 47,681 target–readout pairs passing the effect threshold, 86.4% did so in only one of Jurkat/K562.",
+   "Amplitude calibration improved the composite score, while adding the learned prediction on top gave no clear additional gain — a sobering baseline result for virtual-cell models."
+  ],
+  "keyFigure": "",
+  "relevance": "A useful reality check for perturbation modelling: separating 'which genes move' (direction) from 'how much' (amplitude) mirrors your split between gene totals and isoform proportions, and the finding that simple transfer + calibration is hard to beat is worth keeping in mind when benchmarking scIso against baselines."
+ },
+ {
+  "id": "2026-12-17-2",
+  "date": "2026-12-17",
+  "title": "Optimal Rates for Distribution Learning with Flow Matching on Compact Domains",
+  "authors": "Gao, Jiao",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.24225",
+  "figUrl": "https://arxiv.org/html/2612.24225",
+  "track": "FLOW",
+  "tags": [
+   "flow matching theory",
+   "bounded domains",
+   "convergence rates",
+   "ODE discretisation"
+  ],
+  "summary": "Studies flow matching with linear Gaussian interpolation for targets on [0,1]^d that are bounded away from zero and Hölder smooth up to the boundary. Because the population velocity can contract arbitrarily strongly near the boundary as t→1, the authors use separate ReLU networks on dyadic time intervals with a controlled one-sided Lipschitz constant, and prove Wasserstein-2 rates for both the exact flow and its Runge–Kutta discretisation.",
+  "takeaways": [
+   "Near t=1 the velocity field contracts sharply at the domain boundary while its expansion stays bounded — the key difficulty for compactly supported targets.",
+   "The estimator achieves W2 error of order n^{-(s+1)/(2s+d)} + N^{-(s+1)/(2s+d+1)} (up to logs), and about n^{1/(2s+d)} passes over the data reach the minimax exponent in n.",
+   "A q-stage, order-k Runge–Kutta sampler preserves the statistical rate with Õ(q r^{-1/k}) network evaluations per sample."
+  ],
+  "keyFigure": "",
+  "relevance": "Your simplex flow-matching work also targets a compact domain with boundaries, so the boundary-contraction phenomenon and the time-partitioned velocity parameterisation are a theoretical lens on why simplex flows can be stiff near the faces and how many ODE steps you actually need."
+ },
+ {
+  "id": "2026-12-17-3",
+  "date": "2026-12-17",
+  "title": "Structure-preserving and controllable molecular editing with reward-trained diffusion bridges",
+  "authors": "Zhuang, Shen, Ji, Sun, Xiong",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.16251",
+  "figUrl": "https://arxiv.org/html/2612.16251",
+  "track": "CTRL",
+  "tags": [
+   "diffusion bridges",
+   "molecular editing",
+   "discrete diffusion",
+   "multi-objective rewards"
+  ],
+  "summary": "BridgeRL is an instruction-guided molecule editor that transforms a source graph through a discrete diffusion bridge, with source restoration so proposed edits can be revised and rewards that supervise only atom and bond changes. Adjusting objective weights trades off property improvement against structural retention without retraining; on MolEdit-Instruct it reaches 67.05% joint success versus 44.67% for the strongest baseline.",
+  "takeaways": [
+   "A discrete bridge from source to edited molecule naturally keeps unchanged structure as context instead of generating from noise.",
+   "Rewards are applied only to the edited atoms/bonds, which focuses credit assignment on the changes.",
+   "Preference weights let one trained model move between close-analogue optimisation and broader exploration."
+  ],
+  "keyFigure": "",
+  "relevance": "An exploratory spark: 'edit a source state via a discrete bridge' is an appealing template for counterfactual isoform generation — start from a cell's observed isoform counts and bridge to a perturbed state while preserving gene totals — and it sits in the molecular-design testbed you've flagged as interesting."
+ },
+ {
+  "id": "2026-12-16-1",
+  "date": "2026-12-16",
+  "title": "Stein's Phenomenon on the Simplex: Shrinkage Estimation of the Compositional Mean",
+  "authors": "Kim & Ahn",
+  "year": 2026,
+  "venue": "arXiv (stat.ME)",
+  "url": "https://arxiv.org/abs/2612.21575",
+  "figUrl": "https://arxiv.org/html/2612.21575",
+  "track": "COMP",
+  "tags": [
+   "compositional data",
+   "Aitchison geometry",
+   "shrinkage",
+   "James-Stein",
+   "high-dimensional"
+  ],
+  "summary": "Shows that a James-Stein phenomenon holds on the simplex: the closed geometric mean of compositional data is inadmissible in high-dimension, low-sample-size settings. Shrinking toward the barycenter, derived from a penalized KL objective in Aitchison geometry, gives a closed-form oracle shrinkage factor and a plug-in estimator that is minimax.",
+  "takeaways": [
+   "The closed geometric mean is inadmissible under log-ratio squared-error loss once the composition has at least five parts.",
+   "Shrinkage toward the barycenter arises as the solution of a penalized Kullback-Leibler objective, with a closed-form oracle shrinkage factor.",
+   "The probability that shrinkage helps tends to one as the number of components grows; simulations and microbiome data show consistent risk reduction."
+  ],
+  "keyFigure": "",
+  "relevance": "Isoform proportions within a gene are compositions with often few cells per group, so this is a principled baseline (and a sanity check) for estimating per-gene isoform-usage means before or alongside your NB + multinomial and simplex-flow models."
+ },
+ {
+  "id": "2026-12-16-2",
+  "date": "2026-12-16",
+  "title": "On Data-Regularized Entropic Optimal Transport and Exponentially-Tilted Joint Diffusion Models",
+  "authors": "Bertolini, Le & Clevert",
+  "year": 2026,
+  "venue": "arXiv (cs.LG)",
+  "url": "https://arxiv.org/abs/2612.24153",
+  "figUrl": "https://arxiv.org/html/2612.24153",
+  "track": "OT",
+  "tags": [
+   "entropic OT",
+   "Schrödinger bridge",
+   "joint diffusion",
+   "exponential tilting",
+   "perturbation prediction"
+  ],
+  "summary": "Proves that an exponentially-tilted diffusion model trained on a joint distribution solves an entropy-regularized OT problem whose reference is the data coupling (\"data-regularized\" entropic OT), and relates it to the classical entropic OT plan via a mutual-information identity. A single joint diffusion model trained with standard score matching then replaces iterative OT/Schrödinger-bridge training.",
+  "takeaways": [
+   "Exponential tilting of a joint diffusion model is equivalent to entropic OT with the data coupling as reference measure.",
+   "The solution is optimal with respect to shifted marginals and has an exact relation to the classical entropic OT plan through a mutual-information identity.",
+   "Reports near state-of-the-art results on molecular detoxification, single-cell perturbation response prediction and transition path sampling without iterative bridge training."
+  ],
+  "keyFigure": "",
+  "relevance": "Connects guidance/tilting (which you keep returning to) with Schrödinger bridges, and tests it on single-cell perturbation prediction — a cheap alternative to bridge training if you ever map between conditions (e.g. control → perturbed isoform profiles)."
+ },
+ {
+  "id": "2026-12-16-3",
+  "date": "2026-12-16",
+  "title": "When can entmax be sampled by additive score noise?",
+  "authors": "Jain, Seth & Tomar",
+  "year": 2026,
+  "venue": "arXiv (stat.ML)",
+  "url": "https://arxiv.org/abs/2612.17151",
+  "figUrl": "https://arxiv.org/html/2612.17151",
+  "track": "DISC",
+  "tags": [
+   "Gumbel-max",
+   "sparsemax",
+   "entmax",
+   "simplex",
+   "random utility"
+  ],
+  "summary": "Softmax is the law of an argmax under Gumbel noise; this paper asks when sparse entmax probabilities can likewise be produced by an argmax under a single score-independent noise law. Such a law exists for entmax maps with at most three alternatives, and provably not with ⌊r⌋+3 or more, with an explicit sampler on the simplex edges for sparsemax.",
+  "takeaways": [
+   "Sparsemax admits an additive-noise argmax representation for three alternatives and 1.5-entmax for four.",
+   "Beyond a threshold number of alternatives no fixed additive noise law works; the obstruction yields a strictly positive uniform error.",
+   "For sparsemax, i.i.d. noise is ruled out in the binary case and pairwise independence in the ternary case."
+  ],
+  "keyFigure": "",
+  "relevance": "A spark: the Gumbel-max view underlies Gumbel/argmax flow matching on the simplex, and this marks where that trick stops working for sparse maps — relevant if you want sparse isoform-usage outputs (many isoforms truly at zero)."
+ },
+ {
+  "id": "2026-12-15-1",
+  "date": "2026-12-15",
+  "title": "SCLineage integrates hierarchical lineage inference with conditional cell-state generation",
+  "authors": "Yan, Li, Ling, Yang, Li, Zang",
+  "year": 2026,
+  "venue": "arXiv (q-bio.GN)",
+  "url": "https://arxiv.org/abs/2612.19119",
+  "figUrl": "https://arxiv.org/html/2612.19119",
+  "track": "SC",
+  "tags": [
+   "single-cell",
+   "flow matching",
+   "lineage",
+   "conditional generation",
+   "cell fate"
+  ],
+  "summary": "SCLineage learns a hierarchy of cell states from single-cell transcriptomes and uses the resulting lineage paths both to pair cells during training and to condition a generative flow model, so it can predict how an observed cell would develop along a requested branch. On 978 day-4 clones in mouse hematopoiesis, its predicted day-6 fate distributions were 12.4% closer (total variation) to barcode-linked fates than Monocle3's.",
+  "takeaways": [
+   "Lineage structure is used twice: as a pairing (coupling) for training the flow and as the conditioning signal at generation time.",
+   "Changing the requested path redirects predictions from the same source cells to different branches — a controllable, path-conditioned generator.",
+   "Evaluated against lineage-barcode ground truth (mouse hematopoiesis) plus held-out time points in an independent pancreatic time course."
+  ],
+  "keyFigure": "",
+  "relevance": "A concrete example of using biological structure to build the coupling for flow matching on single-cell data — the same design question you face when pairing cells/isoform states for your simplex and CTMC flows, and a candidate baseline idea for conditioning scIso-style generators on cell state."
+ },
+ {
+  "id": "2026-12-15-2",
+  "date": "2026-12-15",
+  "title": "Simulation-Free Schrödinger Bridges on Riemannian Manifolds",
+  "authors": "Li, Sun, Zhang, Wang, Zhou",
+  "year": 2026,
+  "venue": "arXiv (cs.LG)",
+  "url": "https://arxiv.org/abs/2612.17103",
+  "figUrl": "https://arxiv.org/html/2612.17103",
+  "track": "OT",
+  "tags": [
+   "Schrödinger bridge",
+   "Riemannian manifolds",
+   "flow matching",
+   "score matching",
+   "entropic OT"
+  ],
+  "summary": "SSR-FM extends simulation-free Schrödinger bridge learning ([SF]²M-style flow + score matching) to Riemannian manifolds, where heat kernels and bridge distributions aren't available in closed form. It approximates the endpoint transport cost with a small-noise heat-kernel expansion, gets the entropic coupling by Sinkhorn, and builds Gaussian conditional paths around minimizing geodesics to give tractable flow and score targets.",
+  "takeaways": [
+   "The key approximation is a small-noise heat-kernel expansion that turns geodesic distances into a geometry-aware entropic OT cost.",
+   "Training stays simulation-free: Sinkhorn coupling + Gaussian bridges around geodesics provide closed-form flow and score regression targets.",
+   "Under regularity assumptions, the reconstructed SDE reproduces the marginals of the constructed probability path; tested on both analytic and data-estimated geometries."
+  ],
+  "keyFigure": "",
+  "relevance": "Directly extends the simulation-free Schrödinger bridge paper already on your path to curved spaces — useful if you treat the isoform simplex with its Fisher–Rao (sphere) geometry and want stochastic bridges rather than deterministic flows between cell states."
+ },
+ {
+  "id": "2026-12-15-3",
+  "date": "2026-12-15",
+  "title": "Proving Nonidentifiability in Causal Inference and Missing Data Problems by Extending Elementary Constructions",
+  "authors": "Karvanen",
+  "year": 2026,
+  "venue": "arXiv (stat.ML)",
+  "url": "https://arxiv.org/abs/2612.11242",
+  "figUrl": "https://arxiv.org/html/2612.11242",
+  "track": "PML",
+  "tags": [
+   "missing data",
+   "identifiability",
+   "causal inference",
+   "MNAR",
+   "graphical models"
+  ],
+  "summary": "Proving a quantity is nonidentifiable means building two models that agree on everything observable but disagree on the target; this paper gives tools to extend existing such constructions into new ones, with and without faithfulness. It shows that requiring faithfulness for all variables except response indicators and proxies never makes a nonidentifiable quantity identifiable, and derives new graphical criteria for nonidentifiability of the target law in missing data problems.",
+  "takeaways": [
+   "Nonidentifiability proofs are constructive: two observationally equivalent models that differ on the quantity of interest.",
+   "Elementary constructions can be composed and extended, so new proofs need not start from scratch.",
+   "Gives new sufficient graphical criteria for when the full-data law under missingness cannot be recovered."
+  ],
+  "keyFigure": "",
+  "relevance": "A spark from the theory side of the missing-data work in Jes's group (e.g. not-MIWAE-style MNAR models): a crisp way to ask which parts of an isoform-level distribution can even be recovered when isoform assignments are only partially observed in short-read data."
+ },
+ {
+  "id": "2026-12-14-1",
+  "date": "2026-12-14",
+  "title": "Manifold-Based Alignment and Integration of Multi-Batch High-Dimensional Noisy Data: A Diffusion Perspective",
+  "authors": "Ding, Shen, Wu",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.12142",
+  "figUrl": "https://arxiv.org/html/2612.12142",
+  "track": "SC",
+  "tags": [
+   "batch integration",
+   "single-cell",
+   "diffusion maps",
+   "manifold learning",
+   "spectral methods"
+  ],
+  "summary": "MAMBA integrates several single-cell batches that share a latent manifold but have batch-specific distortions by building affinities only across batches, weighting by batch size and normalising into a Markov transition matrix. Its spectral embedding gives a joint representation, with theory for the limiting operator and robustness to high-dimensional noise, and it is tested on PBMC and a nine-batch pancreas benchmark.",
+  "takeaways": [
+   "Zeroing within-batch affinities forces the diffusion operator to borrow structure across batches.",
+   "Batch effects are defined rigorously as batch-specific geometry plus sampling distribution on a shared manifold.",
+   "Adaptive bandwidth selection combines cross-batch distance quantiles with a spectral-stability criterion."
+  ],
+  "keyFigure": "",
+  "relevance": "A theory-first, non-deep take on batch effects — handy context if batch structure in your long-read isoform data starts to matter for scIso training or evaluation."
+ },
+ {
+  "id": "2026-12-14-2",
+  "date": "2026-12-14",
+  "title": "Corrector-Based Diffusion Posterior Sampling",
+  "authors": "Williams, Syed, Tiede, Doucet",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.18747",
+  "figUrl": "https://arxiv.org/html/2612.18747",
+  "track": "CTRL",
+  "tags": [
+   "guidance",
+   "posterior sampling",
+   "Langevin correctors",
+   "annealing",
+   "inverse problems"
+  ],
+  "summary": "Instead of treating plug-in x0 (DPS-style) guidance as an approximate posterior transport, it uses the surrogate to define an endpoint-consistent annealing path and relies on stabilised Langevin correctors to equilibrate — no weighted particle system needed. A conditional Langevin geometry gives an energy-minimising annealing schedule, and the sampler recovers multimodal posteriors where DPS predictors average branches.",
+  "takeaways": [
+   "DPS-score SDE and probability-flow predictors show branch averaging, dead zones and off-manifold jumps that don't vanish with finer steps.",
+   "Correctors along an annealing path degrade gracefully and approach the true posterior as compute grows.",
+   "A parametrisation-invariant length on the path yields the optimal discretisation schedule."
+  ],
+  "keyFigure": "",
+  "relevance": "Speaks directly to your interest in the limits of inference-time guidance: a non-SMC alternative to Feynman-Kac correctors, worth comparing when you think about conditioning isoform generators on gene totals."
+ },
+ {
+  "id": "2026-12-14-3",
+  "date": "2026-12-14",
+  "title": "Affine invariant convergence of Fisher–Rao gradient flows and their discretizations for Gaussian variational inference",
+  "authors": "Lai, Chen",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.16109",
+  "figUrl": "https://arxiv.org/html/2612.16109",
+  "track": "GEO",
+  "tags": [
+   "information geometry",
+   "Fisher–Rao",
+   "natural gradient",
+   "variational inference",
+   "gradient flows"
+  ],
+  "summary": "Studies the Fisher–Rao (natural-gradient) flow for Gaussian VI and shows it is affine invariant, unlike Wasserstein gradient flows. Proves global convergence at rates depending only on the condition number in the best linear coordinates, and gives two affine-invariant discretisations (Riemannian GD and Bregman proximal) with guarantees.",
+  "takeaways": [
+   "Fisher–Rao flow is invariant to invertible affine maps of the target, not only to reparameterisation.",
+   "Near the optimum the rate depends logarithmically, not linearly, on the condition number.",
+   "Riemannian-GD and Bregman-proximal discretisations keep the invariance and converge with sampled expectations."
+  ],
+  "keyFigure": "",
+  "relevance": "A spark from your geometry track: a clean case where Fisher–Rao geometry beats the OT (Wasserstein) one — useful intuition alongside Fisher flow matching and the Hauberg chapters."
+ },
+ {
+  "id": "2026-12-11-1",
+  "date": "2026-12-11",
+  "title": "Iterative Value-Guided Tilting for Fine-Tuning Discrete Diffusion Models",
+  "authors": "Chemaou, Pham, Conforti, Moulines, Janati, Durmus",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.17203",
+  "figUrl": "https://arxiv.org/html/2612.17203v1",
+  "track": "CTRL",
+  "tags": [
+   "discrete diffusion",
+   "fine-tuning",
+   "soft value function",
+   "black-box reward",
+   "reward tilting"
+  ],
+  "summary": "A method for fine-tuning discrete diffusion models toward a black-box reward, with no reward gradients and no pre-collected labelled data. It alternates between learning a soft-value function from samples of the current model and updating the model with those value estimates, progressively tilting it toward high-reward distributions.",
+  "takeaways": [
+   "Only black-box reward evaluations are needed, which suits scores like binding affinity or molecular property predictors.",
+   "Repeating value estimation and model updates over several rounds works better than a single optimisation round, which they illustrate on a 2-D toy example.",
+   "Evaluated on DNA sequence design, protein inverse folding and sentiment-controlled text, with competitive results."
+  ],
+  "keyFigure": "",
+  "relevance": "If you ever want to steer your CTMC / masked-diffusion isoform generator toward a non-differentiable target (e.g. a splicing-pattern score from a predictor), this iterative soft-value tilting is a gradient-free alternative to the SMC / Feynman-Kac guidance you've been reading about."
+ },
+ {
+  "id": "2026-12-11-2",
+  "date": "2026-12-11",
+  "title": "Which SDE Does Bridge Matching Learn from Time Series?",
+  "authors": "Pfohl, Großmann, Jahn",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.17252",
+  "figUrl": "https://arxiv.org/html/2612.17252v1",
+  "track": "FLOW",
+  "tags": [
+   "bridge matching",
+   "neural SDEs",
+   "trajectory flow matching",
+   "volatility estimation",
+   "time series"
+  ],
+  "summary": "Bridge matching trains neural SDEs on irregular time series by regressing onto the drifts of Gaussian bridges between consecutive observations, and the bridge noise level is a hyperparameter. The authors show this choice decides which SDE is learned: transition laws come out right for any noise level, but drift and diffusion are correct only if the bridge noise equals the true volatility.",
+  "takeaways": [
+   "With the wrong bridge noise, the drift error grows as observations get denser, and generated paths have the wrong law between observation times.",
+   "The training loss can't choose the noise, since vanishing noise minimises it.",
+   "Fix: learn the bridge noise by maximum likelihood from triples of consecutive observations. This needs no drift estimate and makes bridge matching consistent for Brownian motion with drift."
+  ],
+  "keyFigure": "",
+  "relevance": "A clean identifiability lesson for matching objectives: matching marginals or transitions doesn't pin down the path-space process. That's worth keeping in mind when you compare the generators you learn on the lattice simplex, or when you use bridges for single-cell time courses."
+ },
+ {
+  "id": "2026-12-11-3",
+  "date": "2026-12-11",
+  "title": "Laminar: Querying Biology at Any Scale with Tissue Embedding Fields",
+  "authors": "Heidari, …, Stegle, Gerstung",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.12003",
+  "figUrl": "https://arxiv.org/html/2612.12003v1",
+  "track": "SC",
+  "tags": [
+   "spatial transcriptomics",
+   "foundation models",
+   "self-supervised learning",
+   "JEPA",
+   "multi-scale"
+  ],
+  "summary": "Instead of pooling transcripts into cells before learning, Laminar gives every measured transcript in imaging-based spatial transcriptomics a contextual unit embedding. Any region is represented by summing and normalising its transcripts' vectors, so the unit of analysis is chosen at query time. It is pretrained on 22.2 billion transcripts from 632 sections with a multi-scale JEPA objective plus relative-abundance prediction.",
+  "takeaways": [
+   "Encode the tissue once and query it at any scale: a cell, a neighbourhood or a tissue core.",
+   "A local-to-global encoder, with cost linear in transcript count, makes billion-transcript pretraining feasible.",
+   "Models pretrained at one scale do best there but rank 12th or lower on some other task, while Laminar is the only method in the top three on all seven transfer tasks."
+  ],
+  "keyFigure": "Fig. 1: tissue as a gene-labelled molecular point field; Laminar trained with a multi-scale JEPA objective (EMA target encoder, predictor recovering regional embeddings across scales), producing a contextual unit embedding per transcript.",
+  "relevance": "An exploratory spark. Its sum-and-normalise set representation over molecules echoes your Set Transformer note (genes and isoforms as sets), and the auxiliary relative-abundance objective is a compositional target close to your isoform proportions."
+ },
+ {
+  "id": "2026-12-10-1",
+  "date": "2026-12-10",
+  "title": "Integrating short- and long-read RNA sequencing for isoform reconstruction and splicing analysis with SpliceWeave",
+  "authors": "Jiang, Hou, … Liu",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.771841v1",
+  "figUrl": "",
+  "track": "ISO",
+  "tags": [
+   "isoform quantification",
+   "long-read",
+   "splice junctions",
+   "differential splicing",
+   "SpliceAI"
+  ],
+  "summary": "SpliceWeave combines short reads (precise splice junctions) with long reads (which junctions co-occur in one transcript) to correct splice sites, rebuild intron chains, quantify isoforms and test differential splicing. Proposed splice-boundary shifts are vetoed with SpliceAI scores, competing chains are resolved with spanning reads, and isoform abundances are estimated by joint maximum a posteriori estimation.",
+  "takeaways": [
+   "Short and long reads are complementary: junction precision from short reads, transcript-level connectivity from long reads.",
+   "A sequence-model veto (SpliceAI) stops spurious splice-site shifts; across five external datasets it repaired 758 of 1,132 incorrect windows, 135 more than FLAIR.",
+   "Joint MAP quantification gave the lowest within-gene isoform-proportion error in four of five abundance benchmarks; it is validated on bulk RNA-seq."
+  ],
+  "keyFigure": "",
+  "relevance": "Within-gene isoform proportions are exactly the compositional target your lattice-simplex and NB-multinomial models generate, so its error metric and benchmarks (incl. the Sequin data) are a useful reference for how upstream quantification noise looks. It's bulk-only, which leaves open how such hybrid quantification would carry over to single-cell long-read data."
+ },
+ {
+  "id": "2026-12-10-2",
+  "date": "2026-12-10",
+  "title": "Moment-Preserving Score-Smoothed Sequential Tempering for Asymptotically Exact Training-Free Conditional Generation",
+  "authors": "Yao, Paulin",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.08542",
+  "figUrl": "https://arxiv.org/html/2612.08542",
+  "track": "CTRL",
+  "tags": [
+   "SMC",
+   "guidance",
+   "training-free generation",
+   "score smoothing",
+   "Fisher-Rao gradient flow"
+  ],
+  "summary": "Starting from the observation that the exact empirical score only reproduces training points, the authors smooth it at a fixed noise level and add an exponential tilt restoring mean and covariance, giving an explicit density that generalises without any training. MP-SST is a sequential-tempering sampler that reweights particles from the training-point Gaussian mixture to this density in finitely many steps, and continues the run to classifier- or text-conditioned posteriors with exact weights.",
+  "takeaways": [
+   "Generalisation in diffusion can be framed as explicit smoothing of the empirical score — here done directly, with no network.",
+   "With exact weights and Metropolis-adjusted moves the sampler is asymptotically exact; its path is a moment-constrained Fisher–Rao gradient flow and no step size enters the error.",
+   "Conditioning is where it shines: on ImageNet its class posteriors match importance-sampling references within sampling error, while guided samplers for trained models err 2–8× as much."
+  ],
+  "keyFigure": "",
+  "relevance": "A sharp data point for your interest in how faithfully guidance (CFG, SMC/Feynman–Kac) actually samples the posterior: exact SMC weights vs. approximate guidance, measured against importance-sampling references. The Fisher–Rao gradient-flow view also links to the generator-matching / information-geometry side of your work."
+ },
+ {
+  "id": "2026-12-10-3",
+  "date": "2026-12-10",
+  "title": "Sparse Autoencoder Features Causally Influence Active-Site Token Predictions",
+  "authors": "Hatua, Babjac, Hoarfrost",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.07896",
+  "figUrl": "https://arxiv.org/html/2612.07896",
+  "track": "PROT",
+  "tags": [
+   "protein language models",
+   "ESM-2",
+   "sparse autoencoders",
+   "interpretability",
+   "causal intervention"
+  ],
+  "summary": "Probing ESM-2 layer by layer, the authors find that enzyme-function information peaks at an intermediate layer rather than the last. A TopK sparse autoencoder on that layer yields EC-specific features that localise to annotated active sites, and ablating them selectively degrades active-site predictions while matched random ablations do not.",
+  "takeaways": [
+   "Layer choice matters: functional information is most accessible mid-network, not in the final layer.",
+   "SAE features are strikingly site-specific — active-site residues rank in the top 5% of feature activations in 97.1% of cases.",
+   "Causal ablation (vs. matched random controls) turns a correlational probe into evidence that the features drive predictions."
+  ],
+  "keyFigure": "",
+  "relevance": "Spark pick: the same probe → SAE → ablation recipe could ask whether single-cell foundation models (scGPT/Geneformer) or an scIso encoder carry isoform-switching features, and the mid-layer finding is a practical hint for choosing embeddings. Also a nice, compact example of interpretability methodology for your course students."
+ },
+ {
+  "id": "2026-12-09-1",
+  "date": "2026-12-09",
+  "title": "A Small-Model Approach to Zero-Shot Perturbation Response Prediction",
+  "authors": "Mukhtarov, Sharipov, Molybog",
+  "year": 2026,
+  "venue": "AAAI-27 (arXiv 2612.12026)",
+  "url": "https://arxiv.org/abs/2612.12026",
+  "figUrl": "https://arxiv.org/html/2612.12026",
+  "track": "SC",
+  "tags": [
+   "perturbation modelling",
+   "single-cell",
+   "baselines",
+   "zero-shot",
+   "kernel ridge regression"
+  ],
+  "summary": "Asks whether large generative single-cell models are needed for compositional zero-shot perturbation prediction, where every test (perturbation, cell line) pair is unseen. A compact model — kernel ridge regression, per-gene ridge regression and a small network combining measured responses from existing datasets — predicts only the response and adds it to control cells, and gets the best average rank (8.43) across seven metrics against 26 published entries, ahead of the two generative models compared.",
+  "takeaways": [
+   "Predicting the perturbation delta and adding it to real control cells keeps the measured control variation and shrinks what has to be learned.",
+   "A small, interpretable model ranks above published generative models on this zero-shot benchmark (and above six controlled baselines on H1 and K562).",
+   "Adding three further datasets from other cell lines made the model's average rank worse — a warning about the available training data."
+  ],
+  "keyFigure": "",
+  "relevance": "Another 'simple baselines hold up' result in the line of one-PCA-still-rules and zero-shot foundation-model evaluations — useful when you design baselines for scIso or any isoform-level perturbation claims: a delta-on-control predictor is a cheap baseline to beat."
+ },
+ {
+  "id": "2026-12-09-2",
+  "date": "2026-12-09",
+  "title": "GPA: Generative Population Annealing for Test-Time Sequence Design with Pretrained Generative Models",
+  "authors": "Sarkar, Duran, Koo",
+  "year": 2026,
+  "venue": "NeurIPS 2026 (arXiv 2612.04555)",
+  "url": "https://arxiv.org/abs/2612.04555",
+  "figUrl": "https://arxiv.org/html/2612.04555",
+  "track": "CTRL",
+  "tags": [
+   "guidance",
+   "sequential Monte Carlo",
+   "test-time sampling",
+   "DNA design",
+   "masked diffusion"
+  ],
+  "summary": "GPA steers a frozen generator toward a frozen oracle by annealed SMC over complete sequences: the effective sample size sets each reward increment, then the population is reweighted, resampled and mutated with a generator-supplied operator, targeting a reward-tilted prior. On enhancer and promoter design it scales to thousands of sequences and is competitive with inference-time samplers, gradient editors, tree-search diffusion and reward-fine-tuned generators, though specialised baselines keep higher raw activity or diversity at their own operating points.",
+  "takeaways": [
+   "Annealing over whole sequences with ESS-adaptive steps turns any pretrained generator + oracle into a test-time sampler, no fine-tuning.",
+   "The same loop works with masked discrete-diffusion and autoregressive DNA models; the terminal reward temperature trades activity against fidelity.",
+   "All validation is computational, and specialised methods still win on their own metrics — read it as a clean, general baseline."
+  ],
+  "keyFigure": "",
+  "relevance": "Sits right next to your interest in how well SMC/Feynman-Kac guidance really steers generators: GPA is a model-agnostic SMC guidance loop that would apply directly to a masked-diffusion isoform model (e.g. steering compositions toward a target isoform-switch score)."
+ },
+ {
+  "id": "2026-12-09-3",
+  "date": "2026-12-09",
+  "title": "Geodesic Diffusion Tensor for Estimation of the Local Riemannian Metric in Machine Learning",
+  "authors": "Levada",
+  "year": 2026,
+  "venue": "arXiv 2612.02345",
+  "url": "https://arxiv.org/abs/2612.02345",
+  "figUrl": "https://arxiv.org/html/2612.02345",
+  "track": "GEO",
+  "tags": [
+   "Riemannian metric",
+   "manifold learning",
+   "random walks",
+   "k-NN graphs",
+   "differential geometry"
+  ],
+  "summary": "Estimates the Riemannian metric tensor at every data point by letting a random walker take one short step along k-NN-graph shortest paths (with α=1 density normalisation, excluding the point itself) and recording the step's second moment. Per point it needs one truncated Dijkstra and one small SVD; the author argues the estimate is independent of sampling density, has an O(h²) curvature bias, and converges with ambient dimension entering only logarithmically.",
+  "takeaways": [
+   "A metric tensor can be read off the second moment of a one-step graph random walk.",
+   "Density normalisation and geodesic (not Euclidean) step lengths are what make it robust to non-uniform sampling and folded manifolds.",
+   "Cheap and embarrassingly parallel; the paper also spells out failure modes."
+  ],
+  "keyFigure": "",
+  "relevance": "An exploratory spark for your GEO track (Hauberg's book on learned metrics): a data-driven alternative to pull-back metrics from a decoder — could be fun to try on single-cell embeddings to compare against geodesics in a VAE latent space."
+ },
+ {
+  "id": "2026-12-08-1",
+  "date": "2026-12-08",
+  "title": "CrispyDrug: A Causal Framework for Learning Shared Representations of Genetic and Chemical Perturbations",
+  "authors": "Saab, Melnychuk, Schweisthal, Feuerriegel et al.",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.06605",
+  "figUrl": "https://arxiv.org/html/2612.06605",
+  "track": "SC",
+  "tags": [
+   "perturbation modelling",
+   "single-cell",
+   "causal representation",
+   "drug response",
+   "CRISPR"
+  ],
+  "summary": "CrispyDrug learns one shared representation space for genetic (CRISPR) and chemical perturbations from single-cell RNA-seq, treating both as interventions on the same cellular outcome. It first learns perturbation embeddings by predicting post-treatment expression while balancing the embeddings with respect to perturbation type, then trains type-specific decoders mapping the joint space back to genetic or chemical perturbations.",
+  "takeaways": [
+   "Genetic and chemical perturbations are modelled jointly as interventions on a shared outcome, rather than in separate models.",
+   "Balancing the representation w.r.t. perturbation type (a causal-inference trick) makes the latent space comparable across modalities, enabling cross-perturbation retrieval.",
+   "On large K562 experiments it reports stronger expression prediction than existing perturbation models and links drugs to genes via similar transcriptional effects."
+  ],
+  "keyFigure": "",
+  "relevance": "A perturbation-modelling paper that matters for scIso-style prediction: if you ever condition isoform generation on perturbations, this shows how to put CRISPR and drug conditions into one embedding space. It's also a clean example of representation balancing that you could borrow for batch or technology covariates."
+ },
+ {
+  "id": "2026-12-08-2",
+  "date": "2026-12-08",
+  "title": "Generative Couplings via Majorization-Minimization",
+  "authors": "Chalvidal, Vanden-Eijnden",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.10032",
+  "figUrl": "https://arxiv.org/html/2612.10032",
+  "track": "OT",
+  "tags": [
+   "optimal transport",
+   "flow matching",
+   "couplings",
+   "one-step generation",
+   "stochastic interpolants"
+  ],
+  "summary": "Generative modelling is recast as minimising a functional over couplings between a source and the data: a concave term F (the best regression cost a model class can reach for that coupling) plus a convex term G that constrains the target marginal. Majorization-minimization iterates a Bregman bound of -F around the current coupling; with a hard marginal constraint, each step becomes an optimal-transport projection of the model's outputs onto the data.",
+  "takeaways": [
+   "One framework covers drifting models, WGAN-style updates, and coupling updates for flow matching and rectified flow.",
+   "For a hard marginal constraint they prove monotone descent, characterise fixed points, and give an O(1/K) rate up to errors from inexact mini-batch or approximate OT steps.",
+   "A debiased finite-batch estimator of the OT projection post-trains a pretrained ImageNet-256 denoiser to FID 1.03 and gives one-step offline-RL policies (90.2% average success on 20 OGBench tasks)."
+  ],
+  "keyFigure": "",
+  "relevance": "This bears directly on the coupling choice in your simplex and lattice flow matching: it gives a principled reason (and an algorithm) to iteratively re-couple source and data instead of fixing independent or mini-batch-OT couplings. It's worth asking whether the OT projection step has a discrete or simplex analogue for isoform proportions."
+ },
+ {
+  "id": "2026-12-08-3",
+  "date": "2026-12-08",
+  "title": "Likelihood Is Not Sample Quality: Correcting Generative Model Scores for Local Entropy across Text, Images and Proteins",
+  "authors": "Calvanese, Fernandez-de-Cossio-Diaz, Rosset, Weigt, Zamponi",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.07252",
+  "figUrl": "https://arxiv.org/html/2612.07252",
+  "track": "PROT",
+  "tags": [
+   "likelihood",
+   "sample quality",
+   "statistical physics",
+   "energy-based models",
+   "protein design"
+  ],
+  "summary": "Equally valid samples from different regions of a distribution can have very different likelihoods, because broad, high-entropy regions spread their probability mass over more states. The authors derive that, for balanced macrostates, energy grows linearly with local entropy, and propose an entropy-corrected score F = E − λ·S_loc (a pointwise free energy) that ranks samples by quality rather than by local multiplicity, tested on an RBM, a DDPM, TinyLlama and a DCA protein model.",
+  "takeaways": [
+   "Raw likelihood conflates quality with how many plausible neighbouring states exist; valid data lie on an approximately linear energy–entropy band.",
+   "In practice the score is E minus λ times a local-entropy proxy, with λ fit by least squares on training data (≈1.09 for the MNIST RBM).",
+   "On the MNIST RBM, detecting corrupted '1's improves from AUROC 0.60 with energy to 0.98 with the corrected score."
+  ],
+  "keyFigure": "Fig. 2: RBM on MNIST — class-conditional energy distributions; training data define a fitted energy–entropy band from which sparse pixel corruptions deviate.",
+  "relevance": "A spark for evaluating your isoform generators: genes with many isoforms give high-entropy compositions with systematically lower likelihood, so likelihood-based model comparison or sample filtering could be biased by isoform count. The free-energy correction is a cheap thing to try."
+ },
+ {
+  "id": "2026-12-07-1",
+  "date": "2026-12-07",
+  "title": "HydraFlow: A Controlled Comparison of Guidance Mechanisms for 5'UTR Design",
+  "authors": "Lee, Lee, Choi, Shin",
+  "year": 2026,
+  "venue": "arXiv 2612.03343",
+  "url": "https://arxiv.org/abs/2612.03343",
+  "figUrl": "https://arxiv.org/html/2612.03343",
+  "track": "DISC",
+  "tags": [
+   "discrete flow matching",
+   "guidance",
+   "RNA design",
+   "classifier-free guidance",
+   "evaluation"
+  ],
+  "summary": "Builds one shared discrete-flow platform on an RNA-pretrained encoder (HydraRNA) and uses it to compare three classifier-free and three predictor-guided mechanisms for designing mRNA 5'UTRs, on a 2D toy with a closed-form conditional and on an MPRA library (mean ribosome load, MFE). The point is that hitting a target property is not the same as producing sequences that look like natural sequences with that property.",
+  "takeaways": [
+   "With everything else held fixed, guidance mechanisms differ clearly in distributional fidelity, not just in whether they hit the target.",
+   "An exact-posterior diagnostic shows logit-level CFG and posterior-based discrete guidance matching share the same ideal posterior at γ=1, yet the learned DGM-post correction lands closer to the oracle.",
+   "On the MPRA task predictor-guided methods reach ~27–30% normalized Wasserstein-1 across MRL, MFE and GC content versus ~43% for classifier-free methods."
+  ],
+  "keyFigure": "",
+  "relevance": "A clean, controlled test of discrete-flow guidance on RNA sequences — directly the kind of evaluation you'd want before guiding a CTMC/generator-matching model of isoform compositions toward a target (e.g. a perturbation or cell type), and it continues your thread on how well CFG vs. predictor guidance actually steers."
+ },
+ {
+  "id": "2026-12-07-2",
+  "date": "2026-12-07",
+  "title": "Posterior Connections: A Geometric Framework for Maximum Marginal Likelihood Estimation",
+  "authors": "Sharrock, Akyildiz",
+  "year": 2026,
+  "venue": "arXiv 2612.07249",
+  "url": "https://arxiv.org/abs/2612.07249",
+  "figUrl": "https://arxiv.org/html/2612.07249",
+  "track": "PML",
+  "tags": [
+   "latent variable models",
+   "maximum marginal likelihood",
+   "gradient flows",
+   "particle methods",
+   "geometry"
+  ],
+  "summary": "In particle-based maximum marginal likelihood, parameters and a particle approximation of the latent posterior are updated together on one free-energy functional, but the particles lag behind as the posterior shifts with the parameters. The authors introduce 'posterior connections' — matrix-valued fields saying how latents should move when parameters change — derive the gradient flow under this non-product geometry, and discretise it into Conn-PGD.",
+  "takeaways": [
+   "Joint parameter/posterior gradient descent has a built-in lag: moving θ moves the target posterior, biasing the parameter updates.",
+   "A posterior connection transports latent particles along with parameter changes, giving a new (non-product) geometry for the free-energy gradient flow.",
+   "They prove convergence of the population flow plus finite-particle and discretisation bounds, and report clearly better parameter accuracy at matched compute."
+  ],
+  "keyFigure": "",
+  "relevance": "Relevant if you fit your hierarchical NB + multinomial isoform model by maximum marginal likelihood rather than amortised VI: it is a principled alternative for learning global parameters while tracking per-cell latent posteriors, and a nice bridge to your Wasserstein/information-geometry reading."
+ },
+ {
+  "id": "2026-12-07-3",
+  "date": "2026-12-07",
+  "title": "Point-to-set correlations and masked diffusions",
+  "authors": "Huang, Li, Montanari",
+  "year": 2026,
+  "venue": "arXiv 2612.06473",
+  "url": "https://arxiv.org/abs/2612.06473",
+  "figUrl": "https://arxiv.org/html/2612.06473",
+  "track": "DISC",
+  "tags": [
+   "masked diffusion",
+   "theory",
+   "statistical physics",
+   "graphical models",
+   "sampling"
+  ],
+  "summary": "Asks which distributions a masked diffusion can generate when each coordinate's conditional is approximated using only unmasked coordinates in a finite window around it. A point-to-set correlation function from statistical physics measures the information such finite-window models ignore, and for graphical models on sparse random graphs its decay sharply characterises when the generator succeeds.",
+  "takeaways": [
+   "Finite-window masked diffusion models drop long-range information; point-to-set correlation quantifies exactly how much.",
+   "For a class of graphical models on sparse random graphs, decay of this correlation is a sharp criterion for whether finite-window sampling works.",
+   "This notion differs from the correlation measures usually used in the ML literature, and the paper contrasts them."
+  ],
+  "keyFigure": "",
+  "relevance": "An exploratory, theory-side look at masked diffusion: it gives a language for asking whether isoform counts can be unmasked 'locally' (e.g. within a gene) or need context from the whole cell — a useful lens on how much cross-gene conditioning your masked-diffusion model needs."
+ },
+ {
   "id": "2026-12-04-1",
   "date": "2026-12-04",
   "title": "Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction",
