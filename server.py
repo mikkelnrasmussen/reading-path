@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reading Path local server. Serves the site and lets it write to ./data. Python 3.8+, no dependencies.
+"""Primer local server (formerly Reading Path). Serves the site and lets it write to ./data. Python 3.8+, no dependencies.
 
     python3 server.py              # http://localhost:8765
     python3 server.py --port 9000
@@ -109,7 +109,8 @@ class Handler(SimpleHTTPRequestHandler):
             cfg = core.config()
             return self.send_json({"ok": True, "git": core.GIT["on"], "remote": core.GIT["remote"], "syncError": core.GIT["error"],
                                    "lastSync": core.GIT["last_sync"], "zotero": bool(zotero_sync.cfg()),
-                                   "instantDrafts": bool((cfg.get("anthropic") or {}).get("apiKey"))})
+                                   "instantDrafts": bool((cfg.get("anthropic") or {}).get("apiKey")), "root": core.ROOT,
+                                   "notebooks": sorted(f[:-6] for f in os.listdir(os.path.join(core.ROOT, "notebooks")) if f.endswith(".ipynb"))})
         if u.path == "/api/lookup":
             return self.send_json(core.lookup(q.get("q", [""])[0]) or {})
         if u.path == "/api/annotations":
@@ -142,6 +143,10 @@ class Handler(SimpleHTTPRequestHandler):
                 days.sort(key=lambda d: d["id"], reverse=True)
                 save("days", days); core.commit("day %s: %s" % (b["id"], b["paper"]))
             return {"ok": True}
+        if path == "/api/course-request":
+            return {"ok": True, "request": core.course_request(b["topic"], b.get("goals", ""))}
+        if path == "/api/notebook":
+            return {"path": core.make_notebook(b["key"])}
         if path == "/api/paper":
             with core.LOCK:
                 p = load("papers")
@@ -219,7 +224,7 @@ def git_loop():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Reading Path local server")
+    ap = argparse.ArgumentParser(description="Primer local server")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-git", action="store_true")
@@ -237,12 +242,12 @@ def main():
         try:
             import urllib.request
             urllib.request.urlopen("http://localhost:%d/api/ping" % a.port, timeout=3).read()
-            print("Reading Path is already running on http://localhost:%d (just reload the page)." % a.port)
+            print("Primer is already running on http://localhost:%d (just reload the page)." % a.port)
             print("To restart it:  lsof -ti tcp:%d | xargs kill   and run this again." % a.port)
         except Exception:
             print("Port %d is used by another program. Try:  python3 server.py --port %d" % (a.port, a.port + 1))
         sys.exit(0)
-    print("Reading Path on http://localhost:%d  (git: %s%s, zotero: %s)  Ctrl+C to stop" % (
+    print("Primer on http://localhost:%d  (git: %s%s, zotero: %s)  Ctrl+C to stop" % (
         a.port, "on" if core.GIT["on"] else "off", " + remote sync" if core.GIT["remote"] else "", "on" if zotero_sync.cfg() else "off"))
     try:
         srv.serve_forever()

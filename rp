@@ -3,7 +3,9 @@
 
 Reading
   rp today                       today's paper: summary, takeaways, relevance, how to read it
-  rp next [-n N]                 what's unlocked next on the path
+  rp next [-n N]                 what's unlocked next in the active course
+  rp courses                     all courses with progress (* = active)
+  rp course [ID]                 show or switch the active course
   rp ls [-s STATE] [-t TRACK] [--group] [-n N]
                                  STATE: read skimmed known later skipped open done independent any
   rp search TERM...              titles, authors, notes, why
@@ -74,14 +76,17 @@ def line(p):
 
 
 def upcoming(P, days, n):
-    # Same rule as the website: a paper only counts as covered once it is read, skimmed, known or skipped,
-    # so nothing that builds on an unread paper is unlocked. Missed picks simply go back in the queue.
+    # Same rule as the website: planned papers (pickOn <= today) first, then the active course in unit order.
+    # A paper only counts as covered once it is read, skimmed, known or skipped. Missed picks go back in the queue.
     current = {days[0]["paper"]} if days else set()
+    by = {p["key"]: p for p in P}; t = dt.date.today().isoformat()
+    order = sorted((p for p in P if p.get("pickOn") and p["pickOn"] <= t), key=lambda p: p["pickOn"])
+    order += [by[k] for k in srv.course_keys()[1] if k in by and by[k] not in order]
     out = []
-    ok = lambda k: any(q["key"] == k and q["_state"] in DONE for q in P) or any(o["key"] == k for o in out)
-    for p in P:
+    ok = lambda k: (k in by and by[k]["_state"] in DONE) or any(o["key"] == k for o in out)
+    for p in order:
         if len(out) >= n: break
-        if p["seq"] is None or p.get("due") or p["_state"] in DONE or p["key"] in current or p["_state"] == "later": continue
+        if p.get("due") or p["_state"] in DONE or p["key"] in current or p["_state"] == "later": continue
         if all(ok(k) for k in p.get("prereqs", [])): out.append(p)
     return out
 
@@ -110,6 +115,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("today")
     x = sub.add_parser("next"); x.add_argument("-n", type=int, default=5)
+    sub.add_parser("courses")
+    x = sub.add_parser("course"); x.add_argument("id", nargs="?")
     x = sub.add_parser("ls"); x.add_argument("-s", "--state"); x.add_argument("-t", "--track"); x.add_argument("--group", action="store_true"); x.add_argument("-n", type=int, default=0)
     x = sub.add_parser("search"); x.add_argument("term", nargs="+")
     for c in ("show", "open"): sub.add_parser(c).add_argument("key")
@@ -146,6 +153,17 @@ def main():
         if not d.get("summary"): wrap("Why it is on the path", q.get("why"))
     elif a.cmd == "next":
         for q in upcoming(P, days, a.n): print(line(q))
+    elif a.cmd == "courses":
+        cur = (srv.course_keys()[0] or {}).get("id")
+        for c in srv.load("courses"):
+            ks = [k for u in c["units"] for k in u["keys"]]; done = sum(1 for p in P if p["key"] in ks and p["_state"] in DONE)
+            print(("* " if c["id"] == cur else "  ") + f"{c['id']:<6} {c['name']:<36} {done}/{len(ks)}")
+    elif a.cmd == "course":
+        if a.id:
+            if not any(c["id"] == a.id for c in srv.load("courses")): sys.exit("rp: no course '%s' (see rp courses)" % a.id)
+            srv.setup_git(True); srv.settings_update({"course": a.id})
+        c = srv.course_keys()[0] or {}
+        print("Active course: %s (%s)" % (c.get("name", "none"), c.get("id", "")))
     elif a.cmd == "ls":
         rows = [q for q in P if match_state(q, a.state) and (not a.track or q.get("track") == a.track.upper()) and (not a.group or q.get("byJes"))]
         for q in rows[: a.n or None]: print(line(q))

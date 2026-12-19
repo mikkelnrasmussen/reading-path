@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,hyperref,xcolor,tcolorbox,booktabs}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\tikzset{obj/.style={draw,rounded corners,align=center,font=\small,inner sep=4pt},
+         der/.style={-{Stealth},thick},           % "follows by derivation"
+         eq/.style={{Stealth}-{Stealth},thick,dashed}} % "equivalent under reparametrisation"
+
+% ---- notation (fix once, translate every paper into it) ----
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pdata}{p_{\mathrm{data}}}
+\newcommand{\score}{\nabla\log p_t}
+\newcommand{\anchor}[1]{\hypertarget{sec-#1}{}}  % the app links to sections as main.pdf#nameddest=sec-<name>
+\newcommand{\paper}[1]{\textsf{\small[#1]}}   % Reading Sky key, e.g. \paper{lipman23}
+
+% ---- boxes ----
+\newtcolorbox{derive}[1]{breakable,colback=blue!3,colframe=blue!50!black,title={Derive: #1}}
+\newtcolorbox{connect}{breakable,colback=green!3,colframe=green!40!black,title={Connections}}
+\newtcolorbox{pitfall}{breakable,colback=red!3,colframe=red!50!black,title={Pitfall / convention clash}}
+\newtheorem{proposition}{Proposition}[section]
+
+\title{Diffusion, Flow Matching, Stochastic Interpolants and Flow Maps\\\large Derivations and how they connect}
+\author{Mikkel}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% =====================================================================
+\section*{How to use this document}
+One rule: every paper read adds at least one derivation, one row in Table~\ref{tab:translate},
+or one \emph{Connections} entry. Write the derivation yourself first; only then compare with the paper.
+Each \texttt{derive} box below is a target, not a solution.
+
+% =====================================================================
+\section{Notation and the translation table}\anchor{notation}
+Convention used here: time $t\in[0,1]$, $x_0\sim p_0$ = noise/source, $x_1\sim p_1=\pdata$ (interpolant convention).
+Path $p_t$, velocity $b_t$ (or $u_t$), score $s_t=\score$, flow map $X_{s,t}$.
+
+\begin{table}[h]\centering\small
+\caption{Paper $\to$ this document's notation.}\label{tab:translate}
+\begin{tabular}{@{}lllll@{}}\toprule
+Paper & data at & noise at & schedule & what the net predicts\\\midrule
+DDPM \paper{ddpm} & $t=0$ & $t=T$ & $\bar\alpha_t$ & $\epsilon$ \\
+Score SDE \paper{scoresde} & & & & \\
+EDM \paper{edm} & & & & \\
+FM \paper{lipman23} & & & & \\
+Interpolants \paper{interpolants} & & & & \\
+\bottomrule\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Toolbox: densities under maps, ODEs and SDEs}\anchor{tool}
+\begin{derive}{change of variables and the instantaneous version}
+For $x_t$ solving $\dot x_t=b_t(x_t)$: $\frac{\dd}{\dd t}\log p_t(x_t)=-\nabla\!\cdot b_t(x_t)$. \paper{papamakarios21} \paper{neuralode} \paper{ffjord}
+\end{derive}
+\begin{derive}{continuity equation from the ODE (weak form, test functions)}
+$\partial_t p_t+\nabla\!\cdot(p_t b_t)=0$.
+\end{derive}
+\begin{derive}{Fokker--Planck from the SDE via It\^o's lemma}
+$\dd x_t=f_t(x_t)\dd t+g_t\dd W_t \Rightarrow \partial_t p_t=-\nabla\!\cdot(p_t f_t)+\tfrac{g_t^2}{2}\Delta p_t$.
+\end{derive}
+\begin{derive}{one marginal path, many dynamics}
+Rewrite Fokker--Planck as a continuity equation; show the family
+$\dd x=\big[f-\tfrac{1+\varepsilon^2}{2}\cdot\ldots\big]$ (fill in) has the same marginals for every $\varepsilon\ge0$.
+\end{derive}
+
+% =====================================================================
+\section{Score matching}\anchor{score}
+\begin{derive}{Hyv\"arinen's trick}
+$\E\|s_\theta-\nabla\log p\|^2=\E[\|s_\theta\|^2+2\nabla\!\cdot s_\theta]+C$. Which boundary terms vanish, and why? \paper{hyvarinen05}
+\end{derive}
+\begin{derive}{denoising score matching = explicit score matching + const}\paper{vincent11}\end{derive}
+\begin{derive}{Tweedie's formula}
+For $x_t=\alpha_t x_1+\sigma_t\epsilon$: $\E[x_1\mid x_t]$ in terms of $\nabla\log p_t(x_t)$.
+\end{derive}
+
+% =====================================================================
+\section{Discrete-time diffusion and the ELBO}\anchor{elbo}
+\begin{derive}{the DDPM ELBO $\to$ weighted $\epsilon$-loss}\paper{ddpm} \paper{luo22}\end{derive}
+\begin{derive}{$\epsilon$, $x$, $v$ and score parametrisations are affine in each other}\end{derive}
+\begin{derive}{DDIM: non-Markovian forward processes with the same marginals}\paper{ddim}\end{derive}
+
+% =====================================================================
+\section{Continuous time: SDEs, reverse time, probability flow}\anchor{sde}
+\begin{derive}{reverse-time SDE}\paper{anderson82} \paper{scoresde}\end{derive}
+\begin{derive}{probability-flow ODE as the $\varepsilon=0$ member of the family in \S2}\end{derive}
+\begin{derive}{continuous-time ELBO depends only on SNR at the endpoints; weightings}\paper{vdm} \paper{kingmagao} \paper{sllike}\end{derive}
+\begin{derive}{DDIM is Euler on the PF-ODE in a reparametrised time; exponential integrator}\paper{dpmsolver} \paper{edm}\end{derive}
+
+% =====================================================================
+\section{Guidance}\anchor{guide}
+\begin{derive}{classifier and classifier-free guidance as scores of a tilted density $p(x)p(c\mid x)^w$}
+Is the guided process actually sampling that density? \paper{adm} \paper{cfg} \paper{cfgpc} \paper{autoguid}
+\end{derive}
+\begin{derive}{posterior sampling: $\nabla\log p_t(y\mid x_t)$ and the Tweedie point approximation}\paper{dps} \paper{darassurvey}\end{derive}
+\begin{derive}{sequential Monte Carlo corrections: twisting and Feynman--Kac weights}\paper{tds} \paper{fkc}\end{derive}
+
+% =====================================================================
+\section{Flow matching}\anchor{fm}\label{sec:fm-anchor}
+\begin{derive}{marginal velocity from conditional velocities}
+$b_t(x)=\E[\,b_t(x\mid z)\mid x_t=x]$ satisfies the continuity equation for $p_t$. \paper{lipman23}
+\end{derive}
+\begin{derive}{the CFM and FM losses have the same gradient}\end{derive}
+\begin{derive}{Gaussian paths: velocity $=a_t x+c_t\,\nabla\log p_t(x)$; FM with Gaussian paths = diffusion}
+\paper{diffflow} \paper{rectflow}
+\end{derive}
+
+% =====================================================================
+\section{Stochastic interpolants}\anchor{si}
+\begin{derive}{$x_t=\alpha_t x_0+\beta_t x_1+\gamma_t z$: velocity $b_t$, score, and both as conditional expectations}\paper{interpolants}\end{derive}
+\begin{derive}{the forward/backward SDE family with any diffusion $\varepsilon_t$}\end{derive}
+\begin{derive}{data-dependent couplings $(x_0,x_1)\sim\pi$}\paper{sicouple}\end{derive}
+\begin{connect}
+Show diffusion (\S4--5), FM (\S7) and rectified flow are choices of $(\alpha,\beta,\gamma,\pi)$. Make a table.
+\end{connect}
+
+% =====================================================================
+\section{Optimal transport and Schr\"odinger bridges}\anchor{ot}
+\begin{derive}{Benamou--Brenier: dynamic OT as a least-kinetic-energy flow}\paper{ot-1}\end{derive}
+\begin{derive}{entropic OT, Sinkhorn, and the static Schr\"odinger problem}\paper{ot-2} \paper{leonard14}\end{derive}
+\begin{derive}{rectification does not increase transport cost; minibatch-OT couplings}\paper{rectflow} \paper{otcfm}\end{derive}
+\begin{derive}{IPF and Markovian projection; bridge matching}\paper{dsb} \paper{dsbm} \paper{sf2m}\end{derive}
+
+% =====================================================================
+\section{Flow maps}\anchor{maps}
+\begin{derive}{the two-time flow map $X_{s,t}$: semigroup property, Lagrangian and Eulerian equations}
+$\partial_t X_{s,t}(x)=b_t(X_{s,t}(x))$ and $\partial_s X_{s,t}+(b_s\cdot\nabla)X_{s,t}=0$. \paper{fmm}
+\end{derive}
+\begin{derive}{consistency models as $X_{t,1}$; CTM as general $X_{s,t}$}\paper{consistency} \paper{ctm}\end{derive}
+\begin{derive}{the MeanFlow identity for average velocity $u(x,r,t)$}
+From $(t-r)\,u=\int_r^t b_\tau\dd\tau$, differentiate in $t$. Which equation from above is this? \paper{meanflow}
+\end{derive}
+\begin{derive}{shortcut / self-distillation losses as discretised semigroup conditions}\paper{shortcut} \paper{flowmaps}\end{derive}
+\begin{pitfall}Each paper puts data at a different end and parametrises the map differently ($X_{s,t}(x)=x+(t-s)v$, \ldots). Translate before comparing.\end{pitfall}
+
+% =====================================================================
+\section{Architectures and scale}\anchor{arch}
+\begin{derive}{what each design choice means as a loss weighting or a parametrisation}
+Latent space, preconditioning, magnitude preservation, logit-normal $t$-sampling, representation alignment.
+\paper{ldm} \paper{dit} \paper{edm2} \paper{sit} \paper{sd3} \paper{repa}
+\end{derive}
+
+% =====================================================================
+\section{Reward fine-tuning}\anchor{tune}
+\begin{derive}{KL-regularised reward maximisation: $p^\star(x)\propto p(x)e^{r(x)/\alpha}$}\paper{uehara}\end{derive}
+\begin{derive}{the stochastic-optimal-control view; memoryless schedules; adjoint matching}\paper{adjoint} \paper{tilting}\end{derive}
+\begin{derive}{policy-gradient and preference-based alternatives}\paper{ddpo} \paper{diffdpo}\end{derive}
+
+% =====================================================================
+\section{Discrete state spaces}\anchor{disc}
+\begin{derive}{continuous-time Markov chains: rate matrix, Kolmogorov equations, time reversal}\paper{norris-2} \paper{norris-3} \paper{ctdd}\end{derive}
+\begin{derive}{discrete ELBOs; the masked-diffusion ELBO as weighted cross-entropy}\paper{d3pm} \paper{mdlm} \paper{md4}\end{derive}
+\begin{derive}{concrete score and score entropy}\paper{sedd}\end{derive}
+\begin{derive}{discrete flow matching: conditional rates $\to$ marginal rates (compare \S\ref{sec:fm-anchor})}\paper{multiflow} \paper{dfm}\end{derive}
+\begin{connect}Write the table: continuous object $\leftrightarrow$ discrete analogue (score, velocity, generator, flow map).\end{connect}
+
+% =====================================================================
+\section{Theory}\anchor{theory}
+\begin{derive}{Girsanov: $\mathrm{KL}\le\tfrac12\int g_t^2\,\E\|s_\theta-\score\|^2\dd t$}\paper{chen23conv}\end{derive}
+
+% =====================================================================
+\section{The map of everything}\anchor{map}
+Grown as you go: nodes = objects, solid arrows = ``follows by derivation'', dashed = ``same thing,
+reparametrised''. Add a node or arrow only once you have written the derivation it stands for.
+\begin{center}\begin{tikzpicture}[node distance=12mm and 18mm]
+  \node[obj] (pt) {$p_t$};
+  % \node[obj, right=of pt] (bt) {$b_t$};  \draw[der] (pt) -- node[above,font=\scriptsize]{\S\ref{sec:fm-anchor}} (bt);
+\end{tikzpicture}\end{center}
+
+\end{document}

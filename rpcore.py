@@ -11,7 +11,7 @@ LOCK = threading.RLock()
 GIT = {"on": False, "remote": False, "last_sync": "", "error": ""}
 DEFAULTS = {"papers": {"tracks": {}, "papers": []}, "status": {}, "days": [], "discover": [], "reactions": {},
             "interests": {}, "recall": {}, "agenda": [], "requests": [], "drafts": [], "digests": [],
-            "settings": {"weeklyGoal": 5, "recall": False, "structuredNotes": False, "milestonesSeen": []},
+            "courses": [], "settings": {"weeklyGoal": 5, "recall": False, "structuredNotes": False, "milestonesSeen": []},
             "tutor": {"style": [], "struggles": [], "qa": []}}
 RECALL_DAYS = [7, 30, 90, 180]  # days after reading; "shaky" repeats after 3 days
 DONE = {"read", "known", "skipped", "skimmed"}  # skimmed = enough to move on, flagged for a proper read later
@@ -258,7 +258,7 @@ def set_status(key, patch, msg=None):
         cur["at"] = now()
         if cur.get("state") in ("read", "skimmed") and not cur.get("readOn"):
             cur["readOn"] = today()
-        if not any(cur.get(k) for k in ("state", "note", "notes", "rating", "discuss")):
+        if not any(cur.get(k) for k in ("state", "note", "notes", "rating", "discuss", "derived", "coded")):
             s.pop(key, None)
         else:
             s[key] = cur
@@ -366,23 +366,71 @@ def bibentry(p, status=None):
 
 # ---------- settings & tutor memory ----------
 
+def make_notebook(key):
+    """Create notebooks/<key>.ipynb from the paper's study guide unless it exists; return its path."""
+    if not re.fullmatch(r"[\w.-]+", key or ""):
+        raise KeyError("key")
+    path = os.path.join(ROOT, "notebooks", key + ".ipynb")
+    if os.path.exists(path):
+        return path
+    p = next((x for x in load("papers")["papers"] if x["key"] == key), None)
+    if not p:
+        raise KeyError("key")
+    st = p.get("study") or {}
+    md = lambda t: {"cell_type": "markdown", "metadata": {}, "source": t}
+    code = lambda t: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t}
+    cells = [md("# %s\n%s (%s) · [paper](%s)\n\n**Derive first, in your notes (section %s):**\n%s" % (
+        p["title"], p.get("authors", ""), p.get("year", ""), p.get("url", ""), st.get("sec", "?"),
+        "".join("- %s\n" % x for x in st.get("derive") or ["(none listed)"]))), code("from common import *")]
+    for i, x in enumerate(st.get("code") or ["The paper's central equation on a 2D toy problem"], 1):
+        cells += [md("## %d. %s" % (i, x)), code("")]
+    cells.append(md("## What did this show?\nOne or two sentences; copy the best one into your notes."))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
+                   "nbformat": 4, "nbformat_minor": 4}, f, ensure_ascii=False, indent=1)
+    return path
+
+
+def course_keys(cid=None):
+    """(course, its paper keys in reading order) for course `cid`, default the active one (settings.course)."""
+    cs = load("courses")
+    cid = cid or load("settings").get("course") or (cs[0]["id"] if cs else "")
+    c = next((x for x in cs if x["id"] == cid), None)
+    return c, [k for u in (c or {}).get("units", []) for k in u["keys"]]
+
+
+def course_request(topic, goals=""):
+    """Queue a new course for the morning task to build (requests.json, type "course")."""
+    if not topic.strip():
+        raise KeyError("topic")
+    req = {"id": "c" + dt.datetime.now().strftime("%y%m%d%H%M%S"), "type": "course", "topic": topic.strip()[:200],
+           "goals": goals.strip()[:1000], "created": now(), "status": "queued"}
+    with LOCK:
+        r = load("requests"); r.append(req); save("requests", r); commit("course request: %s" % req["topic"][:50])
+    return req
+
+
 def settings_update(patch):
     with LOCK:
         st = load("settings")
-        st.update({k: v for k, v in patch.items() if k in ("weeklyGoal", "recall", "structuredNotes", "milestonesSeen", "busyUntil", "pauses")})
+        st.update({k: v for k, v in patch.items() if k in ("weeklyGoal", "recall", "structuredNotes", "milestonesSeen", "busyUntil", "pauses", "notesUrl", "course")})
         if not st.get("busyUntil"): st.pop("busyUntil", None)
         save("settings", st); commit("settings")
         return st
 
 
 def tutor_update(b):
-    """op=style: replace answer-style preferences. op=merge: add a chat wrap-up (questions, struggled concepts, style feedback)."""
+    """op=style: replace answer-style preferences. op=about: replace the "about me" text. op=merge: add a chat wrap-up (questions, struggled concepts, style feedback)."""
     with LOCK:
         t = load("tutor")
         for k in ("style", "struggles", "qa"):
             t.setdefault(k, [])
         if b.get("op") == "style":
             t["style"] = [str(x).strip() for x in b.get("lines", []) if str(x).strip()][:20]
+        elif b.get("op") == "about":
+            t["about"] = str(b.get("text", "")).strip()[:2000]
+            if not t["about"]: t.pop("about")
         else:
             paper = b.get("paper", ""); d = today()
             for q in b.get("questions") or []:

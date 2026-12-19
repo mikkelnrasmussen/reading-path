@@ -7,3 +7,16 @@ reading-path*.json
 config.json
 books/
 uploads/
+
+# LaTeX build output
+derivations/*.aux
+derivations/*.log
+derivations/*.fls
+derivations/*.fdb_latexmk
+derivations/*.out
+derivations/*.toc
+derivations/main.pdf
+notebooks/.ipynb_checkpoints/
+
+# morning task prompt (pasted into the Claude app; holds personal details, repo is public)
+morning_prompt.txt
