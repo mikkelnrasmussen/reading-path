@@ -1,10 +1,12 @@
 [
  {
   "id": "2026-12-19",
-  "paper": "vaswani17",
+  "paper": "vae13",
   "brief": "",
   "news": "",
-  "replaced": [],
+  "replaced": [
+   "vaswani17"
+  ],
   "finished": [
    "illustrated"
   ],
