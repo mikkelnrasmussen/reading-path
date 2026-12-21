@@ -1,5 +1,83 @@
 [
  {
+  "id": "2026-12-21-1",
+  "date": "2026-12-21",
+  "title": "MeCoGen: Mechanistically Conditioned Generative Forecasting of Single-Cell Dynamics",
+  "authors": "Zeng, Xie, Lian",
+  "year": 2026,
+  "venue": "arXiv (q-bio.GN)",
+  "url": "https://arxiv.org/abs/2612.29944",
+  "figUrl": "https://arxiv.org/html/2612.29944",
+  "track": "SC",
+  "tags": [
+   "single-cell",
+   "discrete diffusion",
+   "flow matching",
+   "zero-inflation",
+   "forecasting"
+  ],
+  "summary": "MeCoGen forecasts future single-cell populations by first running a stochastic mechanistic model of core regulatory genes to predict a structured future state, then using that state to condition a generative model of full transcriptomes. The generator splits expression into gene occurrence (modelled with discrete diffusion) and positive expression magnitude (conditional flow matching).",
+  "takeaways": [
+   "Long-horizon forecasting is framed as a conditioning bottleneck: the generator is only as good as the future condition it gets.",
+   "Sparse scRNA-seq is handled by a two-part generator — discrete diffusion for whether a gene is expressed, flow matching for how much.",
+   "On three temporal systems (differentiation and reprogramming) it beats temporal forecasting baselines, and ablations show both the mechanistic conditioning and the occurrence/magnitude split matter."
+  ],
+  "keyFigure": "",
+  "relevance": "The occurrence/magnitude split is a hybrid discrete–continuous generator for count-like data, a useful contrast to your lattice-simplex CTMC approach that keeps counts discrete throughout."
+ },
+ {
+  "id": "2026-12-21-2",
+  "date": "2026-12-21",
+  "title": "Joint Discrete Diffusion",
+  "authors": "Bjerregaard, Winther",
+  "year": 2026,
+  "venue": "ICLR 2027 (arXiv)",
+  "url": "https://arxiv.org/abs/2612.29437",
+  "figUrl": "https://arxiv.org/html/2612.29437",
+  "track": "DISC",
+  "tags": [
+   "masked diffusion",
+   "discrete diffusion",
+   "CRF",
+   "parallel decoding",
+   "joint distribution"
+  ],
+  "summary": "Masked/discrete diffusion models usually sample the tokens revealed in a step independently, which breaks down at low step counts. JoDD adds a small linear-chain CRF head to a frozen diffusion backbone so the joint distribution over missing tokens can be normalised, marginalised and sampled exactly, trained with a 'reveal-all' objective that scores all missing tokens at once.",
+  "takeaways": [
+   "The factorised per-step sampling of masked diffusion is the bottleneck for few-step generation; a tractable joint head fixes it.",
+   "A low-rank contextual parameterisation of the pairwise CRF transitions keeps the head tiny (about 100k parameters).",
+   "Across four frozen backbones (LLaDA-style, Dream, MDLM, Duo) it beats native decoding in half the steps, and a shared head transfers to math and code."
+  ],
+  "keyFigure": "",
+  "relevance": "From Ole Winther's group (DTU/KU): if you sample several isoforms of a gene in parallel with masked diffusion, the same independence problem appears — and the fixed gene total is exactly the kind of dependence a joint head could carry."
+ },
+ {
+  "id": "2026-12-21-3",
+  "date": "2026-12-21",
+  "title": "Modeling Unseen Data with Structural Curvature Decomposition Generates Accurate Predictions of Gene Expression in Diverse Contexts",
+  "authors": "Kim, …, Waterfall, Sethna",
+  "year": 2026,
+  "venue": "arXiv (cs.LG, math.DG)",
+  "url": "https://arxiv.org/abs/2612.31348",
+  "figUrl": "https://arxiv.org/html/2612.31348",
+  "track": "GEO",
+  "tags": [
+   "differential geometry",
+   "dimensionality reduction",
+   "gene expression",
+   "out-of-distribution",
+   "curvature"
+  ],
+  "summary": "Nonlinear dimensionality reduction distorts the data it embeds, which hurts interpretability and extrapolation to unseen conditions. Structural Curvature Decomposition (SCD) gives a complete decomposition of these distortions and regularises them selectively, so the model captures the structure of the underlying process and predicts out of distribution.",
+  "takeaways": [
+   "Distortions of a learned low-dimensional embedding can be decomposed completely in geometric (curvature) terms.",
+   "Regularising selected distortion terms, rather than all of them, is what enables extrapolation to unseen conditions and time points.",
+   "On scRNA-seq and bulk RNA-seq (development, differentiation, cancer) SCD beats other methods at predicting unseen conditions and recovers known gene-program drivers."
+  ],
+  "keyFigure": "",
+  "relevance": "An exploratory spark: a differential-geometry view of latent spaces for expression data (Sethna's sloppy-models group), connecting your Hauberg reading to how a latent model of expression might extrapolate to unseen conditions."
+ },
+ {
   "id": "2026-12-18-1",
   "date": "2026-12-18",
   "title": "Cellular programmes sense their own loss across perturbation atlases",

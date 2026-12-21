@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-15",
- "summary": "The signal is still thin — no new independent reads, Discover reactions, ratings or tutor chats since November, so this profile stands as it was. You keep reaching for discrete flow matching / CTMC generation, simplex geometry, single-cell latent variable models and guidance, with your latest independent read pointing at how well inference-time guidance (CFG, Feynman-Kac/SMC) really steers generative models.",
+ "updated": "2026-12-21",
+ "summary": "You're in a focused stretch on diffusion foundations: this month you read DDPM (with derivations and code) and The Illustrated Transformer, and skipped the original Transformer paper — so you favour clear tutorials and hands-on derivations over dense originals. Your longer-running pull is towards discrete flow matching / CTMC generation, simplex geometry, single-cell latent variable models and guidance. There are still no new ratings, Discover reactions or tutor chats, so the signal is thin.",
  "more": [
+  "diffusion and flow matching foundations (derive + implement)",
   "discrete flow matching and CTMC generative models",
   "simplex geometry and simplex-constrained models",
   "deep latent variable models / VAE priors for single-cell",
@@ -12,7 +13,8 @@
   "set / permutation-invariant architectures for cells and isoforms",
   "out-of-distribution / exploratory generation beyond the data (flow expansion, verifier feedback)",
   "evaluating inference-time guidance (CFG, SMC / Feynman-Kac) and its limits",
-  "molecular / drug design as a testbed for generative models"
+  "molecular / drug design as a testbed for generative models",
+  "clear tutorials and visual explainers as entry points"
  ],
  "less": []
 }
