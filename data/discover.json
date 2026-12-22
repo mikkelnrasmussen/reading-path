@@ -1,5 +1,83 @@
 [
  {
+  "id": "2026-12-22-1",
+  "date": "2026-12-22",
+  "title": "One-Step Generalization in Continuous Flows for Categorical Data",
+  "authors": "Agarwal & Kim",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.31842",
+  "figUrl": "https://arxiv.org/html/2612.31842",
+  "track": "DISC",
+  "tags": [
+   "flow matching",
+   "categorical data",
+   "memorization",
+   "generalization",
+   "masked diffusion"
+  ],
+  "summary": "Asks why flow matching generalizes on categorical data (one-hot points, e.g. permutations and bracket languages) when the optimal velocity field only reproduces the training set. They derive the optimal denoiser in closed form, show its flow map is a lookup table onto training points, and find that a network regressed onto that map still produces novel valid samples in one step.",
+  "takeaways": [
+   "On discrete supports the exact flow-matching minimizer memorizes: every noise sample is sent to a training point.",
+   "Generalization survives even without the stochastic target or ODE sampling, so it comes from the network regressing the flow map.",
+   "At matched compute, flow matching stops memorizing with up to $10\\times$ less data than masked diffusion and $100\\times$ less than autoregression."
+  ],
+  "keyFigure": "",
+  "relevance": "Directly relevant to your choice between simplex flow matching and masked diffusion for isoform counts: it gives a data-efficiency argument for continuous flows on discrete data and a clean memorization test you could run on scIso-sized datasets."
+ },
+ {
+  "id": "2026-12-22-2",
+  "date": "2026-12-22",
+  "title": "A Bias-Variance Perspective on Diffusion Models and Flow Matching",
+  "authors": "Danait, Xu & Cont",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.30701",
+  "figUrl": "https://arxiv.org/html/2612.30701",
+  "track": "FLOW",
+  "tags": [
+   "flow matching",
+   "score matching",
+   "bias-variance",
+   "theory",
+   "sample size"
+  ],
+  "summary": "Compares VP denoising score matching and straight-line flow matching through a bias-variance analysis of the estimated velocity fields, after aligning both by arc length of their marginal paths. They give conditions under which flow matching has lower risk at small sample sizes and VP-DSM at large ones, and show that DSM and FM on the same VP path give identical velocity fields.",
+  "takeaways": [
+   "Differences between diffusion and flow matching split into path choice (structural bias) and finite-data estimation variance.",
+   "On the same path, DSM and FM target the same velocity field: the objective is not what differs.",
+   "Flow matching tends to win with little data, VP-DSM with lots, shown on controlled experiments, MNIST and CIFAR-10."
+  ],
+  "keyFigure": "",
+  "relevance": "Fits your current focus block right after DDPM and the Nakkiran tutorial: it makes precise the \"same field, different path\" view you are deriving, and the small-data regime is exactly where single-cell isoform datasets sit."
+ },
+ {
+  "id": "2026-12-22-3",
+  "date": "2026-12-22",
+  "title": "Quotients Beyond Explicit Group Actions: Learning Variable Equivalence with Local Geometry",
+  "authors": "Rhee, Song, Ghaffari & Kim",
+  "year": 2026,
+  "venue": "arXiv",
+  "url": "https://arxiv.org/abs/2612.30001",
+  "figUrl": "https://arxiv.org/html/2612.30001",
+  "track": "GEO",
+  "tags": [
+   "quotient geometry",
+   "equivalence",
+   "Riemannian metric",
+   "flow matching",
+   "representation learning"
+  ],
+  "summary": "Learns a quotient map directly from observed outcomes instead of from an explicit group action, so equivalent realizations share coordinates. In continuous domains the equivalence classes become smooth level sets, and the map's differential plus a Riemannian metric give a local quotient geometry that they use with flow matching to generate within a fixed class or move consistently across classes.",
+  "takeaways": [
+   "Equivalence need not come from a symmetry group; it can be learned from which realizations give the same outcome.",
+   "Level sets of the learned map plus a metric give tangent/normal splits, i.e. a usable local quotient geometry.",
+   "Flow matching on this geometry can sample \"preferred\" members of an equivalence class."
+  ],
+  "keyFigure": "",
+  "relevance": "A spark: isoform compositions with a fixed gene total are a level set too, so the idea of generating within a fibre while moving across fibres is a geometric cousin of your fixed-total lattice simplex."
+ },
+ {
   "id": "2026-12-21-1",
   "date": "2026-12-21",
   "title": "MeCoGen: Mechanistically Conditioned Generative Forecasting of Single-Cell Dynamics",
