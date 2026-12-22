@@ -1,5 +1,21 @@
 [
  {
+  "id": "2026-12-22",
+  "paper": "nakkiran24",
+  "carried": true,
+  "news": "",
+  "summary": "An elementary tutorial (Apple) that teaches diffusion and flow matching from basic probability, deliberately avoiding SDEs, ELBOs and scores for the core ideas. It frames Gaussian diffusion as a chain of small reverse steps, derives the stochastic DDPM and deterministic DDIM samplers and argues why each correctly reverses the forward process, then generalises to flow matching via pointwise and marginal flows before closing with practical design choices (samplers, noise schedules, parametrisations).",
+  "takeaways": [
+   "Claim 1: for a small step, $p(x_{t-\\Delta t}\\mid x_t=z)\\approx\\mathcal N(x_{t-\\Delta t};\\mu_z,\\sigma_q^2\\Delta t)$ with $\\mu_z=\\mathbb E[x_{t-\\Delta t}\\mid x_t=z]=z+\\sigma_q^2\\Delta t\\,\\nabla\\log p_t(z)$, so building a reverse sampler reduces to regressing a conditional mean.",
+   "DDPM ideally samples $p(x_{t-\\Delta t}\\mid x_t)$ pointwise (a stochastic map), while DDIM is a deterministic map with $F_t\\sharp p_t=p_{t-\\Delta t}$. Both step in the same direction, but ideal DDPM forgets its starting point, whereas DDIM is a fixed, smooth noise-to-data map determined by $p^*$.",
+   "Flow matching builds a marginal flow from simple pointwise flows; (variance-exploding) DDIM equals linear pointwise flows $x_t=x_0+(x_1-x_0)\\sqrt t$ under the diffusion coupling, up to a time reparametrisation (Claim 4), so standard linear flow matching is nearly DDIM with a different schedule."
+  ],
+  "keyFigure": "Fig. 2: Illustration of Fact 1 — the reverse conditionals $p(x_{t-1}\\mid x_t)$ for a fixed $x_t$ and varying noise levels $\\sigma$ become close to Gaussian for small $\\sigma$.",
+  "figUrl": "https://arxiv.org/html/2406.08929",
+  "relevance": "The 'learn a conditional mean, then take a small step' view is what carries over to your CTMC / generator matching on the lattice simplex: there the small-step reverse kernel is described by rates instead of a Gaussian. Section 4's pointwise-to-marginal flow construction is the continuous twin of building marginal generators from conditional ones.",
+  "brief": "You've already read DDPM, so treat this as a clean consolidation. Focus on Sec. 2.1 (Claim 1 and its Bayes + Taylor proof, your first derive item), Sec. 3.6 (DDPM vs DDIM) and Sec. 4.2–4.6 (pointwise vs marginal flows, DDIM as a linear flow, your second derive item); Sec. 2.4, 3.5 and 5 can be skimmed. Question to keep in mind: why does Claim 4 hold for variance-exploding DDIM but fail for variance-preserving DDIM?"
+ },
+ {
   "id": "2026-12-21",
   "paper": "nakkiran24",
   "carried": true,
